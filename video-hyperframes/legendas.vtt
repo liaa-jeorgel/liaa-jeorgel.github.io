@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.240
+O projeto investiga partículas finas no ar de Luanda.
+
+2
+00:00:03.640 --> 00:00:08.160
+A pergunta é: usando dados do passado, podemos antecipar a concentração
+
+3
+00:00:08.160 --> 00:00:10.160
+uma, três ou seis horas depois?
+
+4
+00:00:12.160 --> 00:00:16.540
+Os arquivos atribuídos à OpenWeather reúnem concentrações de PM dois
+
+5
+00:00:16.540 --> 00:00:21.940
+ponto cinco e dados meteorológicos, como temperatura, umidade, pressão e vento.
+
+6
+00:00:22.220 --> 00:00:25.080
+A integração usa os mesmos horários em UTC.
+
+7
+00:00:25.580 --> 00:00:28.380
+Coincidência no tempo não demonstra causalidade.
+
+8
+00:00:30.120 --> 00:00:35.780
+O histórico fornecido contém 49896 observações horárias.
+
+9
+00:00:36.240 --> 00:00:39.720
+A cobertura é de noventa e oito vírgula zero dois por cento.
+
+10
+00:00:40.000 --> 00:00:43.420
+A curva apresenta médias diárias dos valores disponíveis.
+
+11
+00:00:43.900 --> 00:00:46.480
+Essas médias podem suavizar picos horários.
+
+12
+00:00:48.313 --> 00:00:52.753
+Existem mil e oito horas ausentes, distribuídas em trinta episódios.
+
+13
+00:00:53.013 --> 00:00:56.573
+A maior lacuna contém cento e vinte horas sem observação.
+
+14
+00:00:56.953 --> 00:01:01.373
+As ausências interrompem a curva: não foram preenchidas nem transformadas
+
+15
+00:01:01.373 --> 00:01:02.673
+em concentração zero.
+
+16
+00:01:04.432 --> 00:01:09.092
+A aplicação confere horários, unidades e duplicações, alinha as fontes
+
+17
+00:01:09.092 --> 00:01:12.652
+na grade horária e organiza os conjuntos supervisionados.
+
+18
+00:01:13.092 --> 00:01:15.672
+Os valores de concentração são preservados.
+
+19
+00:01:16.152 --> 00:01:19.152
+Este fluxo explica operações da mesma aplicação;
+
+20
+00:01:19.472 --> 00:01:23.212
+não representa sistemas independentes nem uma gravação da tela.
+
+21
+00:01:24.942 --> 00:01:29.382
+Na origem deste exemplo, as entradas usam somente horários anteriores.
+
+22
+00:01:29.742 --> 00:01:34.142
+Os alvos são as concentrações observadas uma, três e seis horas depois.
+
+23
+00:01:34.722 --> 00:01:40.682
+Os marcadores são dados históricos usados para aprender e avaliar no futuro. Não são previsões.
+
+24
+00:01:41.162 --> 00:01:45.382
+A disponibilidade com uma hora de atraso é uma hipótese retrospectiva,
+
+25
+00:01:45.642 --> 00:01:47.162
+não uma latência comprovada.
+
+26
+00:01:48.889 --> 00:01:53.089
+O próximo passo é estabelecer a persistência como referência e treinar
+
+27
+00:01:53.089 --> 00:01:55.209
+Random Forest e LSTM.
+
+28
+00:01:55.609 --> 00:02:00.009
+A avaliação deve usar separação cronológica, os mesmos períodos de teste
+
+29
+00:02:00.009 --> 00:02:02.029
+e métricas de erro por horizonte.
+
+30
+00:02:02.409 --> 00:02:05.229
+Ainda não há resultados preditivos para apresentar.
+
+31
+00:02:06.880 --> 00:02:11.560
+A preparação torna os dados verificáveis e explicita suas limitações.
+
+32
+00:02:11.900 --> 00:02:15.940
+O site reúne a série, as lacunas, o método e os materiais.
+
+33
+00:02:16.280 --> 00:02:20.380
+Explore os dados e acompanhe a próxima etapa: verificar o quanto é
+
+34
+00:02:20.380 --> 00:02:23.620
+possível antecipar o PM dois ponto cinco em Luanda.

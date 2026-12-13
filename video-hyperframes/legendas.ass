@@ -1,0 +1,46 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,46,&H00FFFFFF,&H00FFFFFF,&H100D140F,&H100D140F,0,0,0,0,100,100,0,0,3,10,0,2,180,180,105,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.24,Default,,0,0,0,,O projeto investiga partículas finas no ar de Luanda.
+Dialogue: 0,0:00:03.64,0:00:08.16,Default,,0,0,0,,A pergunta é: usando dados do passado, podemos antecipar a concentração
+Dialogue: 0,0:00:08.16,0:00:10.16,Default,,0,0,0,,uma, três ou seis horas depois?
+Dialogue: 0,0:00:12.16,0:00:16.54,Default,,0,0,0,,Os arquivos atribuídos à OpenWeather reúnem concentrações de PM dois
+Dialogue: 0,0:00:16.54,0:00:21.94,Default,,0,0,0,,ponto cinco e dados meteorológicos, como temperatura, umidade, pressão e vento.
+Dialogue: 0,0:00:22.22,0:00:25.08,Default,,0,0,0,,A integração usa os mesmos horários em UTC.
+Dialogue: 0,0:00:25.58,0:00:28.38,Default,,0,0,0,,Coincidência no tempo não demonstra causalidade.
+Dialogue: 0,0:00:30.12,0:00:35.78,Default,,0,0,0,,O histórico fornecido contém 49896 observações horárias.
+Dialogue: 0,0:00:36.24,0:00:39.72,Default,,0,0,0,,A cobertura é de noventa e oito vírgula zero dois por cento.
+Dialogue: 0,0:00:40.00,0:00:43.42,Default,,0,0,0,,A curva apresenta médias diárias dos valores disponíveis.
+Dialogue: 0,0:00:43.90,0:00:46.48,Default,,0,0,0,,Essas médias podem suavizar picos horários.
+Dialogue: 0,0:00:48.31,0:00:52.75,Default,,0,0,0,,Existem mil e oito horas ausentes, distribuídas em trinta episódios.
+Dialogue: 0,0:00:53.01,0:00:56.57,Default,,0,0,0,,A maior lacuna contém cento e vinte horas sem observação.
+Dialogue: 0,0:00:56.95,0:01:01.37,Default,,0,0,0,,As ausências interrompem a curva: não foram preenchidas nem transformadas
+Dialogue: 0,0:01:01.37,0:01:02.67,Default,,0,0,0,,em concentração zero.
+Dialogue: 0,0:01:04.43,0:01:09.09,Default,,0,0,0,,A aplicação confere horários, unidades e duplicações, alinha as fontes
+Dialogue: 0,0:01:09.09,0:01:12.65,Default,,0,0,0,,na grade horária e organiza os conjuntos supervisionados.
+Dialogue: 0,0:01:13.09,0:01:15.67,Default,,0,0,0,,Os valores de concentração são preservados.
+Dialogue: 0,0:01:16.15,0:01:19.15,Default,,0,0,0,,Este fluxo explica operações da mesma aplicação;
+Dialogue: 0,0:01:19.47,0:01:23.21,Default,,0,0,0,,não representa sistemas independentes nem uma gravação da tela.
+Dialogue: 0,0:01:24.94,0:01:29.38,Default,,0,0,0,,Na origem deste exemplo, as entradas usam somente horários anteriores.
+Dialogue: 0,0:01:29.74,0:01:34.14,Default,,0,0,0,,Os alvos são as concentrações observadas uma, três e seis horas depois.
+Dialogue: 0,0:01:34.72,0:01:40.68,Default,,0,0,0,,Os marcadores são dados históricos usados para aprender e avaliar no futuro. Não são previsões.
+Dialogue: 0,0:01:41.16,0:01:45.38,Default,,0,0,0,,A disponibilidade com uma hora de atraso é uma hipótese retrospectiva,
+Dialogue: 0,0:01:45.64,0:01:47.16,Default,,0,0,0,,não uma latência comprovada.
+Dialogue: 0,0:01:48.89,0:01:53.09,Default,,0,0,0,,O próximo passo é estabelecer a persistência como referência e treinar
+Dialogue: 0,0:01:53.09,0:01:55.21,Default,,0,0,0,,Random Forest e LSTM.
+Dialogue: 0,0:01:55.61,0:02:00.01,Default,,0,0,0,,A avaliação deve usar separação cronológica, os mesmos períodos de teste
+Dialogue: 0,0:02:00.01,0:02:02.03,Default,,0,0,0,,e métricas de erro por horizonte.
+Dialogue: 0,0:02:02.41,0:02:05.23,Default,,0,0,0,,Ainda não há resultados preditivos para apresentar.
+Dialogue: 0,0:02:06.88,0:02:11.56,Default,,0,0,0,,A preparação torna os dados verificáveis e explicita suas limitações.
+Dialogue: 0,0:02:11.90,0:02:15.94,Default,,0,0,0,,O site reúne a série, as lacunas, o método e os materiais.
+Dialogue: 0,0:02:16.28,0:02:20.38,Default,,0,0,0,,Explore os dados e acompanhe a próxima etapa: verificar o quanto é
+Dialogue: 0,0:02:20.38,0:02:23.62,Default,,0,0,0,,possível antecipar o PM dois ponto cinco em Luanda.

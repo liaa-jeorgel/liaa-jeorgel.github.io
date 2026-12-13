@@ -1,92 +1,66 @@
 [
   {
-    "title": "O que estamos a tentar antecipar?",
-    "kicker": "LUANDA · QUALIDADE DO AR",
-    "kind": "city",
+    "title": "Podemos antecipar o PM2.5?",
+    "start": 0,
+    "duration": 12.16,
     "lines": [
-      "Em Luanda, o projecto estuda o PM dois ponto cinco: partículas finas com até dois vírgula cinco micrómetros.",
-      "A pergunta é simples: usando o passado, conseguimos antecipar a concentração uma, três ou seis horas depois?"
+      "O projeto investiga partículas finas no ar de Luanda. A pergunta é: usando dados do passado, podemos antecipar a concentração uma, três ou seis horas depois?"
     ]
   },
   {
-    "title": "O contexto não é uma comparação",
-    "kicker": "MAPA GLOBAL · OMS V8.0",
-    "kind": "world",
+    "title": "A mesma hora, informações diferentes",
+    "start": 12.16,
+    "duration": 17.961,
     "lines": [
-      "O mapa do site situa Luanda num contexto global. As linhas são ilustrativas, não mostram movimentos do ar.",
-      "Nesta base da OMS não há um valor para Luanda. O estudo usa ficheiros atribuídos à OpenWeather, não medições locais certificadas."
+      "Os arquivos atribuídos à OpenWeather reúnem concentrações de PM dois ponto cinco e dados meteorológicos, como temperatura, umidade, pressão e vento. A integração usa os mesmos horários em UTC. Coincidência no tempo não demonstra causalidade."
     ]
   },
   {
-    "title": "Duas fontes, a mesma hora",
-    "kicker": "PM2.5 E METEOROLOGIA",
-    "kind": "sources",
+    "title": "O que os dados mostram?",
+    "start": 30.12,
+    "duration": 18.193,
     "lines": [
-      "Uma fonte traz a concentração de PM dois ponto cinco. A outra traz temperatura, humidade, pressão e vento.",
-      "A integração compara timestamps exactos em UTC. Estar na mesma hora não prova que uma variável cause a outra."
+      "O histórico fornecido contém 49896 observações horárias. A cobertura é de noventa e oito vírgula zero dois por cento. A curva apresenta médias diárias dos valores disponíveis. Essas médias podem suavizar picos horários."
     ]
   },
   {
-    "title": "Veja a série, não apenas os números",
-    "kicker": "HISTÓRICO FORNECIDO · 2020 A 2026",
-    "kind": "series",
+    "title": "Uma lacuna não é zero",
+    "start": 48.313,
+    "duration": 16.118,
     "lines": [
-      "A curva mostra as médias diárias das concentrações disponíveis. Há quarenta e nove mil oitocentas e noventa e seis observações horárias.",
-      "A cobertura é de noventa e oito vírgula zero dois por cento. A média diária pode atenuar picos; não houve interpolação."
+      "Existem mil e oito horas ausentes, distribuídas em trinta episódios. A maior lacuna contém cento e vinte horas sem observação. As ausências interrompem a curva: não foram preenchidas nem transformadas em concentração zero."
     ]
   },
   {
-    "title": "Uma lacuna não vale zero",
-    "kicker": "PREPARAÇÃO CONSERVADORA",
-    "kind": "gaps",
+    "title": "Uma aplicação, operações rastreáveis",
+    "start": 64.432,
+    "duration": 20.51,
     "lines": [
-      "As mil e oito horas ausentes aparecem como ausências. Criar a posição da hora não cria uma concentração.",
-      "A maior lacuna tem cento e vinte horas sem observação: são cento e vinte e uma horas entre os registos que a delimitam."
+      "A aplicação confere horários, unidades e duplicações, alinha as fontes na grade horária e organiza os conjuntos supervisionados. Os valores de concentração são preservados. Este fluxo explica operações da mesma aplicação; não representa sistemas independentes nem uma gravação da tela."
     ]
   },
   {
-    "title": "O que a preparação transforma?",
-    "kicker": "OPERAÇÕES DE UMA ÚNICA APLICAÇÃO",
-    "kind": "pipeline",
+    "title": "O passado entra. O futuro é o alvo.",
+    "start": 84.942,
+    "duration": 23.947,
     "lines": [
-      "Primeiro, conferir timestamps, unidades e duplicações. Depois, alinhar as fontes numa grade horária.",
-      "Os valores de concentração são preservados. A ilustração explica o processo; não é uma gravação da aplicação em execução."
+      "Na origem deste exemplo, as entradas usam somente horários anteriores. Os alvos são as concentrações observadas uma, três e seis horas depois. Os marcadores são dados históricos usados para aprender e avaliar no futuro. Não são previsões. A disponibilidade com uma hora de atraso é uma hipótese retrospectiva, não uma latência comprovada."
     ]
   },
   {
-    "title": "As entradas olham apenas para trás",
-    "kicker": "UM EXEMPLO REAL DO CSV",
-    "kind": "features",
+    "title": "Comparar antes de concluir",
+    "start": 108.889,
+    "duration": 17.992,
     "lines": [
-      "No instante t, os atributos usam apenas o passado: por exemplo, valores de uma, três, seis ou vinte e quatro horas antes.",
-      "As médias móveis também terminam antes de t. A hipótese retrospectiva de disponibilidade de uma hora não é uma latência operacional comprovada."
+      "O próximo passo é estabelecer a persistência como referência e treinar Random Forest e LSTM. A avaliação deve usar separação cronológica, os mesmos períodos de teste e métricas de erro por horizonte. Ainda não há resultados preditivos para apresentar."
     ]
   },
   {
-    "title": "Depois de t estão os alvos",
-    "kicker": "TRÊS OBSERVAÇÕES FUTURAS NO HISTÓRICO",
-    "kind": "horizons",
+    "title": "Dados preparados. Pesquisa em evolução.",
+    "start": 126.88,
+    "duration": 18.489,
     "lines": [
-      "Neste exemplo, a origem é o meio dia de dois de dezembro de dois mil e vinte. As marcações mostram uma, três e seis horas depois.",
-      "Esses pontos são concentrações históricas observadas, usadas como alvos. Não são previsões produzidas por um modelo."
-    ]
-  },
-  {
-    "title": "Nem toda hora forma uma amostra",
-    "kicker": "TRÊS CONJUNTOS INDEPENDENTES",
-    "kind": "samples",
-    "lines": [
-      "Uma amostra exige histórico completo e alvo disponível. Os três ficheiros têm trinta e nove atributos, mas quantidades diferentes de amostras.",
-      "As contagens não se somam. A conferência dos CSV verificou alvos e atributos; não autentica a origem física da fonte."
-    ]
-  },
-  {
-    "title": "A comparação ainda está por fazer",
-    "kicker": "PERSISTÊNCIA · RANDOM FOREST · LSTM",
-    "kind": "future",
-    "lines": [
-      "A próxima etapa é usar a persistência como referência e treinar Random Forest e LSTM, com separação cronológica.",
-      "Depois, comparar os erros nos mesmos períodos por horizonte. Dados preparados não são previsões: ainda não existem resultados preditivos."
+      "A preparação torna os dados verificáveis e explicita suas limitações. O site reúne a série, as lacunas, o método e os materiais. Explore os dados e acompanhe a próxima etapa: verificar o quanto é possível antecipar o PM dois ponto cinco em Luanda."
     ]
   }
 ]

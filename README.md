@@ -447,3 +447,13 @@ As três páginas partilham um rodapé com identidade académica, autor/institui
 ### Exploração interactiva dos gráficos
 
 Os gráficos de concentração, temperatura e horizontes mostram valores dos CSV ao passar o rato ou tocar. Os controlos nativos permitem percorrer dias/horas por teclado; temperatura e horizontes também aceitam setas, Home e End no gráfico focado. Escape fecha a indicação. Lacunas não são convertidas em zero, e os alvos históricos não são apresentados como previsões. O feedback do ponteiro é limitado a um ciclo de animação; o CSV diário é partilhado entre os leitores. Sem JavaScript, os SVG e explicações permanecem disponíveis. Realces discretos nos cartões respeitam movimento reduzido.
+
+### Nova versão do vídeo — Hyperframes (26/11/2026)
+
+Projecto de autoria em `video-hyperframes/`, com oito cenas e roteiro pt-BR. Preparação local através de `scripts/build_hyperframes.py`; integração Azure Speech em `scripts/narrate_azure.py`. Consulte `video-hyperframes/README.md` para configurar o recurso e gerar uma amostra com chave oculta. A composição está em fase de prévia visual, sem voz Azure: não substitui o vídeo público enquanto narração, legendas e exportação não forem conferidas.
+
+### Vídeo Hyperframes narrado — entrega de 26/11/2026
+
+Substituída localmente a versão anterior por apresentação de 145,4 s, Full HD/30 fps, narrada com Azure Speech Francisca Neural pt-BR. O leitor mantém legendas nativas (34 cues) e oito capítulos com tempos actualizados. `assets/video/pm25-luanda-hyperframes.mp4` incorpora as legendas para partilha fora do site; `pm25-luanda.mp4` usa o VTT no leitor, sem texto duplicado. Capa, transcrição, roteiro e manifesto actualizados. Não há imagens reais de Luanda, gravação da aplicação ou resultados preditivos novos.
+
+Fonte de autoria: `video-hyperframes/`, `scripts/build_hyperframes.py`, `scripts/narrate_azure.py` e `scripts/caption_hyperframes.py`. Os scripts anteriores `make_narration.py` e `render_video.py` documentam a produção antiga com macOS/Pillow; não são o fluxo desta versão. Chaves não foram guardadas. Nada publicado.

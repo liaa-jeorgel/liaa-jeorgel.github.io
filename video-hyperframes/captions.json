@@ -1,0 +1,218 @@
+{
+  "method": "local-whisper-word-alignment-original-script",
+  "human_review": "pending",
+  "scenes": [
+    {
+      "scene": "pergunta",
+      "match_ratio": 0.9811,
+      "audio_sha256": "0fe1fa9bcf9a398cf46ea41f01a3f8a57a4888a143ad00fb4e209cc9bab2eae6"
+    },
+    {
+      "scene": "fontes",
+      "match_ratio": 0.9859,
+      "audio_sha256": "1fb7037e2c89c0df96cbc6e6a46b4551b7d3e0e3ac6bf5df8ff93af9cc0e0a32"
+    },
+    {
+      "scene": "serie",
+      "match_ratio": 1.0,
+      "audio_sha256": "619d3e5548669ed8cea7fbbb2e578cc730c365655c095b2241cc11f9b0c13274"
+    },
+    {
+      "scene": "lacunas",
+      "match_ratio": 1.0,
+      "audio_sha256": "2cd947974c8577172f54750da08034b53415da384418019ee646e096e977cc7e"
+    },
+    {
+      "scene": "preparacao",
+      "match_ratio": 0.9877,
+      "audio_sha256": "b7e1ece446f9e7d6f33d1e5d6ac5a0e24e380ab83c5ccb08cd28b02f9d644d43"
+    },
+    {
+      "scene": "horizontes",
+      "match_ratio": 0.9905,
+      "audio_sha256": "923ffe4f6fb1bb91f913cb83b28c372c06f08129da85e364e2c4b45e469a91d1"
+    },
+    {
+      "scene": "avaliacao",
+      "match_ratio": 0.9873,
+      "audio_sha256": "22fb8e022ff0263ad34098ef0887e0a27693541a90962130b5c28d90674fee8b"
+    },
+    {
+      "scene": "conclusao",
+      "match_ratio": 0.9885,
+      "audio_sha256": "36c2bbacd5a6783003ff3d3663d21e16cb9006827d8de3d10a2cc4d4317ca448"
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.24,
+      "text": "O projeto investiga partículas finas no ar de Luanda."
+    },
+    {
+      "start": 3.64,
+      "end": 8.16,
+      "text": "A pergunta é: usando dados do passado, podemos antecipar a concentração"
+    },
+    {
+      "start": 8.16,
+      "end": 10.16,
+      "text": "uma, três ou seis horas depois?"
+    },
+    {
+      "start": 12.16,
+      "end": 16.54,
+      "text": "Os arquivos atribuídos à OpenWeather reúnem concentrações de PM dois"
+    },
+    {
+      "start": 16.54,
+      "end": 21.94,
+      "text": "ponto cinco e dados meteorológicos, como temperatura, umidade, pressão e vento."
+    },
+    {
+      "start": 22.22,
+      "end": 25.08,
+      "text": "A integração usa os mesmos horários em UTC."
+    },
+    {
+      "start": 25.58,
+      "end": 28.38,
+      "text": "Coincidência no tempo não demonstra causalidade."
+    },
+    {
+      "start": 30.12,
+      "end": 35.78,
+      "text": "O histórico fornecido contém 49896 observações horárias."
+    },
+    {
+      "start": 36.24,
+      "end": 39.72,
+      "text": "A cobertura é de noventa e oito vírgula zero dois por cento."
+    },
+    {
+      "start": 40.0,
+      "end": 43.42,
+      "text": "A curva apresenta médias diárias dos valores disponíveis."
+    },
+    {
+      "start": 43.9,
+      "end": 46.48,
+      "text": "Essas médias podem suavizar picos horários."
+    },
+    {
+      "start": 48.313,
+      "end": 52.753,
+      "text": "Existem mil e oito horas ausentes, distribuídas em trinta episódios."
+    },
+    {
+      "start": 53.013,
+      "end": 56.573,
+      "text": "A maior lacuna contém cento e vinte horas sem observação."
+    },
+    {
+      "start": 56.953,
+      "end": 61.373,
+      "text": "As ausências interrompem a curva: não foram preenchidas nem transformadas"
+    },
+    {
+      "start": 61.373,
+      "end": 62.673,
+      "text": "em concentração zero."
+    },
+    {
+      "start": 64.432,
+      "end": 69.092,
+      "text": "A aplicação confere horários, unidades e duplicações, alinha as fontes"
+    },
+    {
+      "start": 69.092,
+      "end": 72.652,
+      "text": "na grade horária e organiza os conjuntos supervisionados."
+    },
+    {
+      "start": 73.092,
+      "end": 75.672,
+      "text": "Os valores de concentração são preservados."
+    },
+    {
+      "start": 76.152,
+      "end": 79.152,
+      "text": "Este fluxo explica operações da mesma aplicação;"
+    },
+    {
+      "start": 79.472,
+      "end": 83.212,
+      "text": "não representa sistemas independentes nem uma gravação da tela."
+    },
+    {
+      "start": 84.942,
+      "end": 89.382,
+      "text": "Na origem deste exemplo, as entradas usam somente horários anteriores."
+    },
+    {
+      "start": 89.742,
+      "end": 94.142,
+      "text": "Os alvos são as concentrações observadas uma, três e seis horas depois."
+    },
+    {
+      "start": 94.722,
+      "end": 100.682,
+      "text": "Os marcadores são dados históricos usados para aprender e avaliar no futuro. Não são previsões."
+    },
+    {
+      "start": 101.162,
+      "end": 105.382,
+      "text": "A disponibilidade com uma hora de atraso é uma hipótese retrospectiva,"
+    },
+    {
+      "start": 105.642,
+      "end": 107.162,
+      "text": "não uma latência comprovada."
+    },
+    {
+      "start": 108.889,
+      "end": 113.089,
+      "text": "O próximo passo é estabelecer a persistência como referência e treinar"
+    },
+    {
+      "start": 113.089,
+      "end": 115.209,
+      "text": "Random Forest e LSTM."
+    },
+    {
+      "start": 115.609,
+      "end": 120.009,
+      "text": "A avaliação deve usar separação cronológica, os mesmos períodos de teste"
+    },
+    {
+      "start": 120.009,
+      "end": 122.029,
+      "text": "e métricas de erro por horizonte."
+    },
+    {
+      "start": 122.409,
+      "end": 125.229,
+      "text": "Ainda não há resultados preditivos para apresentar."
+    },
+    {
+      "start": 126.88,
+      "end": 131.56,
+      "text": "A preparação torna os dados verificáveis e explicita suas limitações."
+    },
+    {
+      "start": 131.9,
+      "end": 135.94,
+      "text": "O site reúne a série, as lacunas, o método e os materiais."
+    },
+    {
+      "start": 136.28,
+      "end": 140.38,
+      "text": "Explore os dados e acompanhe a próxima etapa: verificar o quanto é"
+    },
+    {
+      "start": 140.38,
+      "end": 143.62,
+      "text": "possível antecipar o PM dois ponto cinco em Luanda."
+    }
+  ]
+}

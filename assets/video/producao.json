@@ -1,86 +1,127 @@
 {
-  "duration_seconds": 177.994,
-  "voice": "Joana — macOS, síntese de voz",
-  "speech_rate_wpm": 156,
-  "resolution": "1280x720",
-  "frame_rate": 24,
+  "created": "2026-11-26",
+  "framework": "Hyperframes 0.9.100",
+  "voice": "pt-BR-FranciscaNeural — Azure Speech, voz sintética",
+  "locale": "pt-BR",
+  "duration_seconds": 145.4,
+  "resolution": "1920x1080",
+  "frame_rate": 30,
+  "audio": "AAC 48 kHz; loudness target -16 LUFS, true peak -1.5 dBTP",
   "captions": {
-    "language": "pt",
-    "cues": 48,
-    "alignment": "proporcional dentro da fala detectada de cada frase; revisão palavra-a-palavra pendente"
+    "cues": 34,
+    "alignment": "local-whisper-word-alignment-original-script",
+    "human_word_by_word_review": "pending"
   },
   "scenes": [
     {
-      "scene": 1,
+      "id": "pergunta",
+      "title": "Podemos antecipar o PM2.5?",
+      "narration": "O projeto investiga partículas finas no ar de Luanda. A pergunta é: usando dados do passado, podemos antecipar a concentração uma, três ou seis horas depois?",
       "start": 0,
-      "duration": 16.776,
-      "title": "O que estamos a tentar antecipar?",
-      "kind": "city"
+      "duration": 12.16,
+      "audio": true
     },
     {
-      "scene": 2,
-      "start": 16.776,
-      "duration": 18.204,
-      "title": "O contexto não é uma comparação",
-      "kind": "world"
+      "id": "fontes",
+      "title": "A mesma hora, informações diferentes",
+      "narration": "Os arquivos atribuídos à OpenWeather reúnem concentrações de PM dois ponto cinco e dados meteorológicos, como temperatura, umidade, pressão e vento. A integração usa os mesmos horários em UTC. Coincidência no tempo não demonstra causalidade.",
+      "start": 12.16,
+      "duration": 17.961,
+      "audio": true
     },
     {
-      "scene": 3,
-      "start": 34.98,
-      "duration": 16.44,
-      "title": "Duas fontes, a mesma hora",
-      "kind": "sources"
+      "id": "serie",
+      "title": "O que os dados mostram?",
+      "narration": "O histórico fornecido contém 49896 observações horárias. A cobertura é de noventa e oito vírgula zero dois por cento. A curva apresenta médias diárias dos valores disponíveis. Essas médias podem suavizar picos horários.",
+      "start": 30.12,
+      "duration": 18.193,
+      "audio": true
     },
     {
-      "scene": 4,
-      "start": 51.42,
-      "duration": 17.984,
-      "title": "Veja a série, não apenas os números",
-      "kind": "series"
+      "id": "lacunas",
+      "title": "Uma lacuna não é zero",
+      "narration": "Existem mil e oito horas ausentes, distribuídas em trinta episódios. A maior lacuna contém cento e vinte horas sem observação. As ausências interrompem a curva: não foram preenchidas nem transformadas em concentração zero.",
+      "start": 48.313,
+      "duration": 16.118,
+      "audio": true
     },
     {
-      "scene": 5,
-      "start": 69.404,
-      "duration": 15.511,
-      "title": "Uma lacuna não vale zero",
-      "kind": "gaps"
+      "id": "preparacao",
+      "title": "Uma aplicação, operações rastreáveis",
+      "narration": "A aplicação confere horários, unidades e duplicações, alinha as fontes na grade horária e organiza os conjuntos supervisionados. Os valores de concentração são preservados. Este fluxo explica operações da mesma aplicação; não representa sistemas independentes nem uma gravação da tela.",
+      "start": 64.432,
+      "duration": 20.51,
+      "audio": true
     },
     {
-      "scene": 6,
-      "start": 84.915,
-      "duration": 17.29,
-      "title": "O que a preparação transforma?",
-      "kind": "pipeline"
+      "id": "horizontes",
+      "title": "O passado entra. O futuro é o alvo.",
+      "narration": "Na origem deste exemplo, as entradas usam somente horários anteriores. Os alvos são as concentrações observadas uma, três e seis horas depois. Os marcadores são dados históricos usados para aprender e avaliar no futuro. Não são previsões. A disponibilidade com uma hora de atraso é uma hipótese retrospectiva, não uma latência comprovada.",
+      "start": 84.942,
+      "duration": 23.947,
+      "audio": true
     },
     {
-      "scene": 7,
-      "start": 102.205,
-      "duration": 19.365,
-      "title": "As entradas olham apenas para trás",
-      "kind": "features"
+      "id": "avaliacao",
+      "title": "Comparar antes de concluir",
+      "narration": "O próximo passo é estabelecer a persistência como referência e treinar Random Forest e LSTM. A avaliação deve usar separação cronológica, os mesmos períodos de teste e métricas de erro por horizonte. Ainda não há resultados preditivos para apresentar.",
+      "start": 108.889,
+      "duration": 17.992,
+      "audio": true
     },
     {
-      "scene": 8,
-      "start": 121.57,
-      "duration": 18.691,
-      "title": "Depois de t estão os alvos",
-      "kind": "horizons"
-    },
-    {
-      "scene": 9,
-      "start": 140.261,
-      "duration": 18.832,
-      "title": "Nem toda hora forma uma amostra",
-      "kind": "samples"
-    },
-    {
-      "scene": 10,
-      "start": 159.093,
-      "duration": 18.901,
-      "title": "A comparação ainda está por fazer",
-      "kind": "future"
+      "id": "conclusao",
+      "title": "Dados preparados. Pesquisa em evolução.",
+      "narration": "A preparação torna os dados verificáveis e explicita suas limitações. O site reúne a série, as lacunas, o método e os materiais. Explore os dados e acompanhe a próxima etapa: verificar o quanto é possível antecipar o PM dois ponto cinco em Luanda.",
+      "start": 126.88,
+      "duration": 18.489,
+      "audio": true
     }
   ],
-  "data": "assets/data/audit.json",
-  "nature": "Animação do método e dos CSV; não é gravação da aplicação, filmagem local ou resultado preditivo."
+  "source_audio_hashes": [
+    {
+      "scene": "pergunta",
+      "match_ratio": 0.9811,
+      "audio_sha256": "0fe1fa9bcf9a398cf46ea41f01a3f8a57a4888a143ad00fb4e209cc9bab2eae6"
+    },
+    {
+      "scene": "fontes",
+      "match_ratio": 0.9859,
+      "audio_sha256": "1fb7037e2c89c0df96cbc6e6a46b4551b7d3e0e3ac6bf5df8ff93af9cc0e0a32"
+    },
+    {
+      "scene": "serie",
+      "match_ratio": 1.0,
+      "audio_sha256": "619d3e5548669ed8cea7fbbb2e578cc730c365655c095b2241cc11f9b0c13274"
+    },
+    {
+      "scene": "lacunas",
+      "match_ratio": 1.0,
+      "audio_sha256": "2cd947974c8577172f54750da08034b53415da384418019ee646e096e977cc7e"
+    },
+    {
+      "scene": "preparacao",
+      "match_ratio": 0.9877,
+      "audio_sha256": "b7e1ece446f9e7d6f33d1e5d6ac5a0e24e380ab83c5ccb08cd28b02f9d644d43"
+    },
+    {
+      "scene": "horizontes",
+      "match_ratio": 0.9905,
+      "audio_sha256": "923ffe4f6fb1bb91f913cb83b28c372c06f08129da85e364e2c4b45e469a91d1"
+    },
+    {
+      "scene": "avaliacao",
+      "match_ratio": 0.9873,
+      "audio_sha256": "22fb8e022ff0263ad34098ef0887e0a27693541a90962130b5c28d90674fee8b"
+    },
+    {
+      "scene": "conclusao",
+      "match_ratio": 0.9885,
+      "audio_sha256": "36c2bbacd5a6783003ff3d3663d21e16cb9006827d8de3d10a2cc4d4317ca448"
+    }
+  ],
+  "variants": {
+    "pm25-luanda.mp4": "73cfa3b2630cb7eb8fe9ccced06e2f5275644e60e2aee3280457c7b5e3fb5aa9",
+    "pm25-luanda-hyperframes.mp4": "5f579a676d0c35fc9d4f48cae5332d9af5540659eec61f073e3066019420cb7c"
+  }
 }

@@ -488,3 +488,21 @@ Implementados leitores de valores por rato/toque nos três gráficos, indicadore
 Executado em Chromium: 360 px escuro e 1440 px claro, movimento reduzido; hover dos três gráficos, lacuna de PM2.5 de 31/03/2025 sem valor zero, Escape e reabertura, temperatura inicial de 27,20 °C, setas/Home/End, alvo histórico de +1 h de 10,49 µg/m³. Toque em 360 px confirmou alvo de +3 h de 8,75 µg/m³. Sem erros JS ou overflow horizontal nos cenários. Sem JS em 360 px, os três painéis e os gráficos permanecem acessíveis. Capturas inspeccionadas: concentração em 360 escuro e temperatura em 1440 claro. Sintaxe JS, IDs/destinos locais e diff verificados.
 
 Pendentes: leitores de ecrã, Safari/Firefox, dispositivos físicos e testes com utilizadores. Não foi executada medição formal de desempenho; eventos de movimento são agrupados com requestAnimationFrame. Sem publicação.
+
+## Prévia Hyperframes — 26/11/2026
+
+Projecto isolado `video-hyperframes/`, oito cenas em 1920×1080, ~129 s estimados, roteiro pt-BR e síntese Azure preparada via REST. Hyperframes 0.9.100 check: zero erros; lint/runtime/layout/motion/contrast sem avisos após ajustes. Craft mantém avisos de silêncio e texto pequeno em gráfico. Folhas de contacto inspeccionadas. Python compilado e diff conferido. Sem credenciais, o script de narração encerra antes de chamar a rede. Não foi feita síntese Azure, avaliação de voz, exportação final, alinhamento de legendas ou substituição do vídeo do site. Ver REVIEW e README da pasta de autoria para etapas pendentes. Sem publicação.
+
+## Ligação Azure Speech — 26/11/2026
+
+Após erro reportado na amostra, reproduzida falha SSLCertVerificationError no Python 3.12 do Mac. Script passa a carregar certificados públicos dos porta-chaves do sistema macOS no contexto SSL, mantendo validação de cadeia e hostname. Pedido sem credenciais ao endpoint regional: TLS validado e HTTP 401 esperado. Não houve síntese, envio de chave ou consumo de narração nesta verificação. Diagnósticos separados para TLS, ligação/DNS, timeout, HTTP e resposta WAV inválida. Testes simulados de TLS, DNS, 401 e WAV inválido passaram, sem chave na mensagem; diff conferido. Síntese autenticada e audição continuam dependentes da execução pelo utilizador.
+
+## Entrega Hyperframes + Azure Speech — 26/11/2026
+
+O autor gerou os oito áudios localmente com o recurso Azure Speech. Montagem efectivamente renderizada pelo Hyperframes 0.9.100: H.264, 1920×1080, 30 fps, 145,4 s; AAC 48 kHz. Vídeo web ~5,8 MiB e versão com legendas incorporadas ~4,6 MiB. FFprobe confirmou resolução, codecs, duração e áudio. FFmpeg descodificou o ficheiro inteiro sem erros; medição após normalização: -16,00 LUFS integrados, pico verdadeiro -3,05 dBTP e LRA 3,30 LU. Não foi feita audição pelo agente; pronúncia e naturalidade da narração completa continuam para revisão humana.
+
+34 legendas alinhadas localmente ao áudio por palavras, com o texto original preservado, sem sobreposição de tempos, mínimo 1,3 s. Reconhecimento não foi usado para alterar o roteiro. Oito capítulos, capa, transcrição e manifesto substituem os materiais da versão anterior. Hashes de áudios e versões finais no manifesto. Credenciais não fazem parte dos ficheiros.
+
+Hyperframes check: zero erros de execução, layout, áudio e contraste; aviso mantido apenas sobre 34 clips na camada de legendas. Inspeccionadas folhas de cenas e telemóvel, cortes de cena e quadro extraído do MP4 final. Corrigidos sobreposição de legenda/valores e tema escuro dos SVG sobre fundo claro; SVG científicos originais inalterados.
+
+Chromium em 360 e 1440 px: vídeo carrega com 145,4 s, 1920×1080; 34 legendas pt-BR activas; oito capítulos; Enter no último capítulo posiciona em 126,88 s; reprodução muda o tempo; sem erros JS ou overflow horizontal. Captura móvel inspeccionada. Sem JavaScript: leitor nativo e oito ligações temporais disponíveis. Teste usa servidor local com suporte HTTP Range; o servidor simples sem Range inicialmente impediu avançar no vídeo, sem defeito no ficheiro/código do leitor. Parser de IDs/destinos locais e diff passaram. Leitor de ecrã, Safari/Firefox, dispositivos físicos, pronúncia e sincronização palavra por palavra permanecem pendentes. Backup da versão anterior em /tmp/pm25-video-before-hyperframes. Sem publicação ou alteração da aplicação.
