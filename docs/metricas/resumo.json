@@ -1,0 +1,55 @@
+{
+  "cutoff_exclusive": "2026-12-15T16:35:29.199Z",
+  "first_usage": "2026-11-10T14:29:51.971Z",
+  "last_usage": "2026-12-15T16:30:47.680Z",
+  "usage_records": 585,
+  "turns_with_usage": 65,
+  "started_turns": 65,
+  "completed_turns": 64,
+  "compactions": 2,
+  "sum_unique_response_usage": {
+    "input_tokens": 126334604,
+    "cached_input_tokens": 123776852,
+    "output_tokens": 420755,
+    "reasoning_output_tokens": 99438,
+    "total_tokens": 126755359
+  },
+  "last_cumulative_event": {
+    "input_tokens": 125283383,
+    "cached_input_tokens": 122725972,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 412047,
+    "reasoning_output_tokens": 99438,
+    "total_tokens": 125695430
+  },
+  "last_cumulative_timestamp": "2026-12-15T16:30:47.680Z",
+  "difference_total_tokens": 1059929,
+  "models_recorded": {
+    "gpt-6.1-sol": 65
+  },
+  "context_windows_reported": [
+    475000
+  ],
+  "input_tokens_min": 18685,
+  "input_tokens_max": 450465,
+  "input_tokens_mean": 215956.58803418803,
+  "agent_duration_sum_seconds": 12500.912,
+  "agent_duration_median_seconds": 76.243,
+  "ttft_count": 64,
+  "ttft_mean_seconds": 10.890109375,
+  "ttft_p50_seconds": 3.2939999999999996,
+  "ttft_p95_seconds": 48.26889999999982,
+  "ttft_p99_seconds": 128.82558999999975,
+  "ttft_min_seconds": 1.185,
+  "ttft_max_seconds": 189.436,
+  "source_fingerprints": [
+    {
+      "sha256": "400a0e78e76f2b5ee978357aa4506ce54c69a2fe54d1d985fbf5c91a184e2403",
+      "compressed": false
+    },
+    {
+      "sha256": "a8596042379fdc9ed0d501229733a59994bd72d2b3805a0e9bdb1a11f527b0a7",
+      "compressed": true
+    }
+  ]
+}
