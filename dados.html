@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dados de Luanda | PM2.5 em Luanda</title>
+  <meta name="description" content="Explore a série diária de PM2.5 em Luanda, as lacunas, a distribuição e os exemplos de preparação de dados.">
+  <meta name="theme-color" content="#f4f3ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171b21" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dados de Luanda | PM2.5 em Luanda">
+  <meta property="og:description" content="Explore a série diária de PM2.5 em Luanda, as lacunas, a distribuição e os exemplos de preparação de dados.">
+  <meta property="og:url" content="https://liaa-jeorgel.github.io/dados.html">
+  <meta property="og:image" content="https://liaa-jeorgel.github.io/assets/social.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218.1">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261217.6">
+  <script src="assets/site.js?v=20261217.6" defer></script>
+  <script src="assets/data/luanda-series.js" defer></script>
+  <script src="assets/scientific-charts.js" defer></script>
+  <script src="assets/dataset-demo.js" defer></script>
+</head>
+<body class="study-site study-data">
+  <a class="site-skip" href="#principal">Saltar para o conteúdo</a>
+  <header class="study-header">
+    <div class="site-wrap study-header-inner">
+      <a class="study-brand" href="index.html">
+        <span class="study-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+        </span>
+        PM2.5 em Luanda
+      </a>
+      <nav class="study-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="pm25.html">PM2.5</a>
+        <a href="dados.html" aria-current="page">Dados</a>
+        <a href="metodo.html">Método</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="principal" tabindex="-1">
+    <div id="dados" class="site-wrap">
+      <header id="resultados" class="study-page-intro study-data-intro">
+        <div>
+          <p class="study-kicker">SÉRIE HISTÓRICA · DEZ 2020–SET 2026</p>
+          <h1>Dados de Luanda</h1>
+          <p class="study-lead">Compare as médias diárias de PM2.5 e veja as lacunas.</p>
+        </div>
+        <a class="study-text-link" href="#dataset-multivariado">Experimentar uma amostra <span aria-hidden="true">↓</span></a>
+      </header>
+
+      <section id="painel-historico" class="study-chart-card" aria-label="Painel de dados">
+        <div class="sci-tabs" hidden role="tablist" aria-label="Vistas do painel de dados">
+          <button id="sci-tab-series" type="button" class="sci-tab" role="tab" aria-controls="sci-panel-series" aria-selected="true" data-sci-tab="series">Série histórica</button>
+          <button id="sci-tab-dist" type="button" class="sci-tab" role="tab" aria-controls="sci-panel-dist" aria-selected="false" tabindex="-1" data-sci-tab="dist">Padrões</button>
+          <button id="sci-tab-compare" type="button" class="sci-tab" role="tab" aria-controls="sci-panel-compare" aria-selected="false" tabindex="-1" data-sci-tab="compare">Preparação</button>
+          <button id="sci-tab-horizons" type="button" class="sci-tab" role="tab" aria-controls="sci-panel-horizons" aria-selected="false" tabindex="-1" data-sci-tab="horizons">Horizontes</button>
+        </div>
+
+        <div id="sci-panel-series" class="sci-panel" data-sci-panel="series" role="tabpanel" aria-labelledby="sci-tab-series" tabindex="0">
+          <div class="sci-toolbar" hidden>
+            <div class="sci-quick-controls">
+              <div class="sci-field">
+                <label for="sci-year">Ano</label>
+                <select id="sci-year">
+                  <option value="todos">Todos os anos</option>
+                  <option value="2020">2020 (Dez)</option>
+                  <option value="2021">2021</option>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026 (Jan–Set)</option>
+                </select>
+              </div>
+              <div class="sci-btn-row" role="group" aria-label="Zoom do gráfico">
+                <button type="button" class="sci-mini-btn" id="sci-zoom-in">Zoom +</button>
+                <button type="button" class="sci-mini-btn" id="sci-zoom-out">Zoom −</button>
+                <button type="button" class="sci-mini-btn" id="sci-zoom-reset">Repor</button>
+              </div>
+            </div>
+            <details class="study-details study-chart-options">
+              <summary>Filtros e camadas</summary>
+              <div class="study-details-body">
+                <div class="sci-control-group">
+                  <div class="sci-field">
+                    <label for="sci-month">Mês</label>
+                    <select id="sci-month">
+                      <option value="todos">Todos os meses</option>
+                      <option value="01">Janeiro</option><option value="02">Fevereiro</option>
+                      <option value="03">Março</option><option value="04">Abril</option>
+                      <option value="05">Maio</option><option value="06">Junho</option>
+                      <option value="07">Julho</option><option value="08">Agosto</option>
+                      <option value="09">Setembro</option><option value="10">Outubro</option>
+                      <option value="11">Novembro</option><option value="12">Dezembro</option>
+                    </select>
+                  </div>
+                  <div class="sci-field">
+                    <label for="sci-met">Comparar com meteorologia</label>
+                    <select id="sci-met">
+                      <option value="none">Nenhuma</option>
+                      <option value="temp">Temperatura (°C)</option>
+                      <option value="hum">Humidade relativa (%)</option>
+                      <option value="wind">Velocidade do vento (m/s)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="sci-btn-row" role="group" aria-label="Camadas do gráfico">
+                  <button type="button" class="sci-mini-btn" id="sci-toggle-range" aria-pressed="false">Mínimos e máximos</button>
+                  <button type="button" class="sci-mini-btn" id="sci-toggle-gaps" aria-pressed="true">Mostrar lacunas</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <p id="sci-series-status" class="small" role="status">Série histórica de dezembro de 2020 a setembro de 2026, em UTC.</p>
+          <div class="sci-chart-stage" id="sci-series-stage">
+            <picture class="sci-fallback">
+              <source media="(max-width: 600px)" srcset="assets/data/pm25-todos-mobile.svg">
+              <img src="assets/data/pm25-todos.svg" width="1000" height="440" alt="Médias diárias de PM2.5 em Luanda. Uma faixa assinala as horas sem observação.">
+            </picture>
+          </div>
+
+          <div id="sci-series-legend" class="sci-legend" hidden>
+            <span class="sci-legend-item"><i class="sci-swatch is-pm" aria-hidden="true"></i> Média diária de PM2.5</span>
+            <span class="sci-legend-item" id="sci-range-key" hidden><i class="sci-swatch is-range" aria-hidden="true"></i> Mínimo e máximo diários</span>
+            <span class="sci-legend-item" id="sci-gaps-key"><i class="sci-swatch is-gap" aria-hidden="true"></i> Dados em falta</span>
+            <span class="sci-legend-item" id="sci-met-key" hidden><i class="sci-swatch is-met" aria-hidden="true"></i> Meteorologia</span>
+          </div>
+
+          <div class="sci-inspector" hidden>
+            <div class="sci-inspect-control">
+              <div><label for="sci-inspect-day">Consultar um dia</label> <strong id="sci-inspect-date"></strong></div>
+              <input id="sci-inspect-day" type="range" min="0" step="1">
+            </div>
+            <div class="sci-inspect-values" aria-label="Dados do dia seleccionado">
+              <strong id="sci-inspect-mean"></strong>
+              <span id="sci-inspect-hours"></span>
+              <span id="sci-inspect-range"></span>
+              <span id="sci-inspect-weather"></span>
+            </div>
+          </div>
+
+          <div class="sci-kpis" aria-label="Indicadores do período seleccionado">
+            <div class="sci-kpi"><span>Média no período</span><strong id="sci-kpi-mean">24,44 µg/m³</strong></div>
+            <div class="sci-kpi"><span>Maior valor horário</span><strong id="sci-kpi-max">568,32 µg/m³</strong></div>
+            <div class="sci-kpi"><span>Horas com dados</span><strong id="sci-kpi-cov">98,02%</strong></div>
+            <div class="sci-kpi"><span>Horas em falta</span><strong id="sci-kpi-miss">1.008 h</strong></div>
+          </div>
+        </div>
+
+        <div id="sci-panel-dist" class="sci-panel" data-sci-panel="dist" role="tabpanel" aria-labelledby="sci-tab-dist" tabindex="0" hidden>
+          <div class="sci-two-col">
+            <section class="sci-subcard">
+              <h3>Distribuição das médias diárias</h3>
+              <p>Dias por intervalo de concentração em µg/m³.</p>
+              <ol id="sci-histogram" class="sci-bars" aria-label="Intervalos de concentração e número de dias" role="list"></ol>
+            </section>
+            <section class="sci-subcard">
+              <h3>Sazonalidade mensal</h3>
+              <p>Julho teve a maior média mensal da série.</p>
+              <ol id="sci-season" class="sci-bars" aria-label="Concentração média por mês" role="list"></ol>
+            </section>
+          </div>
+          <div class="quartile-strip" aria-label="Resumo das concentrações horárias em µg/m³">
+            <div><span>Mínimo</span><strong>0,00</strong></div>
+            <div><span>Q1 (25%)</span><strong>7,12</strong></div>
+            <div><span>Mediana (50%)</span><strong>11,93</strong></div>
+            <div><span>Q3 (75%)</span><strong>23,52</strong></div>
+            <div><span>Média (±DP)</span><strong>24,44 ± 38,12</strong></div>
+            <div><span>Máximo</span><strong>568,32</strong></div>
+          </div>
+        </div>
+
+        <div id="sci-panel-compare" class="sci-panel" data-sci-panel="compare" role="tabpanel" aria-labelledby="sci-tab-compare" tabindex="0" hidden>
+          <div class="study-prep">
+            <header class="study-prep-heading">
+              <h3>Dos ficheiros à grade horária</h3>
+              <p>Uma posição em UTC para cada hora, incluindo as horas sem PM2.5.</p>
+            </header>
+
+            <div class="study-prep-cards">
+              <details class="study-details study-prep-card">
+                <summary>
+                  <span class="study-prep-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h4"/></svg>
+                  </span>
+                  <span class="study-prep-card-title">Antes da preparação</span>
+                  <span class="study-prep-metric"><strong>49.896</strong> registos horários de PM2.5</span>
+                  <span class="study-prep-fact">30 interrupções na série</span>
+                </summary>
+                <div class="study-details-body study-prep-facts">
+                  <dl>
+                    <div><dt>Horas ausentes</dt><dd>Maior interrupção de PM2.5: 120 horas seguidas.</dd></div>
+                    <div><dt>Formatos de origem</dt><dd>As datas estavam em formato Unix e as temperaturas em Kelvin.</dd></div>
+                    <div><dt>Registos repetidos</dt><dd>146 registos meteorológicos duplicados, sem conflitos nos valores usados.</dd></div>
+                  </dl>
+                </div>
+              </details>
+
+              <details class="study-details study-prep-card study-prep-card-grid">
+                <summary>
+                  <span class="study-prep-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18m-12 0v10m6-10v10M8 3v4m8-4v4"/></svg>
+                  </span>
+                  <span class="study-prep-card-title">Grade horária em UTC</span>
+                  <span class="study-prep-metric"><strong>50.904</strong> posições na linha do tempo</span>
+                  <span class="study-prep-fact">49.896 com registo · 1.008 em falta</span>
+                  <span class="study-prep-coverage" aria-hidden="true"></span>
+                </summary>
+                <div class="study-details-body study-prep-facts">
+                  <dl>
+                    <div><dt>Uma posição por hora</dt><dd>PM2.5 e meteorologia alinhados por hora. As lacunas ficam assinaladas.</dd></div>
+                    <div><dt>Valores preservados</dt><dd>Os valores incluem 5.816 extremos assinalados pelo intervalo interquartil.</dd></div>
+                    <div><dt>Verificações</dt><dd>O <a href="assets/materiais/preparacao-pm25.pdf">relatório de preparação</a> regista 12 de 12 validações aprovadas.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+
+            <section class="study-prep-example" aria-labelledby="prep-example-title">
+              <header>
+                <h4 id="prep-example-title">Como aparece uma hora em falta?</h4>
+                <p>Exemplo ilustrativo. Seleccione uma hora na grade para comparar.</p>
+              </header>
+              <div class="study-prep-timeline">
+                <div class="study-prep-row">
+                  <strong>Nos ficheiros de origem</strong>
+                  <ol class="study-prep-hours" role="list" aria-label="Horas com registo nos ficheiros de origem">
+                    <li><span>08h</span><small>Com registo</small></li>
+                    <li><span>10h</span><small>Com registo</small></li>
+                    <li><span>11h</span><small>Com registo</small></li>
+                  </ol>
+                </div>
+                <div class="study-prep-row">
+                  <strong>Na grade horária</strong>
+                  <div class="study-prep-hours" role="group" aria-label="Escolher uma posição da grade horária">
+                    <button type="button" data-prep-hour="08h" aria-pressed="false"><span>08h</span><small>Com registo</small></button>
+                    <button type="button" class="is-gap" data-prep-hour="09h" data-prep-gap aria-pressed="true"><span>09h</span><small>Em falta</small></button>
+                    <button type="button" data-prep-hour="10h" aria-pressed="false"><span>10h</span><small>Com registo</small></button>
+                    <button type="button" data-prep-hour="11h" aria-pressed="false"><span>11h</span><small>Com registo</small></button>
+                  </div>
+                </div>
+              </div>
+              <p class="study-prep-readout" role="status"><strong data-prep-selected>09h em UTC</strong> <span data-prep-explanation>Não havia registo às 09h. A grade inclui essa hora e assinala-a como ausente.</span></p>
+            </section>
+          </div>
+        </div>
+
+        <div id="sci-panel-horizons" class="sci-panel" data-sci-panel="horizons" role="tabpanel" aria-labelledby="sci-tab-horizons" tabindex="0" hidden>
+          <h3>O que acontece depois da hora de referência?</h3>
+          <p class="sci-panel-note">Origem em <strong>02/12/2020 às 12:00 UTC</strong>. Seleccione um horizonte para ver o valor observado depois.</p>
+          <div class="sci-chart-stage" id="sci-horizon-stage">
+            <svg id="sci-horizons-svg" role="img" aria-label="Histórico e alvos de 1, 3 e 6 horas"></svg>
+          </div>
+          <div class="sci-legend">
+            <span class="sci-legend-item"><i class="sci-swatch is-met" aria-hidden="true"></i> Histórico anterior à origem</span>
+            <span class="sci-legend-item"><i class="sci-swatch is-pm" aria-hidden="true"></i> Valores observados depois da origem</span>
+            <span class="sci-legend-item"><i class="sci-swatch is-pred" aria-hidden="true"></i> Persistência ilustrativa</span>
+          </div>
+          <div class="sci-horizon-readouts" role="group" aria-label="Alvos históricos por horizonte">
+            <button type="button" class="sci-mini-btn" data-chart-horizon="1" aria-pressed="true"><span>+1 hora</span><strong>10,49 µg/m³</strong></button>
+            <button type="button" class="sci-mini-btn" data-chart-horizon="3" aria-pressed="false"><span>+3 horas</span><strong>8,75 µg/m³</strong></button>
+            <button type="button" class="sci-mini-btn" data-chart-horizon="6" aria-pressed="false"><span>+6 horas</span><strong>9,67 µg/m³</strong></button>
+          </div>
+        </div>
+
+        <details class="portal-details">
+          <summary>Descarregar dados e auditoria</summary>
+          <div class="portal-details-body">
+            <ul class="study-resources">
+              <li><a href="assets/data/serie-diaria.csv" download>Série diária e meteorologia (CSV)</a></li>
+              <li><a href="assets/data/cobertura-mensal.csv" download>Cobertura mensal (CSV)</a></li>
+              <li><a href="assets/data/exemplo-horario.csv" download>Amostra horária de 02/12/2020 (CSV)</a></li>
+              <li><a href="assets/data/lacunas.json" download>30 episódios de lacuna (JSON)</a></li>
+              <li><a href="assets/data/audit.json" download>Auditoria e hashes SHA-256 (JSON)</a></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+      <p class="study-chart-source">Fonte: estimativas da OpenWeather, organizadas em UTC. <a href="pm25.html#concentracoes">Como ler a concentração</a>.</p>
+
+      <details id="dataset-multivariado" class="study-details study-dataset">
+        <summary>Experimentar a preparação de uma amostra</summary>
+        <div class="study-details-body">
+          <p>Mude o horizonte e a hora de referência. Veja os valores históricos usados e o alvo correspondente.</p>
+          <div class="ds-demo-box">
+          <div class="ds-demo-controls">
+            <div class="ds-horizon-pills" role="group" aria-label="Seleccionar horizonte supervisionado">
+              <button type="button" class="ds-horizon-btn" data-ds-horizon="1" aria-pressed="true">1 hora</button>
+              <button type="button" class="ds-horizon-btn" data-ds-horizon="3" aria-pressed="false">3 horas</button>
+              <button type="button" class="ds-horizon-btn" data-ds-horizon="6" aria-pressed="false">6 horas</button>
+            </div>
+            <div class="ds-origin-slider-wrap">
+              <label for="ds-origin-slider">Origem <em>t</em>: <strong id="ds-origin-label">2020-12-02 12:00 UTC</strong></label>
+              <input id="ds-origin-slider" type="range" min="24" max="31" value="24">
+            </div>
+          </div>
+
+          <div class="ds-sim-grid">
+            <div class="ds-feature-live">
+              <h4>Valores usados nesta amostra</h4>
+              <div class="ds-live-rows" id="ds-live-cells"></div>
+              <div class="ds-leakage-note">
+                Uma lacuna no histórico necessário ou no alvo exclui a amostra.
+              </div>
+            </div>
+
+            <div>
+              <div class="sci-kpis ds-sample-kpis">
+                <div class="sci-kpi"><span>Amostras elegíveis (em 50.904)</span><strong id="ds-dim-eligible">49.124</strong></div>
+                <div class="sci-kpi"><span>Origens excluídas</span><strong id="ds-dim-excluded">1.780</strong></div>
+                <div class="sci-kpi"><span>Aproveitamento</span><strong id="ds-dim-rate">96,50%</strong></div>
+              </div>
+
+            </div>
+          </div>
+
+
+
+          <details class="portal-details">
+            <summary>Inspeccionar os 39 atributos gerados (excluindo média aritmética da direcção do vento)</summary>
+            <div class="portal-details-body">
+              <div class="ds-attr-filters" role="group" aria-label="Filtrar atributos">
+                <button type="button" class="sci-mini-btn" data-attr-filter="all" aria-pressed="true">Todos (39)</button>
+                <button type="button" class="sci-mini-btn" data-attr-filter="pm" aria-pressed="false">PM2.5 (7)</button>
+                <button type="button" class="sci-mini-btn" data-attr-filter="met" aria-pressed="false">Meteorologia (32)</button>
+                <button type="button" class="sci-mini-btn" data-attr-filter="lag" aria-pressed="false">Desfasamentos (24)</button>
+                <button type="button" class="sci-mini-btn" data-attr-filter="mean" aria-pressed="false">Médias móveis (15)</button>
+              </div>
+              <div id="ds-attr-grid" class="ds-attr-grid"></div>
+            </div>
+          </details>
+        </div>
+        </div>
+      </details>
+
+      <p class="study-next"><a class="study-text-link" href="metodo.html">Como os modelos são comparados e avaliados <span aria-hidden="true">→</span></a></p>
+    </div>
+  </main>
+
+  <footer class="study-footer">
+    <div class="site-wrap study-footer-inner">
+      <p><strong>Jeorgel Chitende</strong><br>UNIPAMPA · PPGES · Laboratório de Inteligência Artificial Aplicada</p>
+      <nav aria-label="Recursos do projecto">
+        <a href="metodo.html#materiais">Materiais</a>
+        <a href="https://github.com/liaa-jeorgel/liaa-jeorgel.github.io">Repositório</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

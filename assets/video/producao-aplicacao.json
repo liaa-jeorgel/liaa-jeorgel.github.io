@@ -1,0 +1,132 @@
+{
+  "created": "2026-12-17",
+  "framework": "Hyperframes 0.9.100",
+  "generator": "scripts/build_hyperframes.py",
+  "voice": "pt-BR-FranciscaNeural — Azure Speech, voz sintética",
+  "locale": "pt-BR",
+  "duration_seconds": 152.6,
+  "resolution": "1920x1080",
+  "frame_rate": 30,
+  "audio": "AAC 48 kHz stereo 128 kbps; loudness target -16 LUFS, true peak -1.5 dBTP",
+  "captions": {
+    "cues": 37,
+    "alignment": "ffmpeg-silencedetect-proportional",
+    "human_word_by_word_review": "pending"
+  },
+  "scenes": [
+    {
+      "id": "app-01-abertura",
+      "title": "PM2.5 Luanda em seis etapas",
+      "narration": "Este vídeo apresenta o funcionamento da aplicação PM dois ponto cinco Luanda, desenvolvida no Laboratório de Inteligência Artificial Aplicada da Unipampa. Em seis etapas encadeadas, o sistema organiza dados históricos para estudar previsões com uma, três e seis horas de antecedência.",
+      "start": 0.0,
+      "duration": 19.891,
+      "audio": true
+    },
+    {
+      "id": "app-02-fontes",
+      "title": "Fontes e proveniência",
+      "narration": "Tudo começa na etapa Fontes. O pesquisador pode carregar arquivos JSON ou CSV de até vinte megabytes, consultar registros por identificador ou abrir o conjunto de referência sem fazer upload.",
+      "start": 19.891,
+      "duration": 14.452,
+      "audio": true
+    },
+    {
+      "id": "app-03-preparacao",
+      "title": "Preparar e preservar",
+      "narration": "Na etapa Preparação, a aplicação executa um diagnóstico em oito passos rastreáveis e doze verificações com assinatura SHA duzentos e cinquenta e seis. Os valores observados são preservados sem alterar a série original.",
+      "start": 34.344,
+      "duration": 15.645,
+      "audio": true
+    },
+    {
+      "id": "app-04-qualidade",
+      "title": "Qualidade e lacunas",
+      "narration": "A grade horária em UTC reúne cinquenta mil novecentas e quatro horas, com noventa e oito vírgula zero dois por cento de cobertura. As mil e oito horas ausentes ficam marcadas como lacunas, nunca transformadas em zero.",
+      "start": 49.989,
+      "duration": 15.302,
+      "audio": true
+    },
+    {
+      "id": "app-05-multivariada-validar",
+      "title": "Meteorologia e validação",
+      "narration": "Na série multivariada, o usuário importa e valida a meteorologia. O formulário em quatro abas confere datas, unidades, pressão ao nível do mar, duplicados e a hipótese retrospectiva de uma hora de atraso.",
+      "start": 65.291,
+      "duration": 15.052,
+      "audio": true
+    },
+    {
+      "id": "app-06-multivariada-resultados",
+      "title": "Atributos e horizontes",
+      "narration": "Após integrar as fontes em UTC, a aplicação gera trinta e nove atributos e três conjuntos supervisionados para uma, três e seis horas. Cada amostra usa apenas o passado, excluindo origens com lacunas.",
+      "start": 80.342,
+      "duration": 15.497,
+      "audio": true
+    },
+    {
+      "id": "app-07-persistencia",
+      "title": "Baseline de persistência",
+      "narration": "Na etapa Persistência, define-se o protocolo temporal em treino, validação e teste, repetindo o último valor disponível como referência. No teste do conjunto de referência, o erro absoluto médio foi de dois vírgula zero três, três vírgula quarenta e cinco e quatro vírgula quarenta e oito microgramas por metro cúbico.",
+      "start": 95.84,
+      "duration": 21.574,
+      "audio": true
+    },
+    {
+      "id": "app-08-previsao",
+      "title": "Previsão experimental",
+      "narration": "A quinta etapa prepara o treino acompanhado de Random Forest e L S T M, nos protocolos residual ou direto. A seleção é congelada na validação antes de revelar o teste. No ambiente analisado, a etapa está pronta para iniciar o treino, ainda sem resultados salvos.",
+      "start": 117.414,
+      "duration": 19.328,
+      "audio": true
+    },
+    {
+      "id": "app-09-avaliacao",
+      "title": "Avaliação consolidada",
+      "narration": "Ao concluir o treino, a Avaliação consolidada é desbloqueada. Essa etapa compara os três modelos nos três horizontes, mede o desvio entre partições, separa o erro em picos extremos e exporta o relatório em PDF.",
+      "start": 136.742,
+      "duration": 15.856,
+      "audio": true
+    }
+  ],
+  "source_audio_hashes": [
+    {
+      "scene": "app-01-abertura",
+      "audio_sha256": "7fdff88d4712b6f1e817c3a4769e52db1365d81c0f6a824574a3dee2a406cad0"
+    },
+    {
+      "scene": "app-02-fontes",
+      "audio_sha256": "d408f0b705ef6d3060c29e6b2f73ad54d252c9dc464822596d7bee0c4afc0f56"
+    },
+    {
+      "scene": "app-03-preparacao",
+      "audio_sha256": "a5d674cdde3081f185cd9540e1866b301cfe8ad3e71e5b6f6b35c08b0940897c"
+    },
+    {
+      "scene": "app-04-qualidade",
+      "audio_sha256": "5c0ae941a30af6ce65deaea51421498c3a37d7c0d2e0177064d2172a2a4c3ebc"
+    },
+    {
+      "scene": "app-05-multivariada-validar",
+      "audio_sha256": "ac03eb94f7536871f129fe8a579c148eab93990ac4ad2d0f24e2be698e5193a6"
+    },
+    {
+      "scene": "app-06-multivariada-resultados",
+      "audio_sha256": "c4c5442ff573476c42af2c2fae11d3f0d49a9d1de28fdb62cb962f625cc78bc6"
+    },
+    {
+      "scene": "app-07-persistencia",
+      "audio_sha256": "eccd641d88ada6cb6b71b7d508ce5fcb0d9d31f72ac38ede8035e14cf0382b1b"
+    },
+    {
+      "scene": "app-08-previsao",
+      "audio_sha256": "4751f6214d7ebd4b02f47f3bae03aafcfc9e15e5adbbc389c816aba26143dfdb"
+    },
+    {
+      "scene": "app-09-avaliacao",
+      "audio_sha256": "a8c458764caabe0bc7b9aee1d66e0adf954d522a62814fd8019752112e6023db"
+    }
+  ],
+  "variants": {
+    "pm25-luanda-aplicacao.mp4": "5df61fa46127f7fbaf1c2dbe77847621db0220d5b530072eaec7887eaa2f12c4"
+  },
+  "nature": "Vídeo ilustrativo construído em Hyperframes 0.9.100 com capturas reais da aplicação local nas Etapas 1 a 5 e esquema ilustrativo na Etapa 6 (bloqueada até concluir a modelação), sem simular execução de Random Forest ou LSTM nem inventar métricas preditivas."
+}

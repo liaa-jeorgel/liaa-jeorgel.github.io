@@ -1,0 +1,30 @@
+PM2.5 em Luanda — Funcionamento da aplicação (Etapas 1 a 6)
+Jeorgel Chitende · UNIPAMPA / PPGES · LIAA
+Voz sintética: Azure Speech, português brasileiro (pt-BR-FranciscaNeural).
+
+PM2.5 Luanda em seis etapas
+Este vídeo apresenta o funcionamento da aplicação PM2.5 Luanda, desenvolvida no LIAA · UNIPAMPA. Em seis etapas encadeadas, o sistema organiza dados históricos para estudar previsões com 1, 3 e 6 horas de antecedência.
+
+Fontes e proveniência
+Tudo começa na etapa Fontes. O pesquisador pode carregar arquivos JSON ou CSV até 20 MiB, consultar registros por identificador ou abrir o conjunto de referência sem fazer upload.
+
+Preparar e preservar
+Na etapa Preparação, a aplicação executa um diagnóstico em 8 passos rastreáveis e 12 verificações com assinatura SHA-256. Os valores observados são preservados sem alterar a série original.
+
+Qualidade e lacunas
+A grade horária em UTC reúne 50.904 horas, com 98,02% de cobertura. As 1.008 horas ausentes ficam marcadas como lacunas, nunca transformadas em zero.
+
+Meteorologia e validação
+Na série multivariada, o usuário importa e valida a meteorologia. O formulário em quatro abas confere datas, unidades, pressão ao nível do mar, duplicados e a hipótese retrospectiva de 1 h de atraso.
+
+Atributos e horizontes
+Após integrar as fontes em UTC, a aplicação gera 39 atributos e três conjuntos supervisionados para 1, 3 e 6 horas. Cada amostra usa apenas o passado, excluindo origens com lacunas.
+
+Baseline de persistência
+Na etapa Persistência, define-se o protocolo temporal em treino, validação e teste, repetindo o último valor disponível como referência. No teste do conjunto de referência, o erro absoluto médio foi de 2,03, 3,45 e 4,48 µg/m³.
+
+Previsão experimental
+A quinta etapa prepara o treino acompanhado de Random Forest e LSTM, nos protocolos residual ou direto. A seleção é congelada na validação antes de revelar o teste. No ambiente analisado, a etapa está pronta para iniciar o treino, ainda sem resultados salvos.
+
+Avaliação consolidada
+Ao concluir o treino, a Avaliação consolidada é desbloqueada. Essa etapa compara os três modelos nos três horizontes, mede o desvio entre partições, separa o erro em picos extremos e exporta o relatório em PDF.

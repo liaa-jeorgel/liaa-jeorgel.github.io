@@ -1,5 +1,5 @@
 {
-  "created": "2026-11-26",
+  "created": "2026-12-17",
   "framework": "Hyperframes 0.9.100",
   "voice": "pt-BR-FranciscaNeural — Azure Speech, voz sintética",
   "locale": "pt-BR",
@@ -121,7 +121,8 @@
     }
   ],
   "variants": {
-    "pm25-luanda.mp4": "73cfa3b2630cb7eb8fe9ccced06e2f5275644e60e2aee3280457c7b5e3fb5aa9",
+    "pm25-luanda.mp4": "2781d914c57d6616e95ab6e97b4d0c3b2c986dd90f9508ef649753bc45643c1e",
     "pm25-luanda-hyperframes.mp4": "5f579a676d0c35fc9d4f48cae5332d9af5540659eec61f073e3066019420cb7c"
-  }
+  },
+  "generator": "scripts/build_hyperframes_estudo.py"
 }

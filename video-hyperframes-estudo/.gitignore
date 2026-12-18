@@ -1,0 +1,6 @@
+.hyperframes/
+node_modules/
+output/
+.env*
+assets/*.wav
+assets/*.voice.json

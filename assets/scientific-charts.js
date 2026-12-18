@@ -1,548 +1,519 @@
-/* Visualização científica interactiva baseada nos dados reais auditados em assets/data/. */
+/* Visualizações interactivas construídas a partir dos CSV públicos. */
 (() => {
   const root = document.querySelector('#dados');
-  if (!root) return;
+  const data = window.luandaChartData;
+  if (!root || !data?.daily.length || !data.hourly.length) return;
 
-  const numFmt = new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const intFmt = new Intl.NumberFormat('pt-PT');
-  const dateFmt = (iso) => new Intl.DateTimeFormat('pt-PT', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+  const number = new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const integer = new Intl.NumberFormat('pt-PT');
+  const date = new Intl.DateTimeFormat('pt-PT', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const dayMs = 86400000;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const daily = data.daily.map(([iso, mean, min, max, observed, total, missing, temp, hum, wind]) => ({
+    iso, day: Date.parse(iso) / dayMs, mean, min, max, observed, total, missing, temp, hum, wind,
+  }));
 
-  /* === 1. SEPARADORES DO PAINEL CIENTÍFICO === */
-  const tabs = [...root.querySelectorAll('[data-sci-tab]')];
+  const tabList = root.querySelector('.sci-tabs');
+  const tabs = [...tabList.querySelectorAll('[data-sci-tab]')];
   const panels = [...root.querySelectorAll('[data-sci-panel]')];
+  let activeTab = 0;
+
+  function positionTabIndicator() {
+    const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = tabs[activeTab];
+    tabList.style.setProperty('--tab-x', `${offsetLeft}px`);
+    tabList.style.setProperty('--tab-y', `${offsetTop}px`);
+    tabList.style.setProperty('--tab-width', `${offsetWidth}px`);
+    tabList.style.setProperty('--tab-height', `${offsetHeight}px`);
+    tabList.classList.add('has-tab-indicator');
+  }
+
   function activateTab(key) {
-    tabs.forEach((tab) => {
+    const nextTab = tabs.findIndex((tab) => tab.dataset.sciTab === key);
+    const direction = Math.sign(nextTab - activeTab);
+    activeTab = nextTab;
+    for (const tab of tabs) {
       const active = tab.dataset.sciTab === key;
       tab.setAttribute('aria-selected', String(active));
-    });
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.sciPanel !== key;
-    });
+      tab.tabIndex = active ? 0 : -1;
+    }
+    for (const panel of panels) {
+      const visible = panel.dataset.sciPanel === key;
+      if (visible && panel.hidden) panel.style.setProperty('--panel-direction', direction);
+      panel.hidden = !visible;
+    }
+    if (!tabList.hidden) positionTabIndicator();
   }
-  tabs.forEach((tab, idx) => {
+
+  function activateLinkedPanel() {
+    const panel = panels.find(({ id }) => `#${id}` === location.hash);
+    if (!panel) return;
+    activateTab(panel.dataset.sciPanel);
+    requestAnimationFrame(() => panel.scrollIntoView({ block: 'nearest' }));
+  }
+
+  tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => activateTab(tab.dataset.sciTab));
-    tab.addEventListener('keydown', (e) => {
-      let next;
-      if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-      if (next !== undefined) {
-        e.preventDefault();
-        activateTab(tabs[next].dataset.sciTab);
-        tabs[next].focus();
+    tab.addEventListener('keydown', (event) => {
+      const previous = (index - 1 + tabs.length) % tabs.length;
+      const next = (index + 1) % tabs.length;
+      const destination = { ArrowLeft: previous, ArrowRight: next, Home: 0, End: tabs.length - 1 }[event.key];
+      if (destination === undefined) return;
+      event.preventDefault();
+      activateTab(tabs[destination].dataset.sciTab);
+      tabs[destination].focus();
+    });
+  });
+
+  function onChartResize(element, draw) {
+    let lastWidth = element.clientWidth;
+    let lastHeight = innerHeight;
+    function update() {
+      const width = element.clientWidth;
+      if (!width || (width === lastWidth && innerHeight === lastHeight)) return;
+      lastWidth = width;
+      lastHeight = innerHeight;
+      draw();
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(element);
+    window.addEventListener('resize', update, { passive: true });
+  }
+
+  function updateAnimatedText(element, value) {
+    if (element.textContent === value) return;
+    const text = document.createElement('span');
+    text.className = 'sci-value-update';
+    text.textContent = value;
+    element.replaceChildren(text);
+  }
+
+  function linePath(rows, x, y, value, isConsecutive = () => true) {
+    let previous = null;
+    let path = '';
+    for (const [index, row] of rows.entries()) {
+      const current = value(row);
+      if (current === null) {
+        previous = null;
+        continue;
       }
-    });
-  });
+      const point = `${x(index).toFixed(1)} ${y(current).toFixed(1)}`;
+      path += previous && isConsecutive(previous, row) ? `L${point} ` : `M${point} l0 0 `;
+      previous = row;
+    }
+    return path;
+  }
 
-  /* === 2. CARREGAMENTO DOS DADOS REAIS === */
-  Promise.all([
-    fetch('assets/data/serie-diaria.csv').then((r) => { if (!r.ok) throw new Error('CSV diário indisponível'); return r.text(); }),
-    fetch('assets/data/lacunas.json').then((r) => { if (!r.ok) throw new Error('Lacunas indisponíveis'); return r.json(); }),
-    fetch('assets/data/exemplo-horario.csv').then((r) => { if (!r.ok) throw new Error('Exemplo horário indisponível'); return r.text(); })
-  ]).then(([dailyCsv, gapsData, hourlyCsv]) => {
-    const dailyRows = dailyCsv.trim().split(/\r?\n/).slice(1).map((line, i) => {
-      const c = line.split(',');
-      return {
-        idx: i,
-        date: c[0],
-        mean: c[1] === '' ? null : Number(c[1]),
-        min: c[2] === '' ? null : Number(c[2]),
-        max: c[3] === '' ? null : Number(c[3]),
-        observed: Number(c[4]),
-        grid: Number(c[5]),
-        missing: Number(c[6]),
-        temp: c[7] === '' ? null : Number(c[7]),
-        hum: c[8] === '' ? null : Number(c[8]),
-        wind: c[9] === '' ? null : Number(c[9])
-      };
-    });
+  function chartGrid(width, padding, y, ticks) {
+    return ticks.map((value) => `
+      <line x1="${padding.l}" y1="${y(value)}" x2="${width - padding.r}" y2="${y(value)}" class="sci-gridline"/>
+      <text x="${padding.l - 6}" y="${y(value) + 4}" text-anchor="end">${integer.format(value)}</text>
+    `).join('');
+  }
 
-    const hourlyRows = hourlyCsv.trim().split(/\r?\n/).slice(1).map((line) => {
-      const c = line.split(',');
-      return {
-        ts: c[0].replace(' ', 'T'),
-        pm25: c[1] === '' ? null : Number(c[1]),
-        iqr: c[3] === 'True'
-      };
-    });
-
-    initTimeSeries(dailyRows, gapsData);
-    initDistribution(dailyRows);
-    initHorizonsChart(hourlyRows);
-  }).catch(() => {
-    // O fallback HTML (imagens SVG estáticas e tabelas) permanece visível caso fetch falhe.
-  });
-
-  /* === 3. TAB A: SÉRIE TEMPORAL COM ZOOM, BRUSH, LACUNAS E METEOROLOGIA === */
-  function initTimeSeries(allRows, gaps) {
+  function initTimeSeries() {
     const stage = root.querySelector('#sci-series-stage');
-    const yearSel = root.querySelector('#sci-year');
-    const monthSel = root.querySelector('#sci-month');
-    const metSel = root.querySelector('#sci-met');
-    const btnRange = root.querySelector('#sci-toggle-range');
-    const btnGaps = root.querySelector('#sci-toggle-gaps');
-    const btnZoomIn = root.querySelector('#sci-zoom-in');
-    const btnZoomOut = root.querySelector('#sci-zoom-out');
-    const btnReset = root.querySelector('#sci-zoom-reset');
-    const statusEl = root.querySelector('#sci-series-status');
-    const kpiMean = root.querySelector('#sci-kpi-mean');
-    const kpiMax = root.querySelector('#sci-kpi-max');
-    const kpiCov = root.querySelector('#sci-kpi-cov');
-    const kpiMiss = root.querySelector('#sci-kpi-miss');
-    if (!stage || !yearSel) return;
-
     const fallback = stage.querySelector('.sci-fallback');
-    if (fallback) fallback.hidden = true;
+    const year = root.querySelector('#sci-year');
+    const month = root.querySelector('#sci-month');
+    const met = root.querySelector('#sci-met');
+    const range = root.querySelector('#sci-toggle-range');
+    const gaps = root.querySelector('#sci-toggle-gaps');
+    const zoomIn = root.querySelector('#sci-zoom-in');
+    const zoomOut = root.querySelector('#sci-zoom-out');
+    const reset = root.querySelector('#sci-zoom-reset');
+    const status = root.querySelector('#sci-series-status');
+    const inspector = root.querySelector('.sci-inspector');
+    const inspect = root.querySelector('#sci-inspect-day');
+    const dayLabel = root.querySelector('#sci-inspect-date');
+    const dayMean = root.querySelector('#sci-inspect-mean');
+    const dayHours = root.querySelector('#sci-inspect-hours');
+    const dayRange = root.querySelector('#sci-inspect-range');
+    const dayWeather = root.querySelector('#sci-inspect-weather');
+    const stats = {
+      mean: root.querySelector('#sci-kpi-mean'),
+      max: root.querySelector('#sci-kpi-max'),
+      coverage: root.querySelector('#sci-kpi-cov'),
+      missing: root.querySelector('#sci-kpi-miss'),
+    };
+    const legend = root.querySelector('#sci-series-legend');
+    const rangeKey = root.querySelector('#sci-range-key');
+    const gapsKey = root.querySelector('#sci-gaps-key');
+    const metKey = root.querySelector('#sci-met-key');
+    const layers = {
+      temp: { label: 'Temperatura', unit: '°C' },
+      hum: { label: 'Humidade', unit: '%' },
+      wind: { label: 'Vento', unit: 'm/s' },
+    };
 
-    const tooltip = document.createElement('div');
-    tooltip.className = 'sci-tooltip';
-    tooltip.hidden = true;
-    stage.appendChild(tooltip);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('role', 'img');
+    stage.appendChild(svg);
 
-    let showRange = true;
-    let showGaps = true;
-    let filtered = allRows;
-    let winStart = 0;
-    let winEnd = allRows.length - 1;
+    let filtered = daily;
+    let start = 0;
+    let end = filtered.length - 1;
+    let selectedDay;
+    let selectPoint = () => {};
 
-    function applyFilter() {
-      const y = yearSel.value;
-      const m = monthSel.value;
-      filtered = allRows.filter((r) => {
-        if (y !== 'todos' && !r.date.startsWith(y)) return false;
-        if (m !== 'todos' && r.date.slice(5, 7) !== m) return false;
-        return true;
-      });
-      if (!filtered.length) filtered = allRows;
-      winStart = 0;
-      winEnd = filtered.length - 1;
-      renderSeries();
+    function filterPeriod() {
+      const rowsInYear = year.value === 'todos' ? daily : daily.filter((row) => row.iso.startsWith(year.value));
+      const monthsInYear = new Set(rowsInYear.map((row) => row.iso.slice(5, 7)));
+      for (const option of month.options) {
+        option.disabled = option.value !== 'todos' && !monthsInYear.has(option.value);
+      }
+      if (month.selectedOptions[0]?.disabled) month.value = 'todos';
+      filtered = month.value === 'todos' ? rowsInYear : rowsInYear.filter((row) => row.iso.slice(5, 7) === month.value);
+      start = 0;
+      end = filtered.length - 1;
+      drawSeries(true);
     }
 
-    function zoomBy(factor) {
-      const span = winEnd - winStart + 1;
-      const nextSpan = Math.max(14, Math.min(filtered.length, Math.round(span * factor)));
-      const center = Math.round((winStart + winEnd) / 2);
-      winStart = Math.max(0, center - Math.floor(nextSpan / 2));
-      winEnd = Math.min(filtered.length - 1, winStart + nextSpan - 1);
-      if (winEnd - winStart + 1 < nextSpan) winStart = Math.max(0, winEnd - nextSpan + 1);
-      renderSeries();
+    function zoom(factor) {
+      const size = end - start + 1;
+      const next = Math.min(filtered.length, Math.max(14, Math.round(size * factor)));
+      const focus = filtered.findIndex((row) => row.day === selectedDay);
+      const center = focus >= start && focus <= end ? focus : Math.round((start + end) / 2);
+      start = clamp(center - Math.floor(next / 2), 0, filtered.length - next);
+      end = start + next - 1;
+      drawSeries(true);
     }
 
-    function renderSeries() {
-      const slice = filtered.slice(winStart, winEnd + 1);
-      if (!slice.length) return;
+    function drawSeries(reveal = false) {
+      const rows = filtered.slice(start, end + 1);
+      if (!rows.length) return;
 
-      const obsTotal = slice.reduce((a, r) => a + r.observed, 0);
-      const gridTotal = slice.reduce((a, r) => a + r.grid, 0);
-      const missTotal = slice.reduce((a, r) => a + r.missing, 0);
-      const weightedMean = obsTotal > 0 ? slice.reduce((a, r) => a + (r.mean === null ? 0 : r.mean * r.observed), 0) / obsTotal : 0;
-      const maxHourly = Math.max(...slice.filter((r) => r.max !== null).map((r) => r.max));
-      const covPct = gridTotal > 0 ? (100 * obsTotal / gridTotal) : 0;
-
-      kpiMean.textContent = `${numFmt.format(weightedMean)} µg/m³`;
-      kpiMax.textContent = `${numFmt.format(maxHourly)} µg/m³`;
-      kpiCov.textContent = `${numFmt.format(covPct)}%`;
-      kpiMiss.textContent = `${intFmt.format(missTotal)} h`;
-
-      btnZoomOut.disabled = winStart === 0 && winEnd === filtered.length - 1;
-      btnReset.disabled = btnZoomOut.disabled && yearSel.value === 'todos' && monthSel.value === 'todos';
-      btnZoomIn.disabled = slice.length <= 14;
-
-      const W = 960;
-      const H = 340;
-      const pad = { l: 56, r: 54, t: 22, b: 46 };
-      const plotW = W - pad.l - pad.r;
-      const plotH = H - pad.t - pad.b;
-
-      const yMaxCandidates = slice.filter((r) => r.mean !== null).map((r) => showRange && r.max !== null ? Math.min(r.max, 260) : r.mean);
-      const rawMax = Math.max(40, ...yMaxCandidates);
-      const yMax = Math.ceil(rawMax / 20) * 20;
-
-      const xFor = (i) => pad.l + (slice.length === 1 ? plotW / 2 : (i / (slice.length - 1)) * plotW);
-      const yFor = (val) => pad.t + plotH - (Math.min(val, yMax) / yMax) * plotH;
-
-      // Construir segmentos contínuos (interrompidos por dias totalmente ausentes)
-      let meanPath = '';
-      let areaPath = '';
-      let inSeg = false;
-      let segUpper = [];
-      let segLower = [];
-
-      slice.forEach((r, i) => {
-        const x = xFor(i);
-        if (r.mean === null) {
-          if (inSeg && segUpper.length > 1) {
-            areaPath += `M ${segUpper.join(' L ')} L ${segLower.reverse().join(' L ')} Z `;
-          }
-          inSeg = false;
-          segUpper = [];
-          segLower = [];
-          return;
-        }
-        const y = yFor(r.mean);
-        meanPath += `${inSeg ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)} `;
-        if (showRange && r.max !== null && r.min !== null) {
-          segUpper.push(`${x.toFixed(1)} ${yFor(Math.min(r.max, yMax)).toFixed(1)}`);
-          segLower.push(`${x.toFixed(1)} ${yFor(r.min).toFixed(1)}`);
-        }
-        inSeg = true;
+      const width = stage.clientWidth || 360;
+      const height = Math.round(clamp(Math.min(width * .42, innerHeight * .46), 225, 360));
+      const padding = { l: 40, r: met.value === 'none' ? 13 : 48, t: 22, b: 29 };
+      const plotWidth = width - padding.l - padding.r;
+      const bottom = height - padding.b;
+      const plotHeight = bottom - padding.t;
+      const first = rows[0].day;
+      const last = rows.at(-1).day;
+      const elapsed = last - first;
+      const x = (index) => padding.l + (elapsed ? ((rows[index].day - first) / elapsed) : .5) * plotWidth;
+      const showRange = range.getAttribute('aria-pressed') === 'true';
+      const showGaps = gaps.getAttribute('aria-pressed') === 'true';
+      const weather = met.value;
+      const maxValue = Math.max(20, ...rows.map((row) => (showRange ? row.max : row.mean) ?? 0));
+      const yMax = Math.ceil(maxValue / 20) * 20;
+      const y = (value) => bottom - value / yMax * plotHeight;
+      const consecutive = (previous, row) => row.day === previous.day + 1;
+      const truncDate = new Intl.DateTimeFormat('pt-PT', {
+        ...(elapsed > 300 ? { month: '2-digit', year: 'numeric' } : { day: '2-digit', month: '2-digit' }),
+        timeZone: 'UTC',
       });
-      if (inSeg && segUpper.length > 1) {
-        areaPath += `M ${segUpper.join(' L ')} L ${segLower.reverse().join(' L ')} Z `;
+
+      function nearestIndex(fraction) {
+        const wanted = first + elapsed * clamp(fraction, 0, 1);
+        let left = 0;
+        let right = rows.length - 1;
+        while (right - left > 1) {
+          const middle = Math.floor((left + right) / 2);
+          if (rows[middle].day < wanted) left = middle;
+          else right = middle;
+        }
+        return wanted - rows[left].day <= rows[right].day - wanted ? left : right;
       }
 
-      // Lacunas dentro da janela visível
-      const firstDate = slice[0].date;
-      const lastDate = slice[slice.length - 1].date;
-      let gapRects = '';
+      const tickCount = Math.min(7, Math.max(2, Math.floor(plotWidth / 70)));
+      const ticks = [...new Set(Array.from({ length: tickCount }, (_, i) => nearestIndex(i / (tickCount - 1))))];
+      const dates = ticks.map((index, i) => {
+        const anchor = ticks.length === 1 ? 'middle' : i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle';
+        return `<text x="${x(index)}" y="${height - 9}" text-anchor="${anchor}">${truncDate.format(rows[index].day * dayMs)}</text>`;
+      }).join('');
+
+      const observed = rows.reduce((sum, row) => sum + row.observed, 0);
+      const total = rows.reduce((sum, row) => sum + row.total, 0);
+      const mean = observed ? rows.reduce((sum, row) => sum + (row.mean ?? 0) * row.observed, 0) / observed : null;
+      const maxHourly = Math.max(...rows.filter((row) => row.max !== null).map((row) => row.max));
+      updateAnimatedText(stats.mean, mean === null ? 'Sem dados' : `${number.format(mean)} µg/m³`);
+      updateAnimatedText(stats.max, Number.isFinite(maxHourly) ? `${number.format(maxHourly)} µg/m³` : 'Sem dados');
+      updateAnimatedText(stats.coverage, `${number.format(100 * observed / total)}%`);
+      updateAnimatedText(stats.missing, `${integer.format(total - observed)} h`);
+      status.textContent = `${date.format(first * dayMs)} a ${date.format(last * dayMs)} · UTC`;
+
+      zoomOut.disabled = start === 0 && end === filtered.length - 1;
+      zoomIn.disabled = rows.length <= 14;
+      reset.disabled = zoomOut.disabled && year.value === 'todos' && month.value === 'todos'
+        && weather === 'none' && !showRange && showGaps;
+      rangeKey.hidden = !showRange;
+      gapsKey.hidden = !showGaps;
+      metKey.hidden = weather === 'none';
+
+      let bands = '';
+      const bandWidth = Math.max(1.5, plotWidth / (elapsed + 1));
       if (showGaps) {
-        slice.forEach((r, i) => {
-          if (r.missing > 0) {
-            const x = xFor(i);
-            const barW = Math.max(2.5, plotW / slice.length);
-            const opacity = r.mean === null ? 0.42 : 0.22;
-            gapRects += `<rect x="${(x - barW / 2).toFixed(1)}" y="${pad.t}" width="${barW.toFixed(1)}" height="${plotH}" fill="#596d7b" opacity="${opacity}"/>`;
-          }
-        });
+        bands = rows.map((row, i) => row.missing
+          ? `<rect x="${x(i) - bandWidth / 2}" y="${padding.t}" width="${bandWidth}" height="${plotHeight}" class="sci-gap-band"/>`
+          : '').join('');
       }
 
-      // Sobreposição meteorológica
-      const metKey = metSel.value;
-      let metPath = '';
-      let metAxis = '';
-      if (metKey !== 'none') {
-        const metVals = slice.map((r) => r[metKey]).filter((v) => v !== null);
-        if (metVals.length) {
-          const mMin = Math.floor(Math.min(...metVals));
-          const mMax = Math.ceil(Math.max(...metVals)) || mMin + 1;
-          const mSpan = Math.max(1, mMax - mMin);
-          let mIn = false;
-          slice.forEach((r, i) => {
-            const v = r[metKey];
-            if (v === null) { mIn = false; return; }
-            const x = xFor(i);
-            const y = pad.t + plotH - ((v - mMin) / mSpan) * plotH;
-            metPath += `${mIn ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)} `;
-            mIn = true;
-          });
-          const unit = metKey === 'temp' ? '°C' : metKey === 'hum' ? '%' : 'm/s';
-          metAxis = `
-            <text x="${W - pad.r + 8}" y="${pad.t + 10}" font-size="10" fill="#2d6a4f" font-family="ui-monospace, monospace">${mMax}${unit}</text>
-            <text x="${W - pad.r + 8}" y="${pad.t + plotH}" font-size="10" fill="#2d6a4f" font-family="ui-monospace, monospace">${mMin}${unit}</text>
-          `;
+      let amplitude = '';
+      if (showRange) {
+        amplitude = rows.map((row, i) => row.min === null ? '' :
+          `M${x(i).toFixed(1)} ${y(row.max).toFixed(1)} V${y(row.min).toFixed(1)} `).join('');
+      }
+
+      let weatherLine = '';
+      let weatherAxis = '';
+      if (weather !== 'none') {
+        const values = rows.map((row) => row[weather]).filter((value) => value !== null);
+        if (values.length) {
+          const min = Math.floor(Math.min(...values));
+          const max = Math.max(min + 1, Math.ceil(Math.max(...values)));
+          const weatherY = (value) => bottom - (value - min) / (max - min) * plotHeight;
+          weatherLine = linePath(rows, x, weatherY, (row) => row[weather], consecutive);
+          const { unit } = layers[weather];
+          weatherAxis = `<text x="${width - padding.r + 5}" y="${padding.t + 4}" class="sci-weather-label">${max} ${unit}</text>
+            <text x="${width - padding.r + 5}" y="${bottom - 2}" class="sci-weather-label">${min} ${unit}</text>`;
         }
       }
 
-      // Grelha Y e eixo X
-      let gridLines = '';
-      for (let step = 0; step <= 4; step++) {
-        const val = (yMax * step) / 4;
-        const y = yFor(val);
-        gridLines += `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.12"/>`;
-        gridLines += `<text x="${pad.l - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.65" font-family="ui-monospace, monospace">${Math.round(val)}</text>`;
-      }
-
-      const tickCount = Math.min(6, slice.length);
-      let xLabels = '';
-      for (let t = 0; t < tickCount; t++) {
-        const idx = tickCount === 1 ? 0 : Math.round((t / (tickCount - 1)) * (slice.length - 1));
-        const x = xFor(idx);
-        xLabels += `<text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7" font-family="ui-monospace, monospace">${slice[idx].date}</text>`;
-      }
-
-      // Linha guia de directriz OMS 24h (15 µg/m³)
-      const whoY = yMax >= 15 ? yFor(15) : null;
-      const whoLine = whoY !== null
-        ? `<line x1="${pad.l}" y1="${whoY.toFixed(1)}" x2="${W - pad.r}" y2="${whoY.toFixed(1)}" stroke="#b84b00" stroke-dasharray="4 4" stroke-opacity="0.45"/><text x="${pad.l + 6}" y="${(whoY - 5).toFixed(1)}" font-size="9.5" fill="#b84b00" opacity="0.8" font-family="ui-monospace, monospace">Ref. OMS 24 h: 15 µg/m³</text>`
-        : '';
-
-      const existingSvg = stage.querySelector('svg');
-      if (existingSvg) existingSvg.remove();
-
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      svg.setAttribute('role', 'img');
-      svg.setAttribute('aria-label', `Série temporal diária de PM2.5 entre ${firstDate} e ${lastDate}. Arraste para ampliar um intervalo.`);
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.setAttribute('aria-label', `Médias diárias de PM2.5, de ${date.format(first * dayMs)} a ${date.format(last * dayMs)}.`);
       svg.innerHTML = `
-        <g>${gridLines}</g>
-        <g>${gapRects}</g>
-        ${whoLine}
-        ${areaPath ? `<path d="${areaPath}" fill="#f96501" fill-opacity="0.16"/>` : ''}
-        <path d="${meanPath}" fill="none" stroke="#b84b00" stroke-width="1.8" stroke-linejoin="round"/>
-        ${metPath ? `<path d="${metPath}" fill="none" stroke="#2d6a4f" stroke-width="1.4" stroke-dasharray="4 3"/>` : ''}
-        ${metAxis}
-        <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + plotH}" stroke="currentColor" stroke-opacity="0.25"/>
-        <line x1="${pad.l}" y1="${pad.t + plotH}" x2="${W - pad.r}" y2="${pad.t + plotH}" stroke="currentColor" stroke-opacity="0.25"/>
-        <text x="14" y="${pad.t + plotH / 2}" transform="rotate(-90 14 ${pad.t + plotH / 2})" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7" font-family="ui-monospace, monospace">PM2.5 (µg/m³)</text>
-        <g>${xLabels}</g>
-        <rect class="sci-brush" x="0" y="${pad.t}" width="0" height="${plotH}" fill="#f96501" fill-opacity="0.18" stroke="#b84b00" stroke-width="1" visibility="hidden"/>
-        <line class="sci-crosshair" x1="0" y1="${pad.t}" x2="0" y2="${pad.t + plotH}" stroke="#b84b00" stroke-width="1" stroke-dasharray="2 2" visibility="hidden"/>
-        <circle class="sci-dot" cx="0" cy="0" r="4.5" fill="#b84b00" stroke="#fffefa" stroke-width="2" visibility="hidden"/>
+        <text x="${padding.l}" y="14" class="sci-axis-unit">µg/m³</text>
+        ${chartGrid(width, padding, y, [0, yMax / 4, yMax / 2, 3 * yMax / 4, yMax])}
+        <g class="sci-plot${reveal ? ' sci-plot-reveal' : ''}">
+          ${bands}
+          <path d="${amplitude}" class="sci-amplitude"/>
+          <path d="${linePath(rows, x, y, (row) => row.mean, consecutive)}" class="sci-data-line"/>
+          <path d="${weatherLine}" class="sci-weather-line"/>
+        </g>
+        ${weatherAxis}
+        ${dates}
+        <rect class="sci-brush" y="${padding.t}" width="0" height="${plotHeight}" visibility="hidden"/>
+        <line class="sci-crosshair" y1="${padding.t}" y2="${bottom}"/>
+        <circle class="sci-dot" r="4"/>
       `;
-      stage.insertBefore(svg, tooltip);
 
       const crosshair = svg.querySelector('.sci-crosshair');
       const dot = svg.querySelector('.sci-dot');
       const brush = svg.querySelector('.sci-brush');
+      let dragStart = null;
+      let dragOriginX = 0;
+      let selectedIndex = -1;
 
-      let dragStartIdx = null;
-      let dragStartX = null;
-
-      function idxFromClientX(clientX) {
-        const rect = svg.getBoundingClientRect();
-        const svgX = ((clientX - rect.left) / rect.width) * W;
-        const frac = Math.max(0, Math.min(1, (svgX - pad.l) / plotW));
-        return Math.round(frac * (slice.length - 1));
-      }
-
-      function showReadout(idx, clientX, clientY) {
-        const r = slice[idx];
-        if (!r) return;
-        const x = xFor(idx);
-        crosshair.setAttribute('x1', x);
-        crosshair.setAttribute('x2', x);
-        crosshair.setAttribute('visibility', 'visible');
-        if (r.mean !== null) {
-          dot.setAttribute('cx', x);
-          dot.setAttribute('cy', yFor(r.mean));
-          dot.setAttribute('visibility', 'visible');
+      selectPoint = (index) => {
+        if (index === selectedIndex) return;
+        selectedIndex = index;
+        const row = rows[index];
+        selectedDay = row.day;
+        const label = date.format(row.day * dayMs);
+        const concentration = row.mean === null ? 'Sem observação' : `${number.format(row.mean)} µg/m³`;
+        inspect.value = String(index);
+        inspect.setAttribute('aria-valuetext', `${label}, ${concentration}`);
+        dayLabel.textContent = label;
+        dayMean.textContent = concentration;
+        dayHours.textContent = `${row.observed} de ${row.total} h observadas${row.missing ? ` · ${row.missing} h em falta` : ''}`;
+        dayRange.textContent = row.min === null ? '' : `Mín. ${number.format(row.min)} · máx. ${number.format(row.max)} µg/m³`;
+        if (weather !== 'none' && row[weather] !== null) {
+          const { label: name, unit } = layers[weather];
+          dayWeather.textContent = `${name}: ${number.format(row[weather])} ${unit}`;
         } else {
-          dot.setAttribute('visibility', 'hidden');
+          dayWeather.textContent = '';
         }
-        const metLine = metKey !== 'none' && r[metKey] !== null
-          ? `<small>${metKey === 'temp' ? 'Temp.' : metKey === 'hum' ? 'Humidade' : 'Vento'}: ${numFmt.format(r[metKey])} ${metKey === 'temp' ? '°C' : metKey === 'hum' ? '%' : 'm/s'}</small>`
-          : '';
-        tooltip.innerHTML = `
-          <small>${dateFmt(r.date)} · UTC</small>
-          <strong>${r.mean === null ? 'Sem observação' : `${numFmt.format(r.mean)} µg/m³`}</strong>
-          <small>${r.observed}/${r.grid} h observadas · ${r.missing} ausentes</small>
-          ${r.max !== null ? `<small>Min ${numFmt.format(r.min)} · Máx ${numFmt.format(r.max)} µg/m³</small>` : ''}
-          ${metLine}
-        `;
-        tooltip.hidden = false;
-        const box = stage.getBoundingClientRect();
-        const tx = Math.max(8, Math.min(box.width - tooltip.offsetWidth - 8, clientX - box.left + 14));
-        const ty = Math.max(8, Math.min(box.height - tooltip.offsetHeight - 8, clientY - box.top - tooltip.offsetHeight - 10));
-        tooltip.style.left = `${tx}px`;
-        tooltip.style.top = `${ty}px`;
+        const pointX = x(index);
+        crosshair.setAttribute('x1', pointX);
+        crosshair.setAttribute('x2', pointX);
+        dot.setAttribute('cx', pointX);
+        dot.setAttribute('cy', row.mean === null ? bottom : y(row.mean));
+        dot.setAttribute('visibility', row.mean === null ? 'hidden' : 'visible');
+      };
+
+      inspect.max = String(rows.length - 1);
+      inspect.disabled = rows.length < 2;
+      const current = rows.findIndex((row) => row.day === selectedDay);
+      const peak = rows.reduce((best, row, i) => (row.mean ?? -1) > (rows[best].mean ?? -1) ? i : best, 0);
+      selectPoint(current < 0 ? peak : current);
+
+      function indexAt(clientX) {
+        const box = svg.getBoundingClientRect();
+        return nearestIndex(((clientX - box.left) * width / box.width - padding.l) / plotWidth);
       }
 
-      svg.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 || slice.length <= 14) return;
-        dragStartIdx = idxFromClientX(e.clientX);
-        dragStartX = xFor(dragStartIdx);
-      });
-      svg.addEventListener('pointermove', (e) => {
-        const idx = idxFromClientX(e.clientX);
-        showReadout(idx, e.clientX, e.clientY);
-        if (dragStartIdx !== null) {
-          const curX = xFor(idx);
-          const bx = Math.min(dragStartX, curX);
-          const bw = Math.abs(curX - dragStartX);
-          if (bw > 6) {
-            brush.setAttribute('x', bx);
-            brush.setAttribute('width', bw);
-            brush.setAttribute('visibility', 'visible');
-          }
+      // Mouse hover and touch both update the persistent readout below the chart.
+      svg.onpointerdown = (event) => {
+        if (event.button !== 0) return;
+        dragStart = indexAt(event.clientX);
+        dragOriginX = event.clientX;
+        selectPoint(dragStart);
+      };
+      svg.onpointermove = (event) => {
+        if (event.pointerType === 'touch' && dragStart === null) return;
+        const index = indexAt(event.clientX);
+        selectPoint(index);
+        if (dragStart !== null && rows.length > 14 && Math.abs(event.clientX - dragOriginX) >= 12) {
+          brush.setAttribute('x', Math.min(x(dragStart), x(index)));
+          brush.setAttribute('width', Math.abs(x(dragStart) - x(index)));
+          brush.setAttribute('visibility', 'visible');
         }
-      });
-      svg.addEventListener('pointerup', (e) => {
-        if (dragStartIdx === null) return;
-        const endIdx = idxFromClientX(e.clientX);
+      };
+      function cancelDrag() {
+        dragStart = null;
         brush.setAttribute('visibility', 'hidden');
-        if (Math.abs(endIdx - dragStartIdx) >= 7) {
-          const a = Math.min(dragStartIdx, endIdx);
-          const b = Math.max(dragStartIdx, endIdx);
-          winStart = winStart + a;
-          winEnd = winStart + (b - a);
-          dragStartIdx = null;
-          renderSeries();
-          return;
-        }
-        dragStartIdx = null;
-      });
-      svg.addEventListener('pointerleave', () => {
-        dragStartIdx = null;
-        brush.setAttribute('visibility', 'hidden');
-        crosshair.setAttribute('visibility', 'hidden');
-        dot.setAttribute('visibility', 'hidden');
-        tooltip.hidden = true;
-      });
-
-      const gapHits = gaps.filter((g) => g.start_utc.slice(0, 10) >= firstDate && g.start_utc.slice(0, 10) <= lastDate).length;
-      statusEl.textContent = `Janela exibida: ${dateFmt(firstDate)} a ${dateFmt(lastDate)} (${slice.length} dias · ${gapHits} episódios de lacuna visíveis). Arraste no gráfico para ampliar.`;
+      }
+      svg.onpointerup = (event) => {
+        if (dragStart === null) return;
+        const index = indexAt(event.clientX);
+        const from = Math.min(dragStart, index);
+        const to = Math.max(dragStart, index);
+        cancelDrag();
+        if (rows.length <= 14 || to - from < 7 || Math.abs(event.clientX - dragOriginX) < 12) return;
+        end = start + to;
+        start += from;
+        drawSeries(true);
+      };
+      svg.onpointercancel = cancelDrag;
+      svg.onpointerleave = cancelDrag;
     }
 
-    yearSel.addEventListener('change', applyFilter);
-    monthSel.addEventListener('change', applyFilter);
-    metSel.addEventListener('change', renderSeries);
-    btnRange.addEventListener('click', () => {
-      showRange = !showRange;
-      btnRange.setAttribute('aria-pressed', String(showRange));
-      renderSeries();
-    });
-    btnGaps.addEventListener('click', () => {
-      showGaps = !showGaps;
-      btnGaps.setAttribute('aria-pressed', String(showGaps));
-      renderSeries();
-    });
-    btnZoomIn.addEventListener('click', () => zoomBy(0.5));
-    btnZoomOut.addEventListener('click', () => zoomBy(2));
-    btnReset.addEventListener('click', () => {
-      yearSel.value = 'todos';
-      monthSel.value = 'todos';
-      applyFilter();
-    });
-
-    renderSeries();
-  }
-
-  /* === 4. TAB B: DISTRIBUIÇÃO E SAZONALIDADE === */
-  function initDistribution(allRows) {
-    const histEl = root.querySelector('#sci-hist-svg');
-    const seasEl = root.querySelector('#sci-season-svg');
-    if (!histEl || !seasEl) return;
-
-    const validMeans = allRows.filter((r) => r.mean !== null).map((r) => r.mean);
-    const bins = [
-      { label: '0–5', a: 0, b: 5, count: 0 },
-      { label: '5–15', a: 5, b: 15, count: 0 },
-      { label: '15–25', a: 15, b: 25, count: 0 },
-      { label: '25–35', a: 25, b: 35, count: 0 },
-      { label: '35–50', a: 35, b: 50, count: 0 },
-      { label: '50–100', a: 50, b: 100, count: 0 },
-      { label: '>100', a: 100, b: 9999, count: 0 }
-    ];
-    validMeans.forEach((v) => {
-      const bin = bins.find((b) => v >= b.a && v < b.b);
-      if (bin) bin.count++;
-    });
-
-    const maxBin = Math.max(...bins.map((b) => b.count));
-    const W = 460;
-    const H = 230;
-    const padL = 44;
-    const padB = 34;
-    const plotW = W - padL - 16;
-    const plotH = H - 24 - padB;
-    const bw = plotW / bins.length;
-
-    let bars = '';
-    bins.forEach((b, i) => {
-      const bh = (b.count / maxBin) * plotH;
-      const x = padL + i * bw + 6;
-      const y = 24 + plotH - bh;
-      const pct = ((100 * b.count) / validMeans.length).toFixed(1).replace('.', ',');
-      bars += `
-        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 12).toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${b.a >= 15 ? '#b84b00' : '#4a6b53'}"/>
-        <text x="${(x + (bw - 12) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="currentColor" font-family="ui-monospace, monospace">${b.count}</text>
-        <text x="${(x + (bw - 12) / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor" font-family="ui-monospace, monospace">${b.label}</text>
-        <title>${b.label} µg/m³: ${b.count} dias (${pct}%)</title>
-      `;
-    });
-    histEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    histEl.innerHTML = `<line x1="${padL}" y1="${24 + plotH}" x2="${W - 12}" y2="${24 + plotH}" stroke="currentColor" stroke-opacity="0.25"/>${bars}`;
-
-    // Sazonalidade mensal (Médias Jan-Dez)
-    const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-    const buckets = Array.from({ length: 12 }, () => []);
-    allRows.forEach((r) => {
-      if (r.mean === null) return;
-      const mIdx = Number(r.date.slice(5, 7)) - 1;
-      buckets[mIdx].push(r.mean);
-    });
-    const mMeans = buckets.map((arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0);
-    const maxM = Math.max(...mMeans, 40);
-    const sw = plotW / 12;
-    let sBars = '';
-    mMeans.forEach((val, i) => {
-      const bh = (val / maxM) * plotH;
-      const x = padL + i * sw + 4;
-      const y = 24 + plotH - bh;
-      const peak = val >= 28;
-      sBars += `
-        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(sw - 8).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${peak ? '#b84b00' : '#7b8779'}"/>
-        <text x="${(x + (sw - 8) / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="9" fill="currentColor" font-family="ui-monospace, monospace">${val.toFixed(1)}</text>
-        <text x="${(x + (sw - 8) / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="currentColor" font-family="ui-monospace, monospace">${months[i]}</text>
-      `;
-    });
-    seasEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    seasEl.innerHTML = `<line x1="${padL}" y1="${24 + plotH}" x2="${W - 12}" y2="${24 + plotH}" stroke="currentColor" stroke-opacity="0.25"/>${sBars}`;
-  }
-
-  /* === 5. TAB D: HORIZONTES DE PREVISÃO (1 h, 3 h, 6 h) === */
-  function initHorizonsChart(rows) {
-    const svg = root.querySelector('#sci-horizons-svg');
-    if (!svg || !rows.length) return;
-
-    const W = 920;
-    const H = 290;
-    const pad = { l: 54, r: 30, t: 32, b: 44 };
-    const plotW = W - pad.l - pad.r;
-    const plotH = H - pad.t - pad.b;
-    const yMax = 80;
-
-    const originIdx = 24; // 2020-12-02T12:00:00+00:00
-    const xFor = (i) => pad.l + (i / (rows.length - 1)) * plotW;
-    const yFor = (v) => pad.t + plotH - (v / yMax) * plotH;
-
-    let pastPath = '';
-    let futurePath = '';
-    rows.forEach((r, i) => {
-      const cmd = i === 0 ? 'M' : 'L';
-      if (i <= originIdx) pastPath += `${cmd} ${xFor(i).toFixed(1)} ${yFor(r.pm25).toFixed(1)} `;
-      if (i >= originIdx) futurePath += `${i === originIdx ? 'M' : 'L'} ${xFor(i).toFixed(1)} ${yFor(r.pm25).toFixed(1)} `;
-    });
-
-    const ox = xFor(originIdx);
-    const oy = yFor(rows[originIdx].pm25);
-      const targetOffsets = [
-        { h: 1, dx: 0, dy: -16, anchor: 'middle' },
-        { h: 3, dx: 0, dy: 22, anchor: 'middle' },
-        { h: 6, dx: 0, dy: -16, anchor: 'middle' }
-      ];
-      let markers = '';
-      targetOffsets.forEach(({ h, dx, dy, anchor }) => {
-        const idx = originIdx + h;
-        const r = rows[idx];
-        if (!r) return;
-        const tx = xFor(idx);
-        const ty = yFor(r.pm25);
-        markers += `
-          <line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#b84b00" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7"/>
-          <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="5" fill="#b84b00" stroke="#fffefa" stroke-width="2"/>
-          <text x="${(tx + dx).toFixed(1)}" y="${(ty + dy).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="#b84b00" font-family="ui-monospace, monospace">t+${h}h: ${numFmt.format(r.pm25)}</text>
-        `;
+    for (const control of [year, month]) control.addEventListener('change', filterPeriod);
+    met.addEventListener('change', () => drawSeries(true));
+    for (const button of [range, gaps]) {
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+        drawSeries(true);
       });
+    }
+    zoomIn.addEventListener('click', () => zoom(0.5));
+    zoomOut.addEventListener('click', () => zoom(2));
+    reset.addEventListener('click', () => {
+      year.value = month.value = 'todos';
+      met.value = 'none';
+      range.setAttribute('aria-pressed', 'false');
+      gaps.setAttribute('aria-pressed', 'true');
+      selectedDay = undefined;
+      filterPeriod();
+    });
+    inspect.addEventListener('input', () => selectPoint(Number(inspect.value)));
 
-    // Barra de persistência esquemática (apenas ilustrativa do protocolo planeado)
-    const persEnd = xFor(originIdx + 6);
-    const persLine = `<line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${persEnd.toFixed(1)}" y2="${oy.toFixed(1)}" stroke="#596d7b" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+    drawSeries(true);
+    fallback.hidden = true;
+    inspector.hidden = false;
+    legend.hidden = false;
+    root.querySelector('.sci-toolbar').hidden = false;
+    onChartResize(stage, drawSeries);
+  }
 
-    let grid = '';
-    [0, 20, 40, 60, 80].forEach((val) => {
-      const y = yFor(val);
-      grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="currentColor" stroke-opacity="0.12"/>`;
-      grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.7" font-family="ui-monospace, monospace">${val}</text>`;
+  function initDistribution() {
+    const hist = root.querySelector('#sci-histogram');
+    const season = root.querySelector('#sci-season');
+    const valid = daily.filter((row) => row.mean !== null);
+    const bins = [
+      [0, 5, '0–5'], [5, 15, '5–15'], [15, 25, '15–25'], [25, 35, '25–35'],
+      [35, 50, '35–50'], [50, 100, '50–100'], [100, Infinity, '≥100'],
+    ].map(([low, high, label]) => ({
+      label,
+      value: valid.filter(({ mean }) => mean >= low && mean < high).length,
+    }));
+    const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    const averages = months.map((label, index) => {
+      const matching = valid.filter((row) => Number(row.iso.slice(5, 7)) === index + 1);
+      const value = matching.length ? matching.reduce((total, row) => total + row.mean, 0) / matching.length : null;
+      return { label, value };
     });
 
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.innerHTML = `
-      <rect x="${pad.l}" y="${pad.t}" width="${(ox - pad.l).toFixed(1)}" height="${plotH}" fill="#2d6a4f" fill-opacity="0.06"/>
-      <rect x="${ox.toFixed(1)}" y="${pad.t}" width="${(W - pad.r - ox).toFixed(1)}" height="${plotH}" fill="#f96501" fill-opacity="0.06"/>
-      ${grid}
-      <line x1="${ox.toFixed(1)}" y1="${pad.t}" x2="${ox.toFixed(1)}" y2="${pad.t + plotH}" stroke="#171d19" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <text x="${(ox - 8).toFixed(1)}" y="${pad.t + 14}" text-anchor="end" font-size="10.5" fill="#2d6a4f" font-family="ui-monospace, monospace">← Entradas estritamente anteriores (&lt; t)</text>
-      <text x="${(ox + 8).toFixed(1)}" y="${pad.t + 14}" font-size="10.5" fill="#b84b00" font-family="ui-monospace, monospace">Alvos históricos (t+1, t+3, t+6) →</text>
-      <path d="${pastPath}" fill="none" stroke="#2d6a4f" stroke-width="2.2"/>
-      <path d="${futurePath}" fill="none" stroke="#596d7b" stroke-width="1.8" stroke-dasharray="3 3"/>
-      ${persLine}
-      ${markers}
-      <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="5.5" fill="#171d19" stroke="#fffefa" stroke-width="2"/>
-      <text x="${ox.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" font-family="ui-monospace, monospace">Origem t · 02/12/2020 12h UTC (${numFmt.format(rows[originIdx].pm25)} µg/m³)</text>
-      <text x="${pad.l}" y="${H - 12}" font-size="10" fill="currentColor" opacity="0.7" font-family="ui-monospace, monospace">t−24h</text>
-      <text x="${W - pad.r}" y="${H - 12}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.7" font-family="ui-monospace, monospace">t+8h</text>
-    `;
+    function drawBars(list, values, format) {
+      const max = Math.max(1, ...values.map(({ value }) => value ?? 0));
+      list.innerHTML = values.map(({ label, value }, index) => `
+        <li style="--bar-length:${100 * (value ?? 0) / max}%;--bar-delay:${index * 18}ms">
+          <span>${label}</span><i aria-hidden="true"></i><strong>${value === null ? 'Sem dados' : format(value)}</strong>
+        </li>
+      `).join('');
+    }
+
+    drawBars(hist, bins, (value) => `${integer.format(value)} dias`);
+    drawBars(season, averages, (value) => `${number.format(value)} µg/m³`);
   }
+
+  function initHorizons() {
+    const stage = root.querySelector('#sci-horizon-stage');
+    const svg = stage.querySelector('svg');
+    const buttons = root.querySelectorAll('[data-chart-horizon]');
+    const origin = 24;
+    const rows = data.hourly;
+    const pm = ([, value]) => value;
+    let selected = 1;
+
+    function highlightTarget() {
+      for (const point of svg.querySelectorAll('[data-chart-point]')) {
+        point.classList.toggle('is-selected', Number(point.dataset.chartPoint) === selected);
+      }
+      svg.setAttribute('aria-label', `Histórico e valores observados depois da origem. Alvo destacado: +${selected} h, ${number.format(pm(rows[origin + selected]))} µg/m³.`);
+    }
+
+    function draw() {
+      const width = stage.clientWidth || 360;
+      const height = Math.round(clamp(width * .4, 220, 330));
+      const padding = { l: 37, r: 16, t: 22, b: 29 };
+      const right = width - padding.r;
+      const bottom = height - padding.b;
+      const yMax = Math.ceil(Math.max(20, ...rows.map(pm)) / 20) * 20;
+      const x = (index) => padding.l + (right - padding.l) * index / (rows.length - 1);
+      const y = (value) => bottom - value / yMax * (bottom - padding.t);
+      const originX = x(origin);
+
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.innerHTML = `
+        <rect x="${originX}" y="${padding.t}" width="${right - originX}" height="${bottom - padding.t}" class="sci-horizon-area"/>
+        <text x="${padding.l}" y="14" class="sci-axis-unit">µg/m³</text>
+        ${chartGrid(width, padding, y, [0, yMax / 4, yMax / 2, 3 * yMax / 4, yMax])}
+        <line x1="${originX}" y1="${padding.t}" x2="${originX}" y2="${bottom}" class="sci-crosshair"/>
+        <g class="sci-plot sci-plot-reveal">
+          <path d="${linePath(rows.slice(0, origin + 1), x, y, pm)}" class="sci-weather-line sci-history-line"/>
+          <path d="${linePath(rows.slice(origin), (index) => x(origin + index), y, pm)}" class="sci-data-line"/>
+          <line x1="${originX}" y1="${y(pm(rows[origin]))}" x2="${x(origin + 6)}" y2="${y(pm(rows[origin]))}" class="sci-persistence-line"/>
+          ${[1, 3, 6].map((h) => `<circle cx="${x(origin + h)}" cy="${y(pm(rows[origin + h]))}" r="3.5" class="sci-dot sci-horizon-point" data-chart-point="${h}"/>`).join('')}
+        </g>
+        <text x="${padding.l}" y="${height - 9}">t − 24 h</text>
+        <text x="${originX}" y="${height - 9}" text-anchor="middle">Origem t</text>
+        <text x="${right}" y="${height - 9}" text-anchor="end">t + 8 h</text>
+      `;
+      highlightTarget();
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        selected = Number(button.dataset.chartHorizon);
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        highlightTarget();
+      });
+      button.querySelector('strong').textContent = `${number.format(pm(rows[origin + Number(button.dataset.chartHorizon)]))} µg/m³`;
+    }
+
+    draw();
+    onChartResize(stage, draw);
+  }
+
+  function initPreparationExample() {
+    const example = root.querySelector('.study-prep-example');
+    if (!example) return;
+    const hours = example.querySelectorAll('[data-prep-hour]');
+    const selected = example.querySelector('[data-prep-selected]');
+    const explanation = example.querySelector('[data-prep-explanation]');
+
+    for (const button of hours) {
+      button.addEventListener('click', () => {
+        const hour = button.dataset.prepHour;
+        for (const item of hours) item.setAttribute('aria-pressed', String(item === button));
+        updateAnimatedText(selected, `${hour} em UTC`);
+        updateAnimatedText(explanation, button.hasAttribute('data-prep-gap')
+          ? `Não havia registo às ${hour}. A grade inclui essa hora e assinala-a como ausente.`
+          : `O ficheiro já tinha um registo de PM2.5 às ${hour}. A grade conserva o valor nessa posição.`);
+      });
+    }
+  }
+
+  initTimeSeries();
+  initDistribution();
+  initHorizons();
+  initPreparationExample();
+  activateTab('series');
+  tabList.hidden = false;
+  positionTabIndicator();
+  if ('ResizeObserver' in window) new ResizeObserver(positionTabIndicator).observe(tabList);
+  else window.addEventListener('resize', positionTabIndicator, { passive: true });
+  activateLinkedPanel();
+  window.addEventListener('hashchange', activateLinkedPanel);
 })();

@@ -1,6 +1,7 @@
 import csv,datetime as dt,math,json,hashlib,collections
 from pathlib import Path
 import argparse
+from build_browser_data import write_browser_data
 parser=argparse.ArgumentParser(description='Conferir os cinco CSV e gerar derivados públicos, sem modificar os originais.')
 for key in ['pm25','h1','h3','h6','weather']:parser.add_argument('--'+key,required=True,type=Path)
 parser.add_argument('--output',type=Path,default=Path('assets/data'))
@@ -70,3 +71,4 @@ print(json.dumps({k:v for k,v in stats.items() if k!='files'},ensure_ascii=False
 origin=dt.datetime(2020,12,2,12,tzinfo=dt.timezone.utc)
 with (args.output/'exemplo-horario.csv').open('w') as f:
  w=csv.DictWriter(f,fieldnames=pm[0].keys());w.writeheader();w.writerows(r for r in pm if origin-dt.timedelta(hours=24)<=parse(r['timestamp_utc'])<=origin+dt.timedelta(hours=8))
+write_browser_data(args.output)
