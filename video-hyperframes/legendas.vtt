@@ -1,137 +1,137 @@
 WEBVTT
 
-1
-00:00:00.000 --> 00:00:03.240
-O projeto investiga partículas finas no ar de Luanda.
+00:00:00.000 --> 00:00:05.342 line:82% position:50% align:center
+Este vídeo apresenta o funcionamento da
+aplicação PM2.5 Luanda, desenvolvida
 
-2
-00:00:03.640 --> 00:00:08.160
-A pergunta é: usando dados do passado, podemos antecipar a concentração
+00:00:05.342 --> 00:00:07.479 line:82% position:50% align:center
+no LIAA · UNIPAMPA.
 
-3
-00:00:08.160 --> 00:00:10.160
-uma, três ou seis horas depois?
+00:00:07.479 --> 00:00:12.822 line:82% position:50% align:center
+Em seis etapas encadeadas, o sistema organiza
+dados históricos para
 
-4
-00:00:12.160 --> 00:00:16.540
-Os arquivos atribuídos à OpenWeather reúnem concentrações de PM dois
+00:00:12.822 --> 00:00:18.164 line:82% position:50% align:center
+estudar previsões com 1, 3 e 6 horas de
+antecedência.
 
-5
-00:00:16.540 --> 00:00:21.940
-ponto cinco e dados meteorológicos, como temperatura, umidade, pressão e vento.
+00:00:19.891 --> 00:00:22.083 line:82% position:50% align:center
+Tudo começa na etapa Fontes.
 
-6
-00:00:22.220 --> 00:00:25.080
-A integração usa os mesmos horários em UTC.
+00:00:22.083 --> 00:00:26.466 line:82% position:50% align:center
+O pesquisador pode carregar arquivos JSON ou CSV
+até 20
 
-7
-00:00:25.580 --> 00:00:28.380
-Coincidência no tempo não demonstra causalidade.
+00:00:26.466 --> 00:00:30.849 line:82% position:50% align:center
+MiB, consultar registros por identificador ou
+abrir o conjunto de
 
-8
-00:00:30.120 --> 00:00:35.780
-O histórico fornecido contém 49896 observações horárias.
+00:00:30.849 --> 00:00:32.602 line:82% position:50% align:center
+referência sem fazer upload.
 
-9
-00:00:36.240 --> 00:00:39.720
-A cobertura é de noventa e oito vírgula zero dois por cento.
+00:00:34.344 --> 00:00:39.314 line:82% position:50% align:center
+Na etapa Preparação, a aplicação executa um
+diagnóstico em 8
 
-10
-00:00:40.000 --> 00:00:43.420
-A curva apresenta médias diárias dos valores disponíveis.
+00:00:39.314 --> 00:00:43.290 line:82% position:50% align:center
+passos rastreáveis e 12 verificações com
+assinatura SHA-256.
 
-11
-00:00:43.900 --> 00:00:46.480
-Essas médias podem suavizar picos horários.
+00:00:43.290 --> 00:00:48.260 line:82% position:50% align:center
+Os valores observados são preservados sem
+alterar a série original.
 
-12
-00:00:48.313 --> 00:00:52.753
-Existem mil e oito horas ausentes, distribuídas em trinta episódios.
+00:00:49.989 --> 00:00:55.646 line:82% position:50% align:center
+A grade horária em UTC reúne 50.904 horas, com
+98,02%
 
-13
-00:00:53.013 --> 00:00:56.573
-A maior lacuna contém cento e vinte horas sem observação.
+00:00:55.646 --> 00:00:56.777 line:82% position:50% align:center
+de cobertura.
 
-14
-00:00:56.953 --> 00:01:01.373
-As ausências interrompem a curva: não foram preenchidas nem transformadas
+00:00:56.777 --> 00:01:02.434 line:82% position:50% align:center
+As 1.008 horas ausentes ficam marcadas como
+lacunas, nunca transformadas
 
-15
-00:01:01.373 --> 00:01:02.673
-em concentração zero.
+00:01:02.434 --> 00:01:03.565 line:82% position:50% align:center
+em zero.
 
-16
-00:01:04.432 --> 00:01:09.092
-A aplicação confere horários, unidades e duplicações, alinha as fontes
+00:01:05.291 --> 00:01:09.330 line:82% position:50% align:center
+Na série multivariada, o usuário importa e
+valida a meteorologia.
 
-17
-00:01:09.092 --> 00:01:12.652
-na grade horária e organiza os conjuntos supervisionados.
+00:01:09.330 --> 00:01:13.368 line:82% position:50% align:center
+O formulário em quatro abas confere datas,
+unidades, pressão ao
 
-18
-00:01:13.092 --> 00:01:15.672
-Os valores de concentração são preservados.
+00:01:13.368 --> 00:01:17.407 line:82% position:50% align:center
+nível do mar, duplicados e a hipótese
+retrospectiva de 1
 
-19
-00:01:16.152 --> 00:01:19.152
-Este fluxo explica operações da mesma aplicação;
+00:01:17.407 --> 00:01:18.619 line:82% position:50% align:center
+h de atraso.
 
-20
-00:01:19.472 --> 00:01:23.212
-não representa sistemas independentes nem uma gravação da tela.
+00:01:20.342 --> 00:01:24.788 line:82% position:50% align:center
+Após integrar as fontes em UTC, a aplicação gera
+39
 
-21
-00:01:24.942 --> 00:01:29.382
-Na origem deste exemplo, as entradas usam somente horários anteriores.
+00:01:24.788 --> 00:01:29.235 line:82% position:50% align:center
+atributos e três conjuntos supervisionados para
+1, 3 e 6
 
-22
-00:01:29.742 --> 00:01:34.142
-Os alvos são as concentrações observadas uma, três e seis horas depois.
+00:01:29.235 --> 00:01:29.679 line:82% position:50% align:center
+horas.
 
-23
-00:01:34.722 --> 00:01:40.682
-Os marcadores são dados históricos usados para aprender e avaliar no futuro. Não são previsões.
+00:01:29.679 --> 00:01:34.126 line:82% position:50% align:center
+Cada amostra usa apenas o passado, excluindo
+origens com lacunas.
 
-24
-00:01:41.162 --> 00:01:45.382
-A disponibilidade com uma hora de atraso é uma hipótese retrospectiva,
+00:01:35.840 --> 00:01:41.353 line:82% position:50% align:center
+Na etapa Persistência, define-se o protocolo
+temporal em treino, validação
 
-25
-00:01:45.642 --> 00:01:47.162
-não uma latência comprovada.
+00:01:41.353 --> 00:01:46.314 line:82% position:50% align:center
+e teste, repetindo o último valor disponível
+como referência.
 
-26
-00:01:48.889 --> 00:01:53.089
-O próximo passo é estabelecer a persistência como referência e treinar
+00:01:46.314 --> 00:01:51.827 line:82% position:50% align:center
+No teste do conjunto de referência, o erro
+absoluto médio
 
-27
-00:01:53.089 --> 00:01:55.209
-Random Forest e LSTM.
+00:01:51.827 --> 00:01:55.685 line:82% position:50% align:center
+foi de 2,03, 3,45 e 4,48 µg/m³.
 
-28
-00:01:55.609 --> 00:02:00.009
-A avaliação deve usar separação cronológica, os mesmos períodos de teste
+00:01:57.414 --> 00:02:01.509 line:82% position:50% align:center
+A quinta etapa prepara o treino acompanhado de
+Random Forest
 
-29
-00:02:00.009 --> 00:02:02.029
-e métricas de erro por horizonte.
+00:02:01.509 --> 00:02:04.376 line:82% position:50% align:center
+e LSTM, nos protocolos residual ou direto.
 
-30
-00:02:02.409 --> 00:02:05.229
-Ainda não há resultados preditivos para apresentar.
+00:02:04.376 --> 00:02:08.471 line:82% position:50% align:center
+A seleção é congelada na validação antes de
+revelar o
 
-31
-00:02:06.880 --> 00:02:11.560
-A preparação torna os dados verificáveis e explicita suas limitações.
+00:02:08.471 --> 00:02:08.880 line:82% position:50% align:center
+teste.
 
-32
-00:02:11.900 --> 00:02:15.940
-O site reúne a série, as lacunas, o método e os materiais.
+00:02:08.880 --> 00:02:12.975 line:82% position:50% align:center
+No ambiente analisado, a etapa está pronta para
+iniciar o
 
-33
-00:02:16.280 --> 00:02:20.380
-Explore os dados e acompanhe a próxima etapa: verificar o quanto é
+00:02:12.975 --> 00:02:15.023 line:82% position:50% align:center
+treino, ainda sem resultados salvos.
 
-34
-00:02:20.380 --> 00:02:23.620
-possível antecipar o PM dois ponto cinco em Luanda.
+00:02:16.742 --> 00:02:20.377 line:82% position:50% align:center
+Ao concluir o treino, a Avaliação consolidada é
+desbloqueada.
+
+00:02:20.377 --> 00:02:24.416 line:82% position:50% align:center
+Essa etapa compara os três modelos nos três
+horizontes, mede
+
+00:02:24.416 --> 00:02:28.454 line:82% position:50% align:center
+o desvio entre partições, separa o erro em picos
+extremos
+
+00:02:28.454 --> 00:02:30.878 line:82% position:50% align:center
+e exporta o relatório em PDF.

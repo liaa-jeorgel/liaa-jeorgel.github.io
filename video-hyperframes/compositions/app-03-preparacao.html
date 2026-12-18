@@ -1,0 +1,84 @@
+<template><style>*{box-sizing:border-box}
+#root{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1250px 800px at 78% 18%,#18241c 0%,#0f1612 52%,#0b110d 100%);color:#f4f3ed;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+.clip{position:relative;width:1920px;height:1080px;overflow:hidden}
+.dot-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(244,243,237,.055) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb-amber{width:760px;height:760px;right:-140px;top:-160px;background:radial-gradient(circle,rgba(240,154,84,.16) 0%,rgba(240,154,84,0) 68%)}
+.orb-sage{width:680px;height:680px;left:-150px;bottom:-180px;background:radial-gradient(circle,rgba(126,200,150,.13) 0%,rgba(126,200,150,0) 68%)}
+.orb-teal{width:540px;height:540px;left:45%;top:12%;background:radial-gradient(circle,rgba(92,184,199,.09) 0%,rgba(92,184,199,0) 68%)}
+.bokeh-layer{position:absolute;inset:0;pointer-events:none}
+.pdot{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,190,133,.55) 0%,rgba(240,154,84,0) 72%)}
+.pdot.sage{background:radial-gradient(circle,rgba(126,200,150,.48) 0%,rgba(126,200,150,0) 72%)}
+.photo-bg{position:absolute;inset:0;overflow:hidden;opacity:.22}
+.photo-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-scrim{position:absolute;inset:0;background:radial-gradient(circle at 30% 45%,rgba(11,17,13,.88) 0%,rgba(11,17,13,.96) 100%)}
+.canvas{position:relative;width:1920px;height:1080px;padding:34px 76px 124px;display:flex;flex-direction:column;justify-content:flex-start}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid rgba(244,243,237,.10);position:relative;z-index:4}
+.brand{display:flex;align-items:center;gap:14px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:19px;letter-spacing:.12em;color:#f4f3ed;font-weight:700}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:rgba(240,154,84,.14);border:1px solid rgba(240,154,84,.36);display:flex;align-items:center;justify-content:center;color:#f09a54}
+.brand small{color:#9eb3a6;font-weight:500;letter-spacing:.09em;font-size:16px}
+.stepper{display:flex;gap:8px;align-items:center}
+.step-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid rgba(244,243,237,.12);background:rgba(18,27,21,.75);color:#90a498;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:16px}
+.step-pill.is-done{border-color:rgba(126,200,150,.32);background:rgba(24,42,30,.72);color:#9fd8b1}
+.step-pill.is-active{border-color:rgba(240,154,84,.65);background:rgba(52,33,19,.86);color:#fff2e3;font-weight:700}
+.step-fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(240,154,84,.22);transform-origin:left center;transform:scaleX(0);pointer-events:none}
+.kicker{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.12em;color:#f09a54;text-transform:uppercase}
+.title-wrap{padding-bottom:4px}
+h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:62px;line-height:1.1;color:#f4f3ed;letter-spacing:-.015em;margin:8px 0 0}
+h1 em{font-style:italic;color:#f09a54}
+.glass{background:rgba(17,26,20,.85);border:1px solid rgba(244,243,237,.12);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.glass-amber{background:rgba(34,24,16,.88);border:1px solid rgba(240,154,84,.42);border-radius:18px}
+.glass-sage{background:rgba(16,31,22,.88);border:1px solid rgba(126,200,150,.38);border-radius:18px}
+.glass-teal{background:rgba(15,28,31,.88);border:1px solid rgba(92,184,199,.38);border-radius:18px}
+.pill-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:16px;letter-spacing:.04em;border:1px solid rgba(244,243,237,.16);background:rgba(17,26,20,.84);color:#d7e3db}
+.pill-badge.amber{border-color:rgba(240,154,84,.50);background:rgba(46,30,17,.88);color:#ffd5ab}
+.pill-badge.sage{border-color:rgba(126,200,150,.48);background:rgba(18,38,25,.86);color:#aee3be}
+.pill-badge.teal{border-color:rgba(92,184,199,.48);background:rgba(16,35,40,.86);color:#a6e3ee}
+.pill-badge.warn{border-color:rgba(232,122,100,.54);background:rgba(48,22,18,.90);color:#ffb8aa}
+.browser-frame{border-radius:18px;border:1px solid rgba(244,243,237,.18);background:#101612;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 28px 70px rgba(0,0,0,.52)}
+.browser-bar{height:40px;padding:0 18px;background:#17201a;border-bottom:1px solid rgba(244,243,237,.10);display:flex;align-items:center;gap:14px;flex-shrink:0}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:#3b4b41;display:block}
+.url{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:16px;color:#b2c4b8}
+.browser-viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:#101612}
+.shot-full{width:100%;height:auto;display:block}
+.spotlight{position:absolute;border-radius:14px;border:2.5px solid #f09a54;background:rgba(240,154,84,.06);box-shadow:0 0 0 4px rgba(240,154,84,.18);pointer-events:none}
+.split-left{display:grid;grid-template-columns:670px 1fr;gap:38px;align-items:stretch;margin-top:22px;flex:1;min-height:0}
+.split-right{display:grid;grid-template-columns:1fr 670px;gap:38px;align-items:stretch;margin-top:22px;flex:1;min-height:0}
+.split-wide-l{display:grid;grid-template-columns:760px 1fr;gap:34px;align-items:stretch;margin-top:22px;flex:1;min-height:0}
+.info-col{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.step-cards{display:flex;flex-direction:column;gap:12px}
+.s-card{padding:16px 20px;border-radius:14px;background:rgba(17,26,20,.88);border:1px solid rgba(244,243,237,.12)}
+.s-card strong{display:block;font-size:21px;color:#f4f3ed}
+.s-card span{display:block;font-size:18px;color:#b8c7bd;margin-top:4px;line-height:1.35}
+.kpi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.k-tile{padding:14px 16px;border-radius:14px;background:rgba(17,26,20,.88);border:1px solid rgba(244,243,237,.12)}
+.k-tile span{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:16px;color:#9eb3a6}
+.k-tile strong{display:block;font-size:21px;color:#f4f3ed;margin-top:4px}
+.hero-app{display:grid;grid-template-columns:720px 1fr;gap:40px;align-items:center;margin-top:20px;flex:1;perspective:1400px}
+.showcase-wrap{position:relative;height:520px;display:flex;align-items:center;justify-content:center}
+.showcase-back{position:absolute;right:12px;top:16px;width:720px;height:420px;opacity:.45;transform:rotateY(-8deg) translateZ(-60px)}
+.showcase-front{position:relative;width:860px;height:485px;transform:rotateY(-8deg)}
+.ribbon-6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.r-node{padding:12px 14px;border-radius:14px;background:rgba(17,26,20,.86);border:1px solid rgba(244,243,237,.14);font-size:17px;color:#d6e2da;text-align:center}
+.r-node b{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:16px;color:#f09a54;margin-bottom:2px}
+.bento-top{display:grid;grid-template-columns:1.1fr auto auto auto;gap:18px;align-items:center;margin-top:14px}
+.qual-kpi{padding:14px 20px;display:flex;align-items:center;gap:14px;min-width:250px}
+.qual-kpi strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:44px;line-height:1;color:#f09a54;font-weight:500}
+.qual-kpi span{display:block;font-size:17px;color:#cbd8cf;margin-top:2px}
+.panoramic-wrap{margin-top:16px;flex:1;display:flex;flex-direction:column;position:relative;min-height:0}
+.mae-bars{display:flex;flex-direction:column;gap:12px;padding:18px 20px}
+.mae-row{display:grid;grid-template-columns:86px 1fr 180px;gap:14px;align-items:center;font-size:18px}
+.mae-tracks{display:flex;flex-direction:column;gap:6px}
+.bar-bg{height:10px;border-radius:999px;background:rgba(244,243,237,.10);overflow:hidden}
+.bar-val{height:100%;border-radius:999px;background:#f09a54;transform-origin:left center}
+.bar-tst{height:100%;border-radius:999px;background:#7ec896;transform-origin:left center}
+.ret-list{display:flex;flex-direction:column;gap:12px}
+.ret-item{padding:14px 18px}
+.ret-top{display:flex;justify-content:space-between;font-size:19px;margin-bottom:8px}
+.eval-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px;flex:1}
+.eval-card{padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.eval-card h3{font-family:"EB Garamond",Georgia,serif;font-size:34px;font-weight:500;color:#f09a54;margin:0}
+.eval-card p{font-size:20px;line-height:1.4;color:#cbd8cf;margin:0}
+.foot{position:absolute;left:76px;right:76px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:16px;letter-spacing:.08em;color:#8ea396;z-index:4}
+.time-progress{position:absolute;bottom:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#f09a54 0%,#7ec896 100%);transform-origin:left center;z-index:5}
+</style><div id="root" data-composition-id="app-03-preparacao" data-width="1920" data-height="1080"><div id="app-03-preparacao-clip" class="clip" data-start="0" data-duration="15.645"><div class="dot-grid"></div><div class="orb orb-amber"></div><div class="orb orb-sage"></div><div class="orb orb-teal"></div><div class="bokeh-layer"><div class="pdot " style="left:8%;top:22%;width:12px;height:12px"></div><div class="pdot sage" style="left:17%;top:68%;width:16px;height:16px"></div><div class="pdot " style="left:26%;top:36%;width:10px;height:10px"></div><div class="pdot sage" style="left:35%;top:76%;width:14px;height:14px"></div><div class="pdot " style="left:44%;top:18%;width:17px;height:17px"></div><div class="pdot sage" style="left:53%;top:64%;width:11px;height:11px"></div><div class="pdot " style="left:62%;top:24%;width:18px;height:18px"></div><div class="pdot sage" style="left:71%;top:72%;width:13px;height:13px"></div><div class="pdot " style="left:80%;top:30%;width:10px;height:10px"></div><div class="pdot sage" style="left:88%;top:60%;width:15px;height:15px"></div><div class="pdot " style="left:93%;top:42%;width:11px;height:11px"></div><div class="pdot " style="left:13%;top:82%;width:10px;height:10px"></div></div><div class="canvas"><header class="topbar"><div class="brand"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg></span>PM2.5 / LUANDA<small>UNIPAMPA · PPGES · LIAA</small></div><div class="stepper"><span class="step-pill is-done">1 Fontes</span><span class="step-pill is-active"><span class="step-fill"></span>2 Preparação</span><span class="step-pill">3 Multivariada</span><span class="step-pill">4 Persistência</span><span class="step-pill">5 Previsão</span><span class="step-pill">6 Avaliação</span></div></header><div class="split-right"><div class="browser-frame "><div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">127.0.0.1:5173/#preparacao</span></div><div class="browser-viewport"><img class="shot-full shot-p" src="assets/02-preparacao.png" alt=""></div></div><div class="info-col"><div class="kicker">ETAPA 02 / 06 · RASTREABILIDADE</div><div class="title-wrap"><h1 class="title-inner">Preparar e <em>preservar</em></h1></div><div class="glass s-card pc-1"><strong>Diagnóstico auditável em 8 passos</strong><span>Da leitura bruta à validação final e exportação.</span><div class="bar-bg" style="margin-top:10px"><div class="bar-tst pb-8" style="width:100%"></div></div></div><div class="glass-sage s-card pc-2"><strong style="color:#aee3be">12 / 12 verificações · SHA-256</strong><span>c62ffa9c…e41e61 · integridade garantida.</span></div><div class="glass-amber s-card pc-3"><strong style="color:#ffd5ab">Valores observados intactos</strong><span>Nenhuma alteração artificial na série original.</span></div><div class="pill-badge sage" style="align-self:flex-start">Captura real da aplicação local</div></div></div></div><footer class="foot"><span>APLICAÇÃO PM2.5 LUANDA · CAPTURAS REAIS · VOZ AZURE PT-BR</span><span>03 / 09</span></footer><div class="time-progress"></div></div></div><script>const tl=gsap.timeline({paused:true});tl.to('.orb-amber',{x:-44,y:24,duration:15.645,ease:'sine.inOut'},0);tl.to('.orb-sage',{x:38,y:-24,duration:15.645,ease:'sine.inOut'},0);tl.to('.pdot',{y:-34,x:16,opacity:.75,stagger:.12,duration:15.645,ease:'none'},0);tl.fromTo('.time-progress',{scaleX:0.225062},{scaleX:0.327586,duration:15.595,ease:'none'},0);tl.fromTo('.title-inner',{y:40,opacity:0},{y:0,opacity:1,duration:0.65,ease:'power3.out'},0.08);tl.fromTo('.step-fill',{scaleX:0},{scaleX:1,duration:15.545,ease:'none'},0);tl.fromTo('.browser-frame',{x:-30,opacity:0},{x:0,opacity:1,duration:0.7},0.4);tl.fromTo('.shot-p',{y:0},{y:-195,duration:14.145,ease:'sine.inOut'},1.2);tl.fromTo('.pc-1',{x:24,opacity:0},{x:0,opacity:1,duration:0.55},1.8);tl.fromTo('.pb-8',{scaleX:0},{scaleX:1,duration:2.0,ease:'power2.out'},2.2);tl.fromTo('.pc-2',{x:24,opacity:0},{x:0,opacity:1,duration:0.55},5.2);tl.fromTo('.pc-3',{x:24,opacity:0},{x:0,opacity:1,duration:0.55},8.8);tl.to('.canvas',{opacity:0.9,y:-4,duration:0.35,ease:'power1.in'},15.295);window.__timelines=window.__timelines||{};window.__timelines['app-03-preparacao']=tl;</script></template>

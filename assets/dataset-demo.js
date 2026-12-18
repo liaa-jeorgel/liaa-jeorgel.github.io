@@ -1,7 +1,8 @@
 /* Demonstração dinâmica da construção dos datasets multivariados (1 h, 3 h e 6 h). */
 (() => {
   const section = document.querySelector('#dataset-multivariado');
-  if (!section) return;
+  const sample = window.luandaChartData?.hourly;
+  if (!section || !sample?.length) return;
 
   const numFmt = new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const intFmt = new Intl.NumberFormat('pt-PT');
@@ -34,7 +35,11 @@
   const attrBtns = [...section.querySelectorAll('[data-attr-filter]')];
 
   let horizon = 1;
-  let hourly = [];
+  const hourly = sample.map(([ts, pm25]) => ({
+    label: ts.slice(0, 16).replace('T', ' ') + ' UTC',
+    pm25,
+  }));
+  const concentration = (value) => value === null ? 'Sem observação' : `${numFmt.format(value)} µg/m³`;
 
   function renderAttrList(filter) {
     if (!attrGrid) return;
@@ -70,25 +75,29 @@
 
     const originRow = hourly[idx];
     const targetRow = hourly[idx + horizon];
-    if (originLabel) originLabel.textContent = `${originRow.label} (${numFmt.format(originRow.pm25)} µg/m³)`;
+    if (originLabel) originLabel.textContent = `${originRow.label} · ${concentration(originRow.pm25)}`;
 
     const lag = (k) => hourly[idx - k].pm25;
     const mean = (n) => {
       let s = 0;
-      for (let j = 1; j <= n; j++) s += hourly[idx - j].pm25;
+      for (let j = 1; j <= n; j++) {
+        const value = hourly[idx - j].pm25;
+        if (value === null) return null;
+        s += value;
+      }
       return s / n;
     };
 
     const cards = [
-      { k: 'pm25_lag_1h (t−1)', v: `${numFmt.format(lag(1))} µg/m³` },
-      { k: 'pm25_lag_3h (t−3)', v: `${numFmt.format(lag(3))} µg/m³` },
-      { k: 'pm25_lag_6h (t−6)', v: `${numFmt.format(lag(6))} µg/m³` },
-      { k: 'pm25_lag_24h (t−24)', v: `${numFmt.format(lag(24))} µg/m³` },
-      { k: 'pm25_mean_3h (t−1..t−3)', v: `${numFmt.format(mean(3))} µg/m³` },
-      { k: 'pm25_mean_6h (t−1..t−6)', v: `${numFmt.format(mean(6))} µg/m³` },
-      { k: 'pm25_mean_24h (t−1..t−24)', v: `${numFmt.format(mean(24))} µg/m³` },
-      { k: 'Barreira causal em t', v: `Valor em t (${numFmt.format(originRow.pm25)}) NÃO entra nos lags/médias` },
-      { k: `Alvo histórico y(t+${horizon}h) · ${targetRow.label}`, v: `${numFmt.format(targetRow.pm25)} µg/m³ (observado histórico, não previsão)`, target: true }
+      { k: 'PM2.5 há 1 h (t−1)', v: concentration(lag(1)) },
+      { k: 'PM2.5 há 3 h (t−3)', v: concentration(lag(3)) },
+      { k: 'PM2.5 há 6 h (t−6)', v: concentration(lag(6)) },
+      { k: 'PM2.5 há 24 h (t−24)', v: concentration(lag(24)) },
+      { k: 'Média das 3 h anteriores', v: concentration(mean(3)) },
+      { k: 'Média das 6 h anteriores', v: concentration(mean(6)) },
+      { k: 'Média das 24 h anteriores', v: concentration(mean(24)) },
+      { k: 'Hora de referência (t)', v: `${concentration(originRow.pm25)} · as entradas usam horas anteriores` },
+      { k: `Alvo histórico · +${horizon} h · ${targetRow.label}`, v: concentration(targetRow.pm25), target: true }
     ];
 
     liveContainer.innerHTML = cards.map((c) => `
@@ -109,21 +118,5 @@
 
   if (originSlider) originSlider.addEventListener('input', updateSimulator);
 
-  fetch('assets/data/exemplo-horario.csv')
-    .then((r) => { if (!r.ok) throw new Error(); return r.text(); })
-    .then((csv) => {
-      hourly = csv.trim().split(/\r?\n/).slice(1).map((line) => {
-        const c = line.split(',');
-        const ts = c[0].replace(' ', 'T');
-        return {
-          ts,
-          label: ts.slice(0, 16).replace('T', ' ') + ' UTC',
-          pm25: Number(c[1])
-        };
-      });
-      updateSimulator();
-    })
-    .catch(() => {
-      updateSimulator();
-    });
+  updateSimulator();
 })();

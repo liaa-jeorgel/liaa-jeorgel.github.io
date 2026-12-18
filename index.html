@@ -3,924 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PM2.5 em Luanda · Previsão de Curto Prazo com IA | UNIPAMPA</title>
-  <meta name="description" content="Portal científico do projecto de previsão horária de curto prazo de PM2.5 em Luanda (1, 3 e 6 h) com IA. Pipeline interactivo, visualização de dados reais, dataset multivariado e evolução.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fafafa">
-  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+  <title>Qualidade do ar e previsão | PM2.5 em Luanda</title>
+  <meta name="description" content="Conheça o PM2.5, explore a série histórica de Luanda e veja a aplicação de seis etapas para preparar, modelar e avaliar previsões de partículas finas.">
+  <meta name="theme-color" content="#f4f3ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171b21" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_PT">
-  <meta property="og:title" content="PM2.5 em Luanda · Previsão de Curto Prazo com IA">
-  <meta property="og:description" content="Investigação em séries temporais multivariadas para antecipar concentrações de PM2.5 em Luanda nos horizontes de 1, 3 e 6 horas.">
+  <meta property="og:title" content="Qualidade do ar e previsão | PM2.5 em Luanda">
+  <meta property="og:description" content="Conheça o PM2.5, explore a série histórica de Luanda e veja a aplicação de seis etapas para preparar, modelar e avaliar previsões de partículas finas.">
   <meta property="og:url" content="https://liaa-jeorgel.github.io/">
   <meta property="og:image" content="https://liaa-jeorgel.github.io/assets/social.png">
-  <meta property="og:image:alt" content="Projecto PM2.5 em Luanda — UNIPAMPA">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/portal.css">
-  <script src="assets/motion.js" defer></script>
-  <script src="assets/main.js" defer></script>
-  <script src="assets/reading-progress.js" defer></script>
-  <script src="assets/pipeline.js" defer></script>
-  <script src="assets/world-map.js" defer></script>
-  <script src="assets/scientific-charts.js" defer></script>
-  <script src="assets/dataset-demo.js" defer></script>
-  <script src="assets/portal-tabs.js" defer></script>
-  <script src="assets/video-guide.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261218.1">
+  <link rel="stylesheet" href="assets/site.css?v=20261217.7">
+  <script src="assets/site.js?v=20261217.6" defer></script>
 </head>
-<body class="portal-page">
-  <div class="section-overlay" aria-hidden="true" hidden></div>
-  <div class="reading-progress" role="progressbar" aria-label="Progresso de leitura da página" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span class="reading-progress-fill"></span></div>
-  <a class="skip" href="#principal">Saltar para o conteúdo</a>
-
-  <header class="header">
-    <div class="container header-inner">
-      <a class="brand" href="#inicio">
-        <span class="brand-icon" aria-hidden="true">PM<sub>2.5</sub></span>
-        <span>LUANDA<span class="brand-light">UNIPAMPA · LIAA</span></span>
+<body class="study-site">
+  <a class="site-skip" href="#principal">Saltar para o conteúdo</a>
+  <header class="study-header">
+    <div class="site-wrap study-header-inner">
+      <a class="study-brand" href="index.html">
+        <span class="study-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+        </span>
+        PM2.5 em Luanda
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>Explorar <span aria-hidden="true">☰</span></button>
-      <nav id="menu" aria-label="Secções do projecto">
-        <a href="#inicio"><span>Início</span></a>
-        <a href="#pipeline"><span>Pipeline</span></a>
-        <a href="#contexto"><span>PM2.5</span></a>
-        <a href="#dados"><span>Dados</span></a>
-        <a href="#dataset-multivariado"><span>Dataset</span></a>
-        <a href="#evolucao"><span>Evolução</span></a>
-        <a href="#video" class="nav-video"><span>Vídeo</span><span class="nav-video-duration">2:25</span></a>
+      <nav class="study-nav" aria-label="Navegação principal" data-home-navigation>
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#pm25">PM2.5</a>
+        <a href="#dados">Dados</a>
+        <a href="#metodologia">Método</a>
       </nav>
-      <div class="sidebar-bottom">
-        <button class="motion-toggle" type="button" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span> Pausar movimento</button>
-      </div>
     </div>
   </header>
 
   <main id="principal" tabindex="-1">
-    <!-- 1. APRESENTAÇÃO PRINCIPAL -->
-    <section id="inicio" tabindex="-1" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow"><span class="dot"></span> PPGES · UNIPAMPA · LABORATÓRIO DE IA APLICADA</p>
-          <h1>Podemos antecipar o <span>PM2.5 em Luanda?</span></h1>
-          <p class="hero-copy">Investigo a previsão horária de material particulado fino (PM2.5) em Luanda para 1, 3 e 6 horas de antecedência, comparando Persistência, Random Forest e LSTM sobre dados históricos sem vazamento temporal.</p>
-
-          <div class="hero-kpi-strip" aria-label="Indicadores verificados da base de dados">
-            <div class="hero-kpi"><strong>49.896</strong><span>observações horárias (98,02%)</span></div>
-            <div class="hero-kpi"><strong>39</strong><span>atributos causais (&lt; t)</span></div>
-            <div class="hero-kpi"><strong>1 · 3 · 6 h</strong><span>horizontes independentes</span></div>
-            <div class="hero-kpi"><strong>Etapa 4 / 9</strong><span>próxima: Persistência</span></div>
+    <section id="inicio" class="site-wrap study-opening" aria-labelledby="home-title">
+      <div class="study-hero">
+        <div class="study-photo-frame">
+          <div class="study-photo-picture">
+            <img src="assets/baia-de-luanda.webp" width="1120" height="839" fetchpriority="high" alt="Vista aérea da Marginal de Luanda, com a baía à esquerda e os edifícios da cidade ao fundo.">
           </div>
-
-          <aside class="current-stage" aria-label="Estado actual da investigação">
-            <strong>Estado real documentado</strong>
-            <p>Preparação e 3 datasets supervisionados concluídos; Persistência, Random Forest e LSTM permanecem planeados.</p>
-          </aside>
-
-          <div class="actions hero-primary-actions">
-            <a class="button primary" href="#pipeline">Explorar pipeline</a>
-            <a class="button secondary" href="#dados">Dados reais</a>
-            <a class="button secondary" href="#video">Vídeo <span class="video-duration">2:25</span></a>
-          </div>
-
-          <p class="byline">
-            <strong>Jeorgel Chitende</strong>
-            <span>UNIPAMPA · PPGES</span>
-            <span class="site-update"><time datetime="2026-12-15">15/12/2026</time></span>
-          </p>
         </div>
-
-        <figure class="hero-figure evidence-hero">
-          <div class="figure-top">
-            <span>SÉRIE REAL · LUANDA</span>
-            <span class="figure-tag">2020–2026 · UTC</span>
+        <div class="study-hero-copy">
+          <p class="study-kicker">Qualidade do ar · Unipampa</p>
+          <h1 id="home-title"><span>O ar de</span> <em>Luanda.</em></h1>
+          <p class="study-lead">Como varia o PM2.5 na cidade? Explore a série histórica e a aplicação de seis etapas para preparar, modelar e avaliar previsões de partículas finas.</p>
+          <div class="study-actions">
+            <a class="study-button" href="dados.html">Explorar os dados <span aria-hidden="true">↗</span></a>
+            <a class="study-video-link" href="#video"><span class="study-play" aria-hidden="true"></span> Ver vídeos</a>
           </div>
-          <div class="diagram-title"><strong>O sinal antes da modelação.</strong></div>
-          <img src="assets/data/pm25-todos.svg" width="1000" height="380" alt="Curva real de médias diárias de PM2.5 em Luanda entre dezembro de 2020 e setembro de 2026, com faixa inferior das 1.008 horas ausentes.">
-          <figcaption>Médias diárias em µg/m³ (49.896 obs.; 1.008 ausentes). Sem previsões de modelos.</figcaption>
-          <a href="#dados" class="action-link">Abrir painel interactivo →</a>
-        </figure>
+        </div>
+        <a class="study-story-jump study-text-link" href="#contexto"><span aria-hidden="true">↓</span> Percurso do estudo</a>
+        <p class="study-photo-place">Luanda, Angola <span> · </span><span>Dez 2020 — Set 2026</span></p>
       </div>
+      <p class="study-photo-credit">Baía de Luanda · <a href="https://commons.wikimedia.org/wiki/File:Marginal_de_Luanda_HD_Dji_Mavic_3_Classic_-_By_D%C3%A9lcio_Geovany_Borges.jpg">Délcio Geovany Borges</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · recorte</p>
     </section>
 
-    <!-- 2. PIPELINE INTERACTIVO (9 ETAPAS) -->
-    <section id="pipeline" tabindex="-1" class="section pipeline-section">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">02 / PIPELINE INTERACTIVO</p>
-          <h2>Do dado bruto à avaliação em 9 etapas.</h2>
-          <p>Clique numa etapa para ver entradas, operação e saídas.</p>
-        </div>
-
-        <div class="pipeline-legend" aria-label="Legenda de estados do pipeline">
-          <span><i class="legend-pill is-done" aria-hidden="true"></i> Concluída (1–3)</span>
-          <span><i class="legend-pill is-current" aria-hidden="true"></i> Actual (4)</span>
-          <span><i class="legend-pill is-planned" aria-hidden="true"></i> Planeada (5–9)</span>
-        </div>
-
-        <div class="pipeline-groups">
-          <div class="pipeline-group is-prep">
-            <div class="pipeline-group-label">
-              <strong>Aplicação de preparação (C4)</strong>
-              <span>01–04</span>
+    <section id="contexto" class="study-path" tabindex="-1" aria-labelledby="path-title">
+      <div class="site-wrap">
+        <h2 id="path-title">Do conceito à avaliação.</h2>
+        <div class="study-cards">
+          <a class="study-card home-study-card" id="pm25" href="pm25.html">
+            <div class="home-card-visual home-particle-visual" aria-hidden="true">
+              <div class="home-particle-scale"></div>
+              <div class="home-particle"></div>
+              <span>Até 2,5 µm</span>
             </div>
-            <ol class="pipeline-track" role="tablist" aria-label="Etapas concluídas e actual de preparação">
-              <li class="pipeline-step is-done">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="false" data-pipeline-step="0" data-pipeline-target="#dados">
-                  <span class="pipeline-step-head"><span class="pipeline-num">01</span><span class="pipeline-state-dot">✓</span></span>
-                  <span class="pipeline-step-title">Aquisição</span>
-                  <span class="pipeline-step-sub">OpenWeather PM2.5/clima</span>
-                </button>
-              </li>
-              <li class="pipeline-step is-done">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="false" data-pipeline-step="1" data-pipeline-target="#dados">
-                  <span class="pipeline-step-head"><span class="pipeline-num">02</span><span class="pipeline-state-dot">✓</span></span>
-                  <span class="pipeline-step-title">Auditoria</span>
-                  <span class="pipeline-step-sub">Lacunas e IQR</span>
-                </button>
-              </li>
-              <li class="pipeline-step is-done">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="false" data-pipeline-step="2" data-pipeline-target="#dados">
-                  <span class="pipeline-step-head"><span class="pipeline-num">03</span><span class="pipeline-state-dot">✓</span></span>
-                  <span class="pipeline-step-title">Pré-processamento</span>
-                  <span class="pipeline-step-sub">Grade UTC · 50.904 h</span>
-                </button>
-              </li>
-              <li class="pipeline-step is-current">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="true" data-pipeline-step="3" data-pipeline-target="#dataset-multivariado">
-                  <span class="pipeline-step-head"><span class="pipeline-num">04</span><span class="pipeline-state-dot">●</span></span>
-                  <span class="pipeline-step-title">Série multivariada</span>
-                  <span class="pipeline-step-sub">39 atributos · 1/3/6 h</span>
-                </button>
-              </li>
-            </ol>
-          </div>
-
-          <div class="pipeline-group is-model">
-            <div class="pipeline-group-label">
-              <strong>Modelação e avaliação</strong>
-              <span>05–09</span>
+            <div class="home-card-copy">
+              <h3>O que é PM2.5?</h3>
+              <p>Partículas finas, origens e unidades.</p>
+              <span class="study-card-action">Ler o guia <span aria-hidden="true">↗</span></span>
             </div>
-            <ol class="pipeline-track" role="tablist" aria-label="Etapas planeadas de modelação e avaliação">
-              <li class="pipeline-step is-planned">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="false" data-pipeline-step="4" data-pipeline-target="#metodologia">
-                  <span class="pipeline-step-head"><span class="pipeline-num">05</span><span class="pipeline-state-dot">○</span></span>
-                  <span class="pipeline-step-title">Persistência</span>
-                  <span class="pipeline-step-sub">Próxima etapa</span>
-                </button>
-              </li>
-              <li class="pipeline-step is-planned">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="false" data-pipeline-step="5" data-pipeline-target="#metodologia">
-                  <span class="pipeline-step-head"><span class="pipeline-num">06</span><span class="pipeline-state-dot">○</span></span>
-                  <span class="pipeline-step-title">Random Forest</span>
-                  <span class="pipeline-step-sub">Tabular (39 attr.)</span>
-                </button>
-              </li>
-              <li class="pipeline-step is-planned">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="false" data-pipeline-step="6" data-pipeline-target="#metodologia">
-                  <span class="pipeline-step-head"><span class="pipeline-num">07</span><span class="pipeline-state-dot">○</span></span>
-                  <span class="pipeline-step-title">LSTM</span>
-                  <span class="pipeline-step-sub">Sequência 24 h</span>
-                </button>
-              </li>
-              <li class="pipeline-step is-planned">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="false" data-pipeline-step="7" data-pipeline-target="#metodologia">
-                  <span class="pipeline-step-head"><span class="pipeline-num">08</span><span class="pipeline-state-dot">○</span></span>
-                  <span class="pipeline-step-title">Avaliação</span>
-                  <span class="pipeline-step-sub">MAE, RMSE e R²</span>
-                </button>
-              </li>
-              <li class="pipeline-step is-planned">
-                <button type="button" class="pipeline-step-btn" role="tab" aria-selected="false" data-pipeline-step="8" data-pipeline-target="#evolucao">
-                  <span class="pipeline-step-head"><span class="pipeline-num">09</span><span class="pipeline-state-dot">○</span></span>
-                  <span class="pipeline-step-title">Resultados</span>
-                  <span class="pipeline-step-sub">Síntese empírica</span>
-                </button>
-              </li>
-            </ol>
-          </div>
-        </div>
-
-        <article id="pipeline-inspector" class="pipeline-inspector" aria-live="polite">
-          <div class="pipeline-inspector-top">
-            <div>
-              <span class="eyebrow" data-pi-group>Etapa actual · Consolidação e demonstração</span>
-              <h3><span data-pi-num>04 / 09</span> · <span data-pi-title>Construção da série temporal multivariada</span></h3>
-            </div>
-            <div class="pipeline-inspector-meta">
-              <span class="evo-badge is-current" data-pi-state>Etapa actual</span>
-              <a class="button primary" href="#dataset-multivariado" data-pi-link>Abrir demonstração dinâmica ↓</a>
-            </div>
-          </div>
-          <div class="pipeline-io-grid">
-            <div class="pipeline-io-box"><span>Entradas</span><p data-pi-in>Grade integrada UTC com PM2.5 e 5 variáveis meteorológicas (T, UR, Pressão, Vel. e Dir. vento).</p></div>
-            <div class="pipeline-io-box"><span>Processamento</span><p data-pi-proc>Cálculo estritamente causal (&lt; t) de 24 lags e 15 médias móveis (39 atributos) + alvos t+1, t+3 e t+6.</p></div>
-            <div class="pipeline-io-box"><span>Saídas</span><p data-pi-out>Três conjuntos independentes: 49.124 (1 h), 49.068 (3 h) e 48.984 (6 h) amostras elegíveis.</p></div>
-          </div>
-          <div class="pipeline-inspector-foot">
-            <p><strong>Evidência / Limite:</strong> <span data-pi-ev>240/240 verificações em 1.200 instantes (audit.json); rótulo engineering_fixture mantido.</span></p>
-            <a href="metodo.html#metodologia" class="action-link compact">Aprofundar método completo ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. CONTEXTUALIZAÇÃO, CONHEÇA O PM2.5 E MAPA GLOBAL -->
-    <section id="contexto" tabindex="-1" class="section container">
-      <div class="section-heading">
-        <p class="eyebrow">03 / CONTEXTO E CONHEÇA O PM2.5</p>
-        <h2>Partículas invisíveis num contexto com poucos sensores.</h2>
-        <p>Em Luanda, tráfego, poeira e combustão alteram rapidamente a qualidade do ar. Sem rede pública contínua de estações físicas, séries estimadas por reanálise/satélite tornam-se a base viável — exigindo auditoria rigorosa.</p>
-      </div>
-
-      <div class="context-layout">
-        <div>
-          <article id="conheca-pm25" class="pm25-primer">
-            <span class="eyebrow">CONHEÇA O PM2.5</span>
-            <h3>Partículas até 2,5 µm</h3>
-            <p>Aerossóis cerca de 25× mais finos que um fio de cabelo, capazes de atingir os alvéolos pulmonares e a corrente sanguínea.</p>
-
-            <div class="pm25-scale-svg">
-              <svg viewBox="0 0 460 112" role="img" aria-label="Comparação visual de escala entre fio de cabelo humano (60 micrómetros), PM10 (10 micrómetros) e PM2.5 (2,5 micrómetros)">
-                <circle cx="64" cy="54" r="36" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.45"/>
-                <text x="64" y="103" text-anchor="middle" font-size="10.5" fill="currentColor" font-family="ui-monospace, monospace">Cabelo ~60 µm</text>
-                <circle cx="206" cy="54" r="14" fill="#596d7b" fill-opacity="0.35" stroke="#596d7b"/>
-                <text x="206" y="103" text-anchor="middle" font-size="10.5" fill="currentColor" font-family="ui-monospace, monospace">PM10 ≤ 10 µm</text>
-                <circle cx="348" cy="54" r="4.5" fill="#b84b00"/>
-                <circle cx="348" cy="54" r="10" fill="none" stroke="#b84b00" stroke-dasharray="2 2"/>
-                <text x="348" y="103" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b84b00" font-family="ui-monospace, monospace">PM2.5 ≤ 2,5 µm</text>
-                <line x1="108" y1="54" x2="184" y2="54" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 3"/>
-                <line x1="228" y1="54" x2="332" y2="54" stroke="#b84b00" stroke-opacity="0.45" stroke-dasharray="3 3"/>
-              </svg>
-            </div>
-
-            <div class="pm25-facts-mini">
-              <div><strong>Unidade e OMS</strong><span>µg/m³ · Directriz 24 h: 15 µg/m³ (anual: 5 µg/m³).</span></div>
-              <div><strong>Fontes em Luanda</strong><span>Tráfego, geradores, queimadas, obras e poeira mineral.</span></div>
-            </div>
-
-            <a class="button primary" href="pm25.html">Guia completo: Conheça o PM2.5 ↗</a>
-          </article>
-
-          <aside class="note">
-            <strong>Alcance da fonte</strong>
-            <p>Dados atribuídos à OpenWeather (~3,57 km de distância face à referência «Quatro de Fevereiro»). Validação contra sensores locais (p. ex. OpenAQ) pendente.</p>
-          </aside>
-        </div>
-
-        <figure class="pm-map" id="pm-map" data-source="openweather" aria-labelledby="pm-map-title">
-          <figcaption class="pm-map-head">
-            <span class="section-label">GEOGRAFIA DOS DADOS</span>
-            <h3 id="pm-map-title">Luanda no mapa global</h3>
-            <p>Alterne entre a série OpenWeather de Luanda e o contexto OMS V8.0 (sem registo anual para Angola).</p>
-          </figcaption>
-
-          <fieldset class="pm-map-source-controls" hidden>
-            <legend>Fonte no mapa</legend>
-            <label><input type="radio" name="pm-map-source" value="openweather" checked><span>OpenWeather<small>Série de Luanda · 2020–2026</small></span></label>
-            <label><input type="radio" name="pm-map-source" value="who"><span>OMS · V8.0 (2026)<small>Contexto global · sem Luanda</small></span></label>
-          </fieldset>
-          <p class="pm-map-source-note" id="pm-map-source-note">OpenWeather · histórico fornecido para Luanda.</p>
-
-          <div class="pm-map-frame">
-            <svg class="pm-map-svg" viewBox="0 0 1000 480" role="img" aria-labelledby="pm-map-svg-title pm-map-svg-desc">
-              <title id="pm-map-svg-title">Referências geográficas e fontes de PM2.5</title>
-              <desc id="pm-map-svg-desc">Mapa global destacando Angola e Luanda. Na vista OpenWeather apenas Luanda tem histórico disponível neste portal.</desc>
-              <g class="pm-map-zoom">
-                <path class="pm-map-land" d="M1000,338.3 996.5,341.4 1000,338.3ZM994.8,343.1 996,345.3 992.7,345.3 994.8,343.1ZM594.2,287.2 608.9,299.8 612,318.8 604.1,323 596,322.9 593.7,315.8 585.4,312.1 581.7,304 584.5,287.8 594.2,287.2ZM475.9,190.5 475.9,196.5 466.8,196.3 464.1,211.9 452.6,213 459,211.3 468.4,193.1 475.9,190.5ZM158.8,118.3 146,112.1 137.5,100.4 138.9,94.9 123.7,81.8 118.2,84.8 108.3,80.1 108.4,48.3 120.8,51 144.1,45.7 150.7,49.1 154.4,46.8 154.8,49.4 179.9,51 183.6,52.7 179.7,54.4 184.7,55.1 197.6,56.2 199.5,51.9 205.1,51.4 218.2,55.3 228.7,52.1 233,53.3 233,56.5 238.2,50.5 232,47 235.5,40.8 242,42.9 248.5,52.5 252.2,49.8 255.5,52 257.4,56.8 262.4,47.7 270.5,48.5 274.2,50.2 273.9,57.1 261.8,59 238.2,78.1 237,84.7 241.1,85.2 243.6,91 271.5,97.5 271.9,103.9 278,110.8 281.7,106.3 278.3,99.2 287.4,92.8 281.9,85.2 285.2,81.6 283,73.3 294.9,72.9 306.7,77.5 307.5,84.7 312.1,87.2 320.6,80 328.3,93.5 345.1,103.9 345.3,107.7 333.2,114.1 315.6,114.2 302.5,125.7 319.3,117.5 320.9,127.6 329.1,128.8 331.9,125 333.9,128.7 330.4,130.9 316.3,136.5 321,130.8 313.5,131.4 311.7,124.8 307.7,123.6 301.4,131.8 292,131.8 271,143.1 270.7,130.7 254.5,120.7 245.4,121.2 236.6,117 158.8,118.3ZM158.8,118.3 236.6,117 245.4,121.2 254.5,120.7 270.7,130.7 270.3,143.1 292,131.8 301.4,131.8 307.7,123.6 311.7,124.8 314,132.5 305.2,136.3 303.3,140.8 305.7,143.2 295.2,145.6 300.2,145.6 294.6,146.2 291.9,152.3 290.2,150.4 289.1,158.1 287.9,151.6 286.1,154.7 289.6,163.8 274.1,177.7 276.7,198.7 267.5,182.7 260,181.2 251.1,182 251.6,185.4 237,184.3 230.2,189.9 229.1,196.6 219.6,184.6 211.3,185 204.1,176.6 191.6,178 174.6,174 164.9,167 154.4,147.7 153.6,121.1 159.5,124.7 158.8,118.3ZM108.4,48.3 108.3,80.1 118.2,84.8 123.7,81.8 138.9,94.9 137.4,98.7 127.6,87.5 111.5,82.7 91.3,78.1 78.6,84 81.6,76.8 59.9,94.7 42.3,100 61.9,89.3 63.8,84.8 50.1,85.6 48.6,81.2 40.7,79.4 39.6,74.1 53.4,68.4 53.4,64.9 41.8,66.1 33,62 43.1,58.9 50.9,60.5 36.8,52.9 38.3,51.1 65.1,42.7 108.4,48.3ZM339.9,386.1 350.6,392.3 350.5,400.2 343.8,401.8 337.7,398.6 339.9,386.1ZM351.7,398.1 350.6,392.3 339.9,386.1 351,372.3 345,359.5 339.1,358.6 338.2,339 332.9,338.9 331.9,330.5 318.3,323 318.5,316.9 304,321.2 304.2,316 299.5,317.9 294.5,309.4 297.5,301.8 305.9,298.5 306.1,278.1 312.4,277.1 317.9,281.3 324,276.5 320,270.2 324.7,271.2 331.3,266.4 336,279.5 344.5,275.5 352.9,276.8 357.5,269.7 361.2,278.1 360,284.2 375.3,289.2 376.2,293 388.9,293.7 401.1,301.4 403.5,308.8 392.6,328.1 386.3,358.1 367.6,368.1 364.2,380.9 351.7,398.1ZM452.6,213 464.1,211.9 466.8,196.3 475.9,196.5 475.9,191.3 486.3,199.5 482.1,199.6 484.6,231.5 467.6,231.9 466.2,234.5 459.5,227.8 454.3,229.4 452.6,213ZM475.9,191.3 475.9,186.5 496.4,174.9 494,165.1 496.6,163.2 523.4,159.1 520.9,168.7 527.2,184.5 525.9,195.7 533.3,204.6 508.8,219.5 475.9,191.3ZM541.3,206.7 544.2,215 537.6,235.4 539.4,241.7 536.3,238 525,240.6 515.1,237.1 511.4,238.2 510,244.5 502.8,240.5 501,233.5 510.1,231.3 511.9,219.2 533.3,204.6 541.3,206.7ZM566.2,217.8 566.4,231.2 564,230.9 560.9,241.4 563.5,246.3 549.9,257.3 542.4,258.9 538.8,251.7 543,250.2 537.6,235.4 544.2,215 541.3,206.7 544.1,204.8 566.2,217.8ZM568.2,256.1 560.9,241.4 564,230.9 566.4,231.2 566.2,216.3 569.4,216.3 569.4,209.6 602.4,209.6 606.7,223.1 602.4,226.6 594.4,254.6 591,242.5 587.1,250.8 574.3,251.9 569.6,249.2 568.2,256.1ZM581.5,299.2 585.4,312.1 579.8,312.8 578.8,323.8 582.5,328.8 575.5,323.2 561.5,321.4 560.4,308.6 548.5,311.2 545.4,303.8 533.8,303.5 544.5,295.9 554.1,266.9 562.2,270.3 571.3,266.2 582.5,268.4 586.6,276.5 583,281.9 581.5,299.2ZM585.4,312.1 592.3,316.7 592.3,331.2 583.8,334 575.1,344.6 564.5,343.2 560.8,338.3 560.9,327.5 566.7,327.6 566.4,320.9 582.5,328.8 578.8,323.8 579,314.9 585.4,312.1ZM555.3,367.7 555.3,380.2 545.4,380.5 532.6,342.4 569.7,343.4 558.1,345.6 555.3,367.7ZM581.8,358.6 571.3,370.1 564.8,369.4 558,374.6 555.3,357.8 558,357.7 558.1,345.6 570.2,343.9 581.8,358.6ZM545.4,380.5 555.3,380.2 555.3,367.7 560,374.3 564.8,369.4 571.3,370.1 581.8,358.6 586.6,359.2 588.4,371.3 585.2,374.3 591.2,374.3 590.2,379.6 571.6,398.7 552.4,400.4 545.4,380.5ZM636.4,127.1 629.7,133.2 635,142.6 632.8,144.8 601.9,131 608.7,124.9 606.3,123.2 610.4,122 611.3,116.3 598.2,113 593.8,107 588.3,107.8 587,104.5 590.8,103.6 585.8,96.2 578.3,94.1 575.8,89.7 580.9,81 578,79.4 587.5,71.4 583.4,69.1 583.9,61.5 580.7,57.7 583.3,55.1 579.4,50.5 589.3,47.6 614.1,55.9 606.6,60.8 592.2,58.7 596.7,61.2 597.1,66.2 602.8,68.1 603.3,63.7 610,65.8 616.9,59.2 622.1,60.6 620.7,52.2 628.5,53.2 628.7,58.6 649.2,51.2 648.6,53.4 666.5,53.1 669.7,50.9 668.2,47.8 690.3,53.8 692.2,52 685.9,49.2 685.3,43.8 694.3,37 702.2,39.8 699.6,42.6 704.6,52.7 698,59.8 701.2,60.3 708.5,54.9 704.4,48.6 706.7,45.2 703.1,42.4 707.4,37.8 712.1,43.4 710.8,41 715.5,39.7 726.4,41.4 723.6,35 741.2,34 738.9,32.2 742.1,30 779.9,25.6 789.9,21.3 797.9,25.4 817,27.6 803.9,33.2 842.2,37.3 842.4,34.7 852.7,35.3 864.7,44.7 867.4,41.1 888.5,42.3 886.5,39.2 890.2,37.7 915.3,39.9 924.9,44.5 941.7,44.4 947.1,49.2 966.2,48.7 971,51.7 974.5,50.7 973.5,47 1000,50.8 1000,64.3 992.8,65.5 997.9,73.3 982.4,75.5 973.1,81.5 969.2,79.2 954.3,81.6 950,87.1 953.3,89.2 950.3,98.5 935.5,111.5 933.1,92.1 954.6,77.3 956.9,72.5 944.8,79.3 942.5,75.1 935.3,76.3 928.4,81.9 930.7,84 895,84.4 875.4,98.9 888.6,100.8 892.6,104.5 889.1,120.2 874.6,137.2 863.3,141.2 864,131.9 869.7,131.3 875.1,120.1 863.9,122.4 854.6,115.7 849.9,105.5 843.3,103.2 833.8,105.6 835.4,108.3 827.4,116.6 817.7,114.1 801.3,117.4 774.6,108 770.2,115.9 756.2,112.2 742.7,117.6 731.6,111.3 722.3,112 713.6,99.8 704,103.1 691.9,96.7 670.7,101.4 671.4,104.9 666.6,108.3 670.4,112.2 641,109.2 634.9,115.4 632.1,113.4 629.1,120.4 636.4,127.1ZM722.9,140.8 722.1,132.1 729.1,130 731.1,124 736.6,125.1 743.8,117.3 752.7,125.4 752.6,130.9 764.7,134.4 767.6,139.5 791.6,143.3 803.5,140.2 810.6,136.1 810.8,131.5 832.4,126.1 828,121.5 820.8,121.2 824.1,115.3 831.4,114.4 835.4,108.3 833.8,105.6 839.6,103.3 849.9,105.5 854.6,115.7 863.9,122.4 875.1,120.1 869.7,131.3 864,131.9 862.9,140.6 861.1,138.6 836.3,152.5 837.9,145.5 826.5,153 832.5,158.3 839.9,157.3 831,165.9 838.6,176.8 838,188.5 829.6,201 807.7,211.6 806.8,215.2 792.6,205 782.4,208.5 782.8,212.4 775.7,209.2 774.1,202.6 771.1,203.2 774.1,191 767.4,187.9 767,184.4 746.7,191.7 746.5,189 738.4,188.6 718.7,177.4 719.2,167.9 711.6,162.6 704.7,150.7 722.9,140.8ZM850.4,392.8 843.5,398.5 833,398.8 827.8,402.5 819.5,399.5 821.4,390.8 814.8,372.2 817.3,372.8 815,366.4 817.1,357.5 817.3,360.1 824.2,353.9 835.7,350.5 849.1,332 853,330.7 860.1,334.5 862.8,326.3 868.3,324.9 867.7,321.6 879.1,324 876.4,334.6 889.5,343.8 895.9,320 906.6,348 913.5,352.9 925.4,372.1 924.7,390.9 916.7,410.5 906.4,415.9 902.9,412 898.9,415.1 890.7,412.5 883.7,404.3 883.9,400.2 880.1,403.1 882.8,395.2 877.7,401.9 873,394.2 864.8,390.4 850.4,392.8Z"/>
-                <path class="pm-map-angola" d="M536.1,300.1 533.8,303.5 533.1,301 535.1,298.9 536.1,300.1ZM534.2,304.6 545.4,303.8 548.5,311.2 552.8,310.9 555.8,307.4 560.4,308.6 561.5,321.4 565.2,320.7 566.7,321.9 566.7,327.6 560.9,327.5 560.8,338.3 564.5,343.2 559.4,344.6 552.7,344.1 550.7,342.5 539.1,342.8 537.4,341.3 532.6,342.4 533.8,332.8 538.2,322.1 534.2,304.6Z"/>
-                <g class="pm-map-links">
-                  <path class="pm-map-link" data-from="nova-iorque" data-to="londres" pathLength="1" style="--i:4" d="M294.4,146.3 Q389.1,83.7 499.6,109.8"/>
-                  <path class="pm-map-link" data-from="dacar" data-to="luanda" pathLength="1" style="--i:9" d="M451.5,234.2 Q471.5,298.2 536.8,313.8"/>
-                  <path class="pm-map-link" data-from="luanda" data-to="joanesburgo" pathLength="1" style="--i:10" d="M536.8,313.8 Q579.7,327.5 577.9,372.5"/>
-                  <path class="pm-map-link" data-from="luanda" data-to="bogota" pathLength="1" style="--i:20" d="M536.8,313.8 Q406.2,340.1 294.2,268"/>
-                </g>
-                <g class="pm-map-nodes">
-                  <g class="pm-map-node is-focus" data-city="luanda" style="--i:0"><circle class="pm-map-hit" cx="536.8" cy="313.8" r="19"/><circle class="pm-map-ring" cx="536.8" cy="313.8" r="8"/><circle class="pm-map-pulse" cx="536.8" cy="313.8" r="18"/><circle class="pm-map-dot" cx="536.8" cy="313.8" r="4.5"/><text class="pm-map-label" x="536.8" y="297.8" text-anchor="middle">Luanda</text></g>
-                  <g class="pm-map-node" data-city="nova-iorque" style="--i:1"><circle class="pm-map-hit" cx="294.4" cy="146.3" r="19"/><circle class="pm-map-ring" cx="294.4" cy="146.3" r="8"/><circle class="pm-map-dot" cx="294.4" cy="146.3" r="3.2"/><text class="pm-map-label" x="294.4" y="130.3" text-anchor="middle">Nova Iorque</text></g>
-                  <g class="pm-map-node" data-city="bogota" style="--i:3"><circle class="pm-map-hit" cx="294.2" cy="268" r="19"/><circle class="pm-map-ring" cx="294.2" cy="268" r="8"/><circle class="pm-map-dot" cx="294.2" cy="268" r="3.2"/></g>
-                  <g class="pm-map-node" data-city="londres" style="--i:6"><circle class="pm-map-hit" cx="499.6" cy="109.8" r="19"/><circle class="pm-map-ring" cx="499.6" cy="109.8" r="8"/><circle class="pm-map-dot" cx="499.6" cy="109.8" r="3.2"/></g>
-                  <g class="pm-map-node" data-city="joanesburgo" style="--i:10"><circle class="pm-map-hit" cx="577.9" cy="372.5" r="19"/><circle class="pm-map-ring" cx="577.9" cy="372.5" r="8"/><circle class="pm-map-dot" cx="577.9" cy="372.5" r="3.2"/><text class="pm-map-label" x="577.9" y="396.5" text-anchor="middle">Joanesburgo</text></g>
-                  <g class="pm-map-node" data-city="dacar" style="--i:11"><circle class="pm-map-hit" cx="451.5" cy="234.2" r="19"/><circle class="pm-map-ring" cx="451.5" cy="234.2" r="8"/><circle class="pm-map-dot" cx="451.5" cy="234.2" r="3.2"/></g>
-                  <g class="pm-map-node" data-city="deli" style="--i:13"><circle class="pm-map-hit" cx="714.5" cy="187.2" r="19"/><circle class="pm-map-ring" cx="714.5" cy="187.2" r="8"/><circle class="pm-map-dot" cx="714.5" cy="187.2" r="3.2"/><text class="pm-map-label" x="714.5" y="171.2" text-anchor="middle">Deli</text></g>
-                  <g class="pm-map-node" data-city="pequim" style="--i:15"><circle class="pm-map-hit" cx="823.4" cy="148.5" r="19"/><circle class="pm-map-ring" cx="823.4" cy="148.5" r="8"/><circle class="pm-map-dot" cx="823.4" cy="148.5" r="3.2"/><text class="pm-map-label" x="823.4" y="132.5" text-anchor="middle">Pequim</text></g>
-                </g>
-              </g>
-            </svg>
-          </div>
-
-          <div class="pm-map-controls" role="group" aria-label="Controlos do mapa">
-            <button type="button" data-map-action="focus">Focar Luanda</button>
-            <button type="button" data-map-action="reset">Vista global</button>
-            <button type="button" data-map-action="links" aria-pressed="true">Ligações</button>
-          </div>
-
-          <div class="pm-map-readout" id="pm-map-readout" aria-live="polite">
-            <strong>Luanda, Angola</strong>
-            <span>OpenWeather · média do período: 24,44 µg/m³</span>
-            <p>01/12/2020 12h–22/09/2026 11h UTC · dados fornecidos pelo autor; origem física não autenticada.</p>
-          </div>
-
-          <div class="pm-luanda-data" id="pm-luanda-data">
-            <div class="pm-luanda-heading">
-              <h4>Luanda · estatísticas da série</h4>
-              <div class="pm-map-year-control" hidden>
-                <label for="pm-map-year">Período UTC</label>
-                <select id="pm-map-year">
-                  <option value="todos">Todo o histórico</option>
-                  <option value="2020">2020 · parcial</option>
-                  <option value="2021">2021</option>
-                  <option value="2022">2022</option>
-                  <option value="2023">2023</option>
-                  <option value="2024">2024</option>
-                  <option value="2025">2025</option>
-                  <option value="2026">2026 · parcial</option>
-                </select>
+          </a>
+          <a class="study-card home-study-card" id="dados" href="dados.html">
+            <span id="resultados"></span>
+            <div class="home-card-visual home-series-visual">
+              <div class="home-series-label">
+                <strong>156,45 <small>µg/m³</small></strong>
+                <span>Pico diário · 18 jul 2023</span>
               </div>
-            </div>
-            <dl class="pm-luanda-statistics">
-              <div><dt>Média do período</dt><dd id="pm-map-mean">24,44 <span>µg/m³</span></dd></div>
-              <div><dt>Máximo horário</dt><dd id="pm-map-maximum">568,32 <span>µg/m³</span></dd></div>
-              <div><dt>Cobertura observacional</dt><dd id="pm-map-coverage">98,02<span>%</span></dd></div>
-            </dl>
-            <p id="pm-map-period-note">49.896 observações em 50.904 horas; 1.008 ausentes.</p>
-          </div>
-
-          <script type="application/json" id="pm-map-data">[{"id":"luanda","name":"Luanda","country":"Angola","year":"Foco do estudo","value":"—","coverage":"—","focus":true},{"id":"nova-iorque","name":"Nova Iorque","country":"Estados Unidos","year":"2022","value":"7,07","coverage":"56%","focus":false},{"id":"bogota","name":"Bogotá","country":"Colômbia","year":"2021","value":"15,96","coverage":"87%","focus":false},{"id":"londres","name":"Londres","country":"Reino Unido","year":"2019","value":"11,21","coverage":"95%","focus":false},{"id":"joanesburgo","name":"Joanesburgo","country":"África do Sul","year":"2021","value":"35,47","coverage":"75%","focus":false},{"id":"dacar","name":"Dacar","country":"Senegal","year":"2024","value":"53,07","coverage":"74%","focus":false},{"id":"deli","name":"Deli","country":"Índia","year":"2019","value":"104,54","coverage":"85%","focus":false},{"id":"pequim","name":"Pequim","country":"China","year":"2024","value":"30,98","coverage":"98%","focus":false}]</script>
-          <script type="application/json" id="pm-luanda-statistics-data">{"periods":{"todos":{"start_utc":"2020-12-01T12:00:00+00:00","end_utc":"2026-09-22T11:00:00+00:00","grid_hours":50904,"observed_hours":49896,"missing_hours":1008,"coverage_percent":98.01980198019803,"mean_ug_m3":24.440456148789483,"max_ug_m3":568.32,"complete_calendar_year":false},"2020":{"start_utc":"2020-12-01T12:00:00+00:00","end_utc":"2020-12-31T23:00:00+00:00","grid_hours":732,"observed_hours":732,"missing_hours":0,"coverage_percent":100.0,"mean_ug_m3":16.915696721311473,"max_ug_m3":159.41,"complete_calendar_year":false},"2021":{"start_utc":"2021-01-01T00:00:00+00:00","end_utc":"2021-12-31T23:00:00+00:00","grid_hours":8760,"observed_hours":8736,"missing_hours":24,"coverage_percent":99.72602739726028,"mean_ug_m3":27.570424679487182,"max_ug_m3":408.15,"complete_calendar_year":true},"2022":{"start_utc":"2022-01-01T00:00:00+00:00","end_utc":"2022-12-31T23:00:00+00:00","grid_hours":8760,"observed_hours":8592,"missing_hours":168,"coverage_percent":98.08219178082192,"mean_ug_m3":30.78079143389199,"max_ug_m3":568.32,"complete_calendar_year":true},"2023":{"start_utc":"2023-01-01T00:00:00+00:00","end_utc":"2023-12-31T23:00:00+00:00","grid_hours":8760,"observed_hours":8640,"missing_hours":120,"coverage_percent":98.63013698630137,"mean_ug_m3":30.108718749999998,"max_ug_m3":546.46,"complete_calendar_year":true},"2024":{"start_utc":"2024-01-01T00:00:00+00:00","end_utc":"2024-12-31T23:00:00+00:00","grid_hours":8784,"observed_hours":8664,"missing_hours":120,"coverage_percent":98.63387978142076,"mean_ug_m3":35.2126108033241,"max_ug_m3":476.24,"complete_calendar_year":true},"2025":{"start_utc":"2025-01-01T00:00:00+00:00","end_utc":"2025-12-31T23:00:00+00:00","grid_hours":8760,"observed_hours":8520,"missing_hours":240,"coverage_percent":97.26027397260275,"mean_ug_m3":11.448181924882629,"max_ug_m3":273.9,"complete_calendar_year":true},"2026":{"start_utc":"2026-01-01T00:00:00+00:00","end_utc":"2026-09-22T11:00:00+00:00","grid_hours":6348,"observed_hours":6012,"missing_hours":336,"coverage_percent":94.7069943289225,"mean_ug_m3":6.489524284763805,"max_ug_m3":22.5,"complete_calendar_year":false}}}</script>
-
-          <details class="portal-details">
-            <summary>Consultar tabela anual de Luanda e referências OMS V8.0</summary>
-            <div class="portal-details-body">
-              <p><strong>Luanda (OpenWeather):</strong> 2020 parcial 16,92 µg/m³ · 2021 27,57 · 2022 30,78 · 2023 30,11 · 2024 35,21 · 2025 11,45 · 2026 parcial 6,49 µg/m³. <a href="assets/data/luanda-map-statistics.json">Ficheiro JSON completo</a>.</p>
-              <p><strong>Cidades OMS V8.0 (anos/métodos distintos):</strong> Dacar (2024: 53,07 µg/m³), Joanesburgo (2021: 35,47), Deli (2019: 104,54), Pequim (2024: 30,98), Bogotá (2021: 15,96), Londres (2019: 11,21), Nova Iorque (2022: 7,07).</p>
-            </div>
-          </details>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 4. VISUALIZAÇÃO CIENTÍFICA DOS DADOS -->
-    <section id="dados" tabindex="-1" class="section section-alt">
-      <div id="resultados" class="container">
-        <div class="section-heading">
-          <p class="eyebrow">04 / VISUALIZAÇÃO CIENTÍFICA DOS DADOS</p>
-          <h2>Série temporal, lacunas, distribuição e horizontes.</h2>
-          <p>Gráficos gerados dos CSV auditados (Dez/2020–Set/2026 UTC), distinguindo dados da fonte, grade preparada, alvos históricos e previsões planeadas.</p>
-        </div>
-
-        <div class="sci-tabs" role="tablist" aria-label="Vistas do painel de visualização científica">
-          <button type="button" class="sci-tab" role="tab" aria-selected="true" data-sci-tab="series">Série Temporal &amp; Lacunas</button>
-          <button type="button" class="sci-tab" role="tab" aria-selected="false" data-sci-tab="dist">Distribuição &amp; Sazonalidade</button>
-          <button type="button" class="sci-tab" role="tab" aria-selected="false" data-sci-tab="compare">Bruto vs. Preparado</button>
-          <button type="button" class="sci-tab" role="tab" aria-selected="false" data-sci-tab="horizons">Horizontes 1, 3 e 6 h</button>
-        </div>
-
-        <!-- TAB 1: SÉRIE TEMPORAL -->
-        <div class="sci-panel" data-sci-panel="series" role="tabpanel">
-          <div class="sci-toolbar">
-            <div class="sci-control-group">
-              <div class="sci-field">
-                <label for="sci-year">Ano UTC</label>
-                <select id="sci-year">
-                  <option value="todos">Todo o histórico (2020–2026)</option>
-                  <option value="2020">2020 (Dez)</option>
-                  <option value="2021">2021</option>
-                  <option value="2022">2022</option>
-                  <option value="2023">2023</option>
-                  <option value="2024">2024</option>
-                  <option value="2025">2025</option>
-                  <option value="2026">2026 (Jan–Set)</option>
-                </select>
+              <div class="home-series-bars" aria-hidden="true">
+                <i style="--value:79.23"></i><i style="--value:80.51"></i><i style="--value:58.28"></i>
+                <i style="--value:53.95"></i><i style="--value:114.71"></i><i style="--value:156.45"></i>
+                <i style="--value:47.03"></i><i style="--value:49.38"></i><i style="--value:73.33"></i>
+                <i style="--value:41.87"></i><i style="--value:25.63"></i>
               </div>
-              <div class="sci-field">
-                <label for="sci-month">Mês</label>
-                <select id="sci-month">
-                  <option value="todos">Todos os meses</option>
-                  <option value="01">Janeiro</option><option value="02">Fevereiro</option>
-                  <option value="03">Março</option><option value="04">Abril</option>
-                  <option value="05">Maio</option><option value="06">Junho</option>
-                  <option value="07">Julho</option><option value="08">Agosto</option>
-                  <option value="09">Setembro</option><option value="10">Outubro</option>
-                  <option value="11">Novembro</option><option value="12">Dezembro</option>
-                </select>
+              <div class="home-series-dates"><span>13 jul</span><span>23 jul</span></div>
+            </div>
+            <div class="home-card-copy">
+              <h3>Dados de Luanda</h3>
+              <p>Compare concentrações e lacunas.</p>
+              <span class="study-card-action">Explorar o gráfico <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="study-card home-study-card" id="metodologia" href="metodo.html">
+            <span id="pipeline"></span>
+            <div class="home-card-visual home-method-visual" aria-hidden="true">
+              <div class="home-method-line">
+                <span>Histórico</span><span>Referência</span>
               </div>
-              <div class="sci-field">
-                <label for="sci-met">Sobrepor meteorologia</label>
-                <select id="sci-met">
-                  <option value="none">Nenhuma</option>
-                  <option value="temp">Temperatura (°C)</option>
-                  <option value="hum">Humidade relativa (%)</option>
-                  <option value="wind">Velocidade do vento (m/s)</option>
-                </select>
-              </div>
+              <div class="home-method-targets"><b>+1 h</b><b>+3 h</b><b>+6 h</b></div>
             </div>
-            <div class="sci-btn-row" role="group" aria-label="Zoom e camadas do gráfico">
-              <button type="button" class="sci-mini-btn" id="sci-toggle-range" aria-pressed="true">Amplitude mín–máx</button>
-              <button type="button" class="sci-mini-btn" id="sci-toggle-gaps" aria-pressed="true">30 Lacunas</button>
-              <button type="button" class="sci-mini-btn" id="sci-zoom-in">Zoom +</button>
-              <button type="button" class="sci-mini-btn" id="sci-zoom-out">Zoom −</button>
-              <button type="button" class="sci-mini-btn" id="sci-zoom-reset">Repor</button>
+            <div class="home-card-copy">
+              <h3>Como se faz a previsão?</h3>
+              <p>Seis etapas: da preparação à avaliação.</p>
+              <span class="study-card-action">Conhecer o método <span aria-hidden="true">↗</span></span>
             </div>
-          </div>
-
-          <div class="sci-kpis">
-            <div class="sci-kpi"><span>Média horária ponderada</span><strong id="sci-kpi-mean">24,44 µg/m³</strong></div>
-            <div class="sci-kpi"><span>Máximo horário na janela</span><strong id="sci-kpi-max">568,32 µg/m³</strong></div>
-            <div class="sci-kpi"><span>Cobertura observacional</span><strong id="sci-kpi-cov">98,02%</strong></div>
-            <div class="sci-kpi"><span>Horas ausentes (NaN)</span><strong id="sci-kpi-miss">1.008 h</strong></div>
-          </div>
-
-          <div class="sci-chart-stage" id="sci-series-stage">
-            <img class="sci-fallback" src="assets/data/pm25-todos.svg" width="1000" height="440" alt="Série histórica diária de PM2.5 em Luanda.">
-          </div>
-
-          <div class="sci-legend">
-            <span class="sci-legend-item"><i class="sci-swatch is-pm"></i> Média diária (estimada pela fonte)</span>
-            <span class="sci-legend-item"><i class="sci-swatch is-range"></i> Amplitude diária (mín–máx horário)</span>
-            <span class="sci-legend-item"><i class="sci-swatch is-gap"></i> Ausência preservada (NaN, sem imputação)</span>
-            <span class="sci-legend-item"><i class="sci-swatch is-met"></i> Variável meteorológica seleccionada</span>
-          </div>
-          <p id="sci-series-status" class="small" style="margin:10px 0 0;color:var(--muted);">Passe o rato sobre o gráfico para inspeccionar os valores diários ou arraste para ampliar um período.</p>
-        </div>
-
-        <!-- TAB 2: DISTRIBUIÇÃO E SAZONALIDADE -->
-        <div class="sci-panel" data-sci-panel="dist" role="tabpanel" hidden>
-          <div class="sci-two-col">
-            <div class="sci-subcard">
-              <h4>Distribuição das médias diárias (µg/m³)</h4>
-              <p>Assimetria acentuada à direita: 42,6% dos dias ficam abaixo de 15 µg/m³ (directriz OMS 24 h), enquanto 22 dias superam 100 µg/m³.</p>
-              <svg id="sci-hist-svg" role="img" aria-label="Histograma das médias diárias de PM2.5"></svg>
-            </div>
-            <div class="sci-subcard">
-              <h4>Sazonalidade mensal (médias 2020–2026)</h4>
-              <p>Concentrações sobem na estação seca (Cacimbo, Maio–Agosto), atingindo média de 38,55 µg/m³ em Julho versus 13,32 µg/m³ em Outubro.</p>
-              <svg id="sci-season-svg" role="img" aria-label="Média mensal de PM2.5 de Janeiro a Dezembro"></svg>
-            </div>
-          </div>
-          <div class="quartile-strip" aria-label="Quartis horários auditados em preparacao-pm25.pdf">
-            <div><span>Mínimo</span><strong>0,00</strong></div>
-            <div><span>Q1 (25%)</span><strong>7,12</strong></div>
-            <div><span>Mediana (50%)</span><strong>11,93</strong></div>
-            <div><span>Q3 (75%)</span><strong>23,52</strong></div>
-            <div><span>Média (±DP)</span><strong>24,44 ± 38,12</strong></div>
-            <div><span>Máximo (5.816 IQR)</span><strong>568,32</strong></div>
-          </div>
-        </div>
-
-        <!-- TAB 3: BRUTO VS PREPARADO -->
-        <div class="sci-panel" data-sci-panel="compare" role="tabpanel" hidden>
-        <div class="compare-prep-grid">
-          <div class="compare-prep-card">
-            <h4>Original (bruto)</h4>
-            <ul>
-              <li><strong>49.896</strong> registos horários (sem lacunas explícitas).</li>
-              <li>Unix + Kelvin; <strong>146</strong> duplicados meteo (0 conflitos).</li>
-              <li><strong>30</strong> descontinuidades (máx. 121 h entre registos).</li>
-            </ul>
-          </div>
-          <div class="compare-prep-card is-after">
-            <h4>Preparado (grade UTC)</h4>
-            <ul>
-              <li><strong>50.904</strong> posições contínuas (+1.008 NaN explícitos).</li>
-              <li><strong>0</strong> valores alterados; <strong>0</strong> imputações; <strong>5.816</strong> IQR mantidos.</li>
-              <li><strong>12 / 12</strong> validações aprovadas (<code>preparacao-pm25.pdf</code>).</li>
-            </ul>
-          </div>
-        </div>
-        <p class="small" style="margin:0;">Inserir posições NaN audita as lacunas sem fabricar medições.</p>
-        </div>
-
-        <!-- TAB 4: HORIZONTES 1, 3 E 6 HORAS -->
-        <div class="sci-panel" data-sci-panel="horizons" role="tabpanel" hidden>
-          <p style="font-size:14px;margin-bottom:14px;">Amostra de <strong>02/12/2020 12:00 UTC</strong> (24,99 µg/m³): 24 h passadas formam entradas; <strong>t+1 (10,49)</strong>, <strong>t+3 (8,75)</strong> e <strong>t+6 (9,67 µg/m³)</strong> são <strong>alvos históricos</strong>. A linha tracejada ilustra o protocolo de persistência planeado.</p>
-          <div class="sci-chart-stage">
-            <svg id="sci-horizons-svg" role="img" aria-label="Exemplo horário real de 2 de dezembro de 2020 com histórico anterior e alvos históricos em t+1, t+3 e t+6"></svg>
-          </div>
-          <div class="sci-legend">
-            <span class="sci-legend-item"><i class="sci-swatch is-met" style="border-top-style:solid"></i> Histórico real (&lt; t · entrada)</span>
-            <span class="sci-legend-item"><i class="sci-swatch is-pm"></i> Alvo histórico observado (t+1, t+3, t+6)</span>
-            <span class="sci-legend-item"><i class="sci-swatch is-pred" style="border-color:#596d7b"></i> Referência esquemática planeada (sem previsão executada)</span>
-          </div>
-        </div>
-
-        <details class="portal-details">
-          <summary>Aceder aos ficheiros derivados (CSV / JSON) e cobertura mensal</summary>
-          <div class="portal-details-body">
-            <p><a href="assets/data/serie-diaria.csv">Série diária + meteorologia (CSV)</a> · <a href="assets/data/cobertura-mensal.csv">Cobertura mensal (CSV)</a> · <a href="assets/data/exemplo-horario.csv">Amostra horária 02/12/2020 (CSV)</a> · <a href="assets/data/lacunas.json">30 episódios de lacuna (JSON)</a> · <a href="assets/data/audit.json">Auditoria e hashes SHA-256 (JSON)</a></p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 5. OBJECTIVOS DA INVESTIGAÇÃO -->
-    <section id="objectivos" tabindex="-1" class="section question-section">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">05 / OBJECTIVOS DA INVESTIGAÇÃO</p>
-          <h2 class="question">Objectivo geral: desenvolver e avaliar modelos de IA para prever concentrações horárias de PM2.5 em Luanda a 1, 3 e 6 horas, comparando-os frente à persistência sob validação cronológica sem vazamento.</h2>
-        </div>
-        <div class="research-goals">
-          <article>
-            <h3>Preparar</h3>
-            <p>Construir uma série temporal multivariada adequada à previsão de PM2.5.</p>
-          </article>
-          <article>
-            <h3>Prever</h3>
-            <p>Desenvolver e aplicar abordagens de previsão para os horizontes de 1, 3 e 6 horas.</p>
-          </article>
-          <article>
-            <h3>Avaliar</h3>
-            <p>Comparar o desempenho dos modelos através de métricas científicas.</p>
-          </article>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 6. METODOLOGIA & ARQUITECTURA C4 -->
-    <section id="metodologia" tabindex="-1" class="section container">
-      <div id="proposta"></div>
-      <div class="section-heading">
-        <p class="eyebrow">06 / METODOLOGIA E ARQUITECTURA C4</p>
-        <h2>Três abordagens no mesmo protocolo cronológico.</h2>
-        <p>Persistência, Random Forest e LSTM serão comparados nos mesmos períodos de teste usando MAE e RMSE (µg/m³) e R² complementar; métricas percentuais foram descartadas.</p>
-      </div>
-
-      <div class="model-grid" aria-label="Abordagens de previsão comparadas">
-        <article class="model-card">
-          <div class="model-card-top"><span class="model-number">01 / REFERÊNCIA</span><span class="status">Planeada</span></div>
-          <h3>Persistência</h3>
-          <p>Repete a última leitura disponível antes da origem como patamar mínimo a superar.</p>
-          <dl class="model-meta"><div><dt>Entrada</dt><dd>Última leitura válida</dd></div><div><dt>Estado</dt><dd>Próxima etapa</dd></div></dl>
-        </article>
-        <article class="model-card">
-          <div class="model-card-top"><span class="model-number">02 / TABULAR</span><span class="status">Planeada</span></div>
-          <h3>Random Forest</h3>
-          <p>Árvores de decisão sobre o vector tabular de 39 atributos causais.</p>
-          <dl class="model-meta"><div><dt>Entrada</dt><dd>Vector 39 atributos</dd></div><div><dt>Estado</dt><dd>Por treinar</dd></div></dl>
-        </article>
-        <article class="model-card">
-          <div class="model-card-top"><span class="model-number">03 / SEQUENCIAL</span><span class="status">Planeada</span></div>
-          <h3>LSTM</h3>
-          <p>Rede recorrente sobre a janela ordenada das 24 h anteriores.</p>
-          <dl class="model-meta"><div><dt>Entrada</dt><dd>Sequência 24 × 6</dd></div><div><dt>Estado</dt><dd>Por treinar</dd></div></dl>
-        </article>
-      </div>
-
-      <div id="como-funciona" style="margin-top:34px;">
-        <div class="c4-view-heading">
-          <span>MODELO C4 · CONTEXTO DO SISTEMA</span>
-          <h3>Aplicação de preparação separada do portal.</h3>
+    <section id="video" class="site-wrap study-watch-section" aria-label="Vídeos do estudo e da aplicação">
+      <article id="video-estudo" class="study-watch" aria-labelledby="video-title">
+        <div class="study-watch-copy">
+          <p class="study-kicker">VÍDEO 1 · ESTUDO · 2 MIN 25 S</p>
+          <h2 id="video-title">O estudo em vídeo</h2>
+          <p>Veja a pergunta de investigação, as fontes, a série histórica, as lacunas e os horizontes de 1, 3 e 6 horas.</p>
+          <a class="study-text-link" href="assets/video/transcricao.txt" aria-label="Ler transcrição do vídeo do estudo">Ler transcrição <span aria-hidden="true">→</span></a>
         </div>
-        <figure class="c4-context" aria-labelledby="c4-context-caption">
-          <div class="c4-context-grid">
-            <a href="metodo.html#etapa-aquisicao" class="c4-node c4-external"><span class="c4-kind">ORIGEM</span><strong>OpenWeather</strong><span>PM2.5 e 5 variáveis meteo.</span><small>Ver fontes ↗</small></a>
-            <span class="c4-relation c4-origin-relation"><span>Histórico UTC</span></span>
-            <a href="metodo.html#papel-investigador" class="c4-node c4-person"><span class="c4-kind">INVESTIGADOR</span><strong>Jeorgel Chitende</strong><span>Configura e audita.</span><small>Ver papel ↗</small></a>
-            <span class="c4-relation"><span>Executa</span></span>
-            <div class="c4-boundary"><span class="c4-boundary-label">APLICAÇÃO WEB</span><a href="http://wsfp2atmwl3xryh4pytcezfb.167.86.119.55.sslip.io/#preparacao" target="_blank" rel="noopener noreferrer" class="c4-node c4-system"><span class="c4-kind">SISTEMA</span><strong>Preparação PM2.5</strong><span>Audita, alinha e exporta SHA-256.</span><small>Abrir app ↗</small></a></div>
-          </div>
-          <figcaption id="c4-context-caption">Este site comunica os derivados; a aplicação dedicada executa a preparação. <a href="metodo.html">Ver método completo ↗</a></figcaption>
-        </figure>
-      </div>
+        <video id="project-video" controls playsinline preload="none" poster="assets/video/capa.jpg?v=20261217.3" width="1920" height="1080" aria-labelledby="video-title">
+          <source src="assets/video/pm25-luanda.mp4?v=20261217.3" type="video/mp4">
+          <track kind="captions" src="assets/video/pm25-luanda.vtt?v=20261217.3" srclang="pt-BR" label="Português" default>
+          <track kind="chapters" src="assets/video/capitulos.vtt?v=20261217.3" srclang="pt" label="Capítulos">
+          <a href="assets/video/pm25-luanda.mp4?v=20261217.3">Descarregar o vídeo</a>
+        </video>
+      </article>
+      <article id="video-aplicacao" class="study-watch" aria-labelledby="video-app-title">
+        <div class="study-watch-copy">
+          <p class="study-kicker">VÍDEO 2 · APLICAÇÃO · 2 MIN 33 S</p>
+          <h2 id="video-app-title">Uso da aplicação</h2>
+          <p>Percorra as seis etapas da aplicação, da leitura das fontes até à avaliação consolidada.</p>
+          <a class="study-text-link" href="assets/video/transcricao-aplicacao.txt" aria-label="Ler transcrição do vídeo da aplicação">Ler transcrição <span aria-hidden="true">→</span></a>
+        </div>
+        <video id="app-video" controls playsinline preload="none" poster="assets/video/capa-aplicacao.jpg?v=20261217.3" width="1920" height="1080" aria-labelledby="video-app-title">
+          <source src="assets/video/pm25-luanda-aplicacao.mp4?v=20261217.3" type="video/mp4">
+          <track kind="captions" src="assets/video/pm25-luanda-aplicacao.vtt?v=20261217.3" srclang="pt-BR" label="Português" default>
+          <track kind="chapters" src="assets/video/capitulos-aplicacao.vtt?v=20261217.3" srclang="pt-BR" label="Capítulos">
+          <a href="assets/video/pm25-luanda-aplicacao.mp4?v=20261217.3">Descarregar o vídeo</a>
+        </video>
+      </article>
     </section>
 
-    <!-- 7. DEMONSTRAÇÃO DINÂMICA DO DATASET MULTIVARIADO -->
-    <section id="dataset-multivariado" tabindex="-1" class="section section-alt">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">07 / DATASET MULTIVARIADO</p>
-          <h2>Como duas fontes geram três datasets sem vazamento.</h2>
-          <p>Simule como uma origem <em>t</em> extrai 39 atributos anteriores (&lt; t) para prever 1, 3 e 6 h.</p>
-        </div>
-
-        <div class="ds-flow-banner" aria-label="Fluxo de transformação multivariada">
-          <div class="ds-flow-node"><span>1 · ENTRADAS</span><strong>PM2.5 + 5 Meteo</strong><small>T, UR, Pressão, Vel./Dir. vento</small></div>
-          <div class="ds-flow-arrow" aria-hidden="true">→</div>
-          <div class="ds-flow-node"><span>2 · BARREIRA</span><strong>Somente &lt; t</strong><small>UTC · atraso 1 h · zero fuga</small></div>
-          <div class="ds-flow-arrow" aria-hidden="true">→</div>
-          <div class="ds-flow-node is-highlight"><span>3 · 39 ATRIBUTOS</span><strong>24 Lags + 15 Médias</strong><small>1/3/6/24 h · 3/6/24 h</small></div>
-          <div class="ds-flow-arrow" aria-hidden="true">→</div>
-          <div class="ds-flow-node"><span>4 · CONJUNTOS</span><strong>1 h · 3 h · 6 h</strong><small>50.904 origens · 240/240 OK</small></div>
-        </div>
-
-        <div class="ds-demo-box">
-          <div class="ds-demo-controls">
-            <div class="ds-horizon-pills" role="group" aria-label="Seleccionar horizonte supervisionado">
-              <button type="button" class="ds-horizon-btn" data-ds-horizon="1" aria-pressed="true">Dataset 1 hora</button>
-              <button type="button" class="ds-horizon-btn" data-ds-horizon="3" aria-pressed="false">Dataset 3 horas</button>
-              <button type="button" class="ds-horizon-btn" data-ds-horizon="6" aria-pressed="false">Dataset 6 horas</button>
-            </div>
-            <div class="ds-origin-slider-wrap">
-              <label for="ds-origin-slider">Origem <em>t</em>: <strong id="ds-origin-label">2020-12-02 12:00 UTC</strong></label>
-              <input id="ds-origin-slider" type="range" min="24" max="31" value="24">
-            </div>
-          </div>
-
-          <div class="ds-sim-grid">
-            <div class="ds-feature-live">
-              <h4>Cálculo real na janela (<code>exemplo-horario.csv</code>)</h4>
-              <div class="ds-live-rows" id="ds-live-cells"></div>
-              <div class="ds-leakage-note">
-                <strong>Anti-vazamento:</strong> origens com lacuna nas 24 h anteriores ou no alvo <em>t+h</em> são excluídas (sem imputação).
-              </div>
-            </div>
-
-            <div>
-              <div class="sci-kpis" style="grid-template-columns:1fr;margin-bottom:12px;">
-                <div class="sci-kpi"><span>Amostras elegíveis (em 50.904)</span><strong id="ds-dim-eligible">49.124</strong></div>
-                <div class="sci-kpi"><span>Origens excluídas</span><strong id="ds-dim-excluded">1.780</strong></div>
-                <div class="sci-kpi"><span>Aproveitamento · 39 atributos</span><strong id="ds-dim-rate">96,50%</strong></div>
-              </div>
-              <p class="small" style="margin:0;color:var(--muted);">Rótulo em <code>audit.json</code>: <em>engineering_fixture</em>.</p>
-            </div>
-          </div>
-
-          <div class="ds-matrix-grid" aria-label="Diferença entre horizontes e modelos">
-            <div class="ds-matrix-card">
-              <h4>Persistência</h4>
-              <p>Repete a última leitura válida antes de <em>t</em>.</p>
-              <code>Entrada: escalar x(t−1)</code>
-            </div>
-            <div class="ds-matrix-card">
-              <h4>Random Forest</h4>
-              <p>Vector tabular plano dos 39 atributos por instante.</p>
-              <code>Entrada: vector ℝ³⁹</code>
-            </div>
-            <div class="ds-matrix-card">
-              <h4>LSTM</h4>
-              <p>Janela ordenada de 24 h com 6 variáveis alinhadas.</p>
-              <code>Entrada: tensor (24 × 6)</code>
-            </div>
-          </div>
-
-          <details class="portal-details">
-            <summary>Inspeccionar os 39 atributos gerados (excluindo média aritmética da direcção do vento)</summary>
-            <div class="portal-details-body">
-              <div class="ds-attr-filters" role="group" aria-label="Filtrar atributos">
-                <button type="button" class="sci-mini-btn" data-attr-filter="all" aria-pressed="true">Todos (39)</button>
-                <button type="button" class="sci-mini-btn" data-attr-filter="pm" aria-pressed="false">PM2.5 (7)</button>
-                <button type="button" class="sci-mini-btn" data-attr-filter="met" aria-pressed="false">Meteorologia (32)</button>
-                <button type="button" class="sci-mini-btn" data-attr-filter="lag" aria-pressed="false">Lags (24)</button>
-                <button type="button" class="sci-mini-btn" data-attr-filter="mean" aria-pressed="false">Médias móveis (15)</button>
-              </div>
-              <div id="ds-attr-grid" class="ds-attr-grid"></div>
-            </div>
-          </details>
-        </div>
-
-        <div class="ds-app-cta">
-          <div>
-            <strong>Aplicação funcional de preparação</strong>
-            <p>Execute auditoria, grade UTC, datasets multivariados e exportação PDF/SHA-256 na interface hospedada.</p>
-          </div>
-          <a class="button primary" href="http://wsfp2atmwl3xryh4pytcezfb.167.86.119.55.sslip.io/#preparacao" target="_blank" rel="noopener noreferrer">Abrir aplicação funcional ↗</a>
-        </div>
-
-        <details class="portal-details">
-          <summary>Ver captura real da aplicação de preparação</summary>
-          <div class="portal-details-body">
-            <figure style="margin:0;">
-              <img src="assets/aplicacao-preparacao.webp" width="1200" height="500" loading="lazy" alt="Captura real da interface inicial da aplicação de preparação de dados PM2.5." style="border:1px solid var(--line);border-radius:8px;">
-              <figcaption class="small" style="margin-top:8px;">Interface real da aplicação separada (captura de 10/11/2026), sem simular execução ao vivo no site estático.</figcaption>
-            </figure>
-          </div>
-        </details>
+    <section id="materiais" class="site-wrap study-project-status">
+      <div>
+        <h2 id="evolucao">Estado da investigação</h2>
+        <p id="objectivos">Aplicação implementada em seis etapas: preparação, série multivariada e persistência executadas na referência; treino de Random Forest e LSTM e avaliação consolidada prontos para execução.</p>
       </div>
-    </section>
-
-    <!-- 8. EVOLUÇÃO DO PROJECTO: O COMBINADO E O ENTREGUE -->
-    <section id="evolucao" tabindex="-1" class="section container">
-      <div class="section-heading">
-        <p class="eyebrow">08 / EVOLUÇÃO DO PROJECTO · COMBINADO VS. ENTREGUE</p>
-        <h2>Transparência cronológica e metodológica.</h2>
-        <p>Inspirada no padrão de prestação de contas do BuraqueiraBench: distingue explicitamente o que foi combinado em aula, o que já está entregue no repositório e o que falta implementar.</p>
-      </div>
-
-      <div class="evo-filters" role="group" aria-label="Filtrar evolução por estado">
-        <button type="button" class="sci-mini-btn" data-evo-filter="all" aria-pressed="true">Todas (9 etapas)</button>
-        <button type="button" class="sci-mini-btn" data-evo-filter="done" aria-pressed="false">Concluídas (1–3)</button>
-        <button type="button" class="sci-mini-btn" data-evo-filter="current" aria-pressed="false">Em consolidação (4)</button>
-        <button type="button" class="sci-mini-btn" data-evo-filter="planned" aria-pressed="false">Planeadas (5–9)</button>
-      </div>
-
-      <div class="evo-table-wrap" tabindex="0" role="region" aria-label="Tabela cronológica de evolução: combinado versus entregue">
-        <table class="evo-table">
-          <thead>
-            <tr>
-              <th scope="col">Etapa / Data</th>
-              <th scope="col">O que foi combinado</th>
-              <th scope="col">O que foi entregue</th>
-              <th scope="col">Evidências e resultados</th>
-              <th scope="col">Estado</th>
-              <th scope="col">O que falta</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr data-evo-state="done">
-              <th scope="row">01 · Aquisição<br><small>08–15/09/2026</small></th>
-              <td>Definir problema, horizontes e avaliar confiabilidade da fonte OpenWeather.</td>
-              <td>Históricos de PM2.5 e meteorologia reunidos e documentados com ressalvas.</td>
-              <td><code>audit.json</code> (hashes SHA-256); período Dez/2020–Set/2026.</td>
-              <td><span class="evo-badge is-done">Concluída</span></td>
-              <td>Validação cruzada externa (p. ex. OpenAQ Lubango).</td>
-            </tr>
-            <tr data-evo-state="done">
-              <th scope="row">02 · Auditoria<br><small>22–29/09/2026</small></th>
-              <td>Diagnosticar lacunas, duplicações, extremos e justificar métricas (MAE, RMSE, R²).</td>
-              <td>Diagnóstico completo e fundamentação das métricas físicas sem percentagens.</td>
-              <td>1.008 h ausentes (30 episódios, máx. 120 h); 146 duplicados meteo sem conflito.</td>
-              <td><span class="evo-badge is-done">Concluída</span></td>
-              <td>Confirmar taxa de erro instrumental se houver estação local.</td>
-            </tr>
-            <tr data-evo-state="done">
-              <th scope="row">03 · Limpeza<br><small>13–22/10/2026</small></th>
-              <td>Construir aplicação transparente por subetapas (sem caixa-preta) com SHA-256.</td>
-              <td>Aplicação em produção gerando grade UTC contínua sem imputação artificial.</td>
-              <td><code>preparacao-pm25.pdf</code> (50.904 h grade, 49.896 obs., 12/12 validações).</td>
-              <td><span class="evo-badge is-done">Concluída</span></td>
-              <td>Empacotamento opcional em Docker para reutilização pelos colegas.</td>
-            </tr>
-            <tr data-evo-state="current" class="is-current">
-              <th scope="row">04 · Série Multivariada<br><small>03–24/11/2026</small></th>
-              <td>Construir 3 datasets (1, 3, 6 h) sem vazamento, demonstrar ao vivo e evoluir o site.</td>
-              <td>39 atributos e 3 conjuntos verificados; aplicação hospedada; portal reformulado.</td>
-              <td>49.124 (1 h), 49.068 (3 h), 48.984 (6 h); 240/240 verificações aprovadas.</td>
-              <td><span class="evo-badge is-current">Em curso</span></td>
-              <td>Demonstração ao vivo do construtor multivariado em aula e relato de uso de IA.</td>
-            </tr>
-            <tr data-evo-state="planned">
-              <th scope="row">05 · Persistência<br><small>Próxima etapa</small></th>
-              <td>Estabelecer baseline simples de referência antes dos modelos treinados.</td>
-              <td>Protocolo e desenho experimental documentados.</td>
-              <td>Esquema de referência no painel de horizontes; 0 previsões geradas.</td>
-              <td><span class="evo-badge is-planned">Planeada</span></td>
-              <td>Definir partição cronológica de teste e executar previsões de referência.</td>
-            </tr>
-            <tr data-evo-state="planned">
-              <th scope="row">06 · Random Forest<br><small>Planeada</small></th>
-              <td>Treinar modelo tabular de árvores sobre os 39 atributos causais.</td>
-              <td>Estrutura dos 3 conjuntos tabulares pronta para treino.</td>
-              <td>Vector ℝ³⁹ auditado por horizonte; modelo ainda não treinado.</td>
-              <td><span class="evo-badge is-planned">Planeada</span></td>
-              <td>Treino, afinação em validação temporal e registo de hiperparâmetros.</td>
-            </tr>
-            <tr data-evo-state="planned">
-              <th scope="row">07 · LSTM<br><small>Planeada</small></th>
-              <td>Treinar rede recorrente sequencial sobre janelas de 24 h.</td>
-              <td>Protocolo sequencial sem vazamento especificado.</td>
-              <td>Sem pesos treinados nem execução concluída no repositório.</td>
-              <td><span class="evo-badge is-planned">Planeada</span></td>
-              <td>Treinar arquitectura sequencial nos mesmos conjuntos cronológicos.</td>
-            </tr>
-            <tr data-evo-state="planned">
-              <th scope="row">08 · Avaliação<br><small>Planeada</small></th>
-              <td>Comparar Persistência, RF e LSTM nos mesmos testes por horizonte e picos.</td>
-              <td>Métricas definidas (MAE, RMSE em µg/m³ e R² complementar).</td>
-              <td>Matriz preparada em <code>metodo.html#protocolo-comparacao</code> (vazia).</td>
-              <td><span class="evo-badge is-planned">Planeada</span></td>
-              <td>Preencher matriz real e avaliar separadamente episódios acima dos limiares OMS.</td>
-            </tr>
-            <tr data-evo-state="planned">
-              <th scope="row">09 · Apresentação<br><small>Em evolução</small></th>
-              <td>Comunicar resultados finais e vídeo sincronizado com demonstração da aplicação.</td>
-              <td>Portal v2 implementado; vídeo v1 (2:25) integrado; roteiro/storyboard v2 prontos.</td>
-              <td><code>docs/ROTEIRO-STORYBOARD-VIDEO.md</code> e secção audiovisual no portal.</td>
-              <td><span class="evo-badge is-planned">Planeada</span></td>
-              <td>Gravar vídeo v2 com narração sincronizada após resultados dos modelos.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 9. VÍDEO DE APRESENTAÇÃO CIENTÍFICA -->
-    <section id="video" tabindex="-1" class="section container">
-      <div class="data-panel video-panel" style="margin:0;">
-        <div class="video-section-heading">
-          <div>
-            <p class="eyebrow">09 / APRESENTAÇÃO AUDIOVISUAL</p>
-            <h2 style="font-size:clamp(26px,3vw,38px);margin-bottom:8px;">O projecto explicado em 2 minutos e 25 segundos.</h2>
-          </div>
-          <span class="video-length">Versão 1 · 2:25 · 1080p · Legendado</span>
-        </div>
-
-        <div class="video-status-banner">
-          <strong>Nota de transparência:</strong> Vídeo v1 entregue (animações Hyperframes + voz sintética). Roteiro e storyboard v2 com gravação da aplicação preparados abaixo.
-        </div>
-
-        <div class="video-player-frame">
-          <video id="project-video" controls playsinline preload="none" poster="assets/video/capa.jpg" width="1920" height="1080" aria-describedby="video-description">
-            <source src="assets/video/pm25-luanda.mp4" type="video/mp4">
-            <track kind="captions" src="assets/video/pm25-luanda.vtt" srclang="pt-BR" label="Português" default>
-            <track kind="chapters" src="assets/video/capitulos.vtt" srclang="pt" label="Capítulos">
-            O seu navegador não reproduz este vídeo. <a href="assets/video/pm25-luanda.mp4">Descarregar MP4</a>.
-          </video>
-        </div>
-
-        <div class="video-player-toolbar">
-          <p id="video-chapter-status" role="status">Inicie a reprodução ou seleccione um capítulo abaixo.</p>
-          <button class="video-fullscreen" type="button" hidden>Ver em ecrã inteiro</button>
-        </div>
-
-        <ol class="video-chapters" aria-label="Capítulos do vídeo" style="margin-top:16px;">
-          <li><a href="assets/video/pm25-luanda.mp4#t=0.000" data-video-time="0.000"><span class="video-chapter-time">0:00</span><strong>A pergunta</strong></a></li>
-          <li><a href="assets/video/pm25-luanda.mp4#t=12.160" data-video-time="12.160"><span class="video-chapter-time">0:12</span><strong>As duas fontes</strong></a></li>
-          <li><a href="assets/video/pm25-luanda.mp4#t=30.120" data-video-time="30.120"><span class="video-chapter-time">0:30</span><strong>A série real</strong></a></li>
-          <li><a href="assets/video/pm25-luanda.mp4#t=48.313" data-video-time="48.313"><span class="video-chapter-time">0:48</span><strong>As lacunas</strong></a></li>
-          <li><a href="assets/video/pm25-luanda.mp4#t=64.432" data-video-time="64.432"><span class="video-chapter-time">1:04</span><strong>A preparação</strong></a></li>
-          <li><a href="assets/video/pm25-luanda.mp4#t=84.942" data-video-time="84.942"><span class="video-chapter-time">1:24</span><strong>Os três horizontes</strong></a></li>
-          <li><a href="assets/video/pm25-luanda.mp4#t=108.889" data-video-time="108.889"><span class="video-chapter-time">1:48</span><strong>Como avaliar</strong></a></li>
-          <li><a href="assets/video/pm25-luanda.mp4#t=126.880" data-video-time="126.880"><span class="video-chapter-time">2:06</span><strong>O próximo passo</strong></a></li>
-        </ol>
-
-        <p id="video-description" class="video-description"><strong>Recursos do vídeo v1:</strong> <a href="assets/video/transcricao.txt">Transcrição</a> · <a href="assets/video/pm25-luanda.vtt">Legendas WebVTT</a> · <a href="assets/video/pm25-luanda.mp4">MP4</a> · <a href="assets/video/pm25-luanda-hyperframes.mp4">MP4 com legendas embutidas</a>.</p>
-
-        <details class="storyboard-details">
-          <summary>Consultar Roteiro e Storyboard da Versão 2 (2:45 · 9 cenas · Planeada com gravação da app)</summary>
-          <div class="storyboard-table-wrap">
-            <table class="storyboard-table">
-              <thead>
-                <tr>
-                  <th scope="col">Cena / Tempo</th>
-                  <th scope="col">Ideia central</th>
-                  <th scope="col">Narração / Legenda resumida</th>
-                  <th scope="col">Elementos visuais e números</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">01 · 0:00–0:18</th><td>Contexto: Luanda</td><td>«Em Luanda, trânsito intenso, poeira e combustão moldam o ar que respiramos — mas faltam estações contínuas.»</td><td>Mapa de Angola/Luanda + indicadores de contexto urbano.</td></tr>
-                <tr><th scope="row">02 · 0:18–0:35</th><td>Problema: PM2.5</td><td>«O PM2.5 mede até 2,5 µm e atinge os alvéolos. Em 2020–2026, a série atinge picos de 568,32 µg/m³.»</td><td>Animação comparativa cabelo vs PM2.5 + destaque 568,32 µg/m³.</td></tr>
-                <tr><th scope="row">03 · 0:35–0:48</th><td>Pergunta central</td><td>«Conseguimos antecipar essas concentrações com 1, 3 ou 6 horas de antecedência?»</td><td>Pergunta em ecrã cheio + marcadores t+1, t+3, t+6 h.</td></tr>
-                <tr><th scope="row">04 · 0:48–1:08</th><td>Dados e auditoria</td><td>«49.896 observações horárias (98,02%) e 1.008 horas ausentes em 30 lacunas preservadas sem imputação.»</td><td>Gráfico da série temporal com zoom e faixas cinzentas de lacuna.</td></tr>
-                <tr><th scope="row">05 · 1:08–1:25</th><td>Pipeline (9 etapas)</td><td>«Do dado bruto à avaliação, 9 etapas separam a preparação transparente da modelação comparativa.»</td><td>Fluxograma interactivo destacando etapas 1–4 concluídas.</td></tr>
-                <tr><th scope="row">06 · 1:25–1:52</th><td>Dataset multivariado</td><td>«Na aplicação real, apenas valores anteriores a t formam 39 atributos e 3 conjuntos: 49.124, 49.068 e 48.984 amostras.»</td><td>Gravação real da aplicação + barreira causal em t.</td></tr>
-                <tr><th scope="row">07 · 1:52–2:12</th><td>Abordagens</td><td>«Vamos confrontar Random Forest e LSTM contra a Persistência, medindo MAE e RMSE em µg/m³.»</td><td>Comparação estrutural dos 3 modelos (escalar, vector 39, sequência).</td></tr>
-                <tr><th scope="row">08 · 2:12–2:30</th><td>Evolução</td><td>«Preparação e auditoria estão concluídas e assinadas em SHA-256; o treino e a avaliação são o próximo passo.»</td><td>Linha Combinado vs Entregue + selo SHA-256.</td></tr>
-                <tr><th scope="row">09 · 2:30–2:45</th><td>Encerramento</td><td>«Explorar dados auditados antes de concluir: ciência aberta para apoiar a qualidade do ar em contexto angolano.»</td><td>URL do portal, UNIPAMPA / PPGES / LIAA.</td></tr>
-              </tbody>
-            </table>
-            <p class="small" style="margin:10px 0 0;"><a href="docs/ROTEIRO-STORYBOARD-VIDEO.md">Abrir documento completo do roteiro e storyboard (Markdown)</a></p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 10. APLICAÇÃO, DOCUMENTAÇÃO E REFERÊNCIAS -->
-    <section id="materiais" tabindex="-1" class="section section-alt">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">10 / APLICAÇÃO, DOCUMENTAÇÃO E REFERÊNCIAS</p>
-          <h2>Materiais auditáveis e documentação técnica.</h2>
-        </div>
-
-        <div class="materials-cards">
-          <article class="material-card">
-            <h3>Aplicação Web</h3>
-            <p>Processamento multivariado e exportação PDF/SHA-256.</p>
-            <a class="button primary" href="http://wsfp2atmwl3xryh4pytcezfb.167.86.119.55.sslip.io/#preparacao" target="_blank" rel="noopener noreferrer">Abrir aplicação ↗</a>
-          </article>
-          <article class="material-card">
-            <h3>Método Completo</h3>
-            <p>8 operações, diário cronológico e protocolo C4.</p>
-            <a class="button secondary" href="metodo.html">Abrir metodo.html →</a>
-          </article>
-          <article class="material-card">
-            <h3>Relatório PDF</h3>
-            <p>Auditoria das 50.904 horas e 12/12 validações.</p>
-            <a class="button secondary" href="assets/materiais/preparacao-pm25.pdf">Relatório (19 KB)</a>
-          </article>
-        </div>
-
-        <div id="autor" class="author-grid">
-          <div>
-            <p class="eyebrow">AUTORIA</p>
-            <h2>Jeorgel Chitende</h2>
-            <p>UNIPAMPA · PPGES · LIAA (2026/2) · Luanda, Angola.</p>
-            <p><a href="https://unipampa4all.github.io/disciplinas/liaa/20262/projetos_html/jeorgel-pm25.html" target="_blank" rel="noopener noreferrer">Página oficial na disciplina ↗</a> · <a href="https://github.com/liaa-jeorgel/liaa-jeorgel.github.io" target="_blank" rel="noopener noreferrer">Repositório GitHub ↗</a></p>
-          </div>
-          <div id="referencias">
-            <p class="eyebrow">FONTES E NORMAS</p>
-            <ul class="references">
-              <li><a href="https://www.epa.gov/pm-pollution/particulate-matter-pm-basics" target="_blank" rel="noopener noreferrer"><span>EPA · Particulate Matter Basics</span><span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://openweathermap.org/api/air-pollution" target="_blank" rel="noopener noreferrer"><span>OpenWeather · Air Pollution &amp; Weather APIs</span><span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://www.who.int/data/gho/data/themes/air-pollution/who-air-quality-database" target="_blank" rel="noopener noreferrer"><span>OMS · Air Quality Database V8.0 (2026)</span><span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </div>
+      <div class="study-status-links">
+        <a id="dataset-multivariado" class="study-text-link" href="dados.html#dataset-multivariado">Ver exemplo de preparação <span aria-hidden="true">→</span></a>
+        <a id="proposta" class="study-text-link" href="metodo.html#materiais">Consultar materiais <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="footer site-footer">
-    <div class="container">
-      <div class="footer-topline">
-        <span>UNIPAMPA · PPGES · LIAA 2026/2</span>
-        <a class="footer-back" href="#inicio">Voltar ao início ↑</a>
-      </div>
-      <div class="footer-bottom" style="border-top:0;padding-top:16px;">
-        <p>Projecto individual de Jeorgel Chitende · Previsão de curto prazo de PM2.5 em Luanda.</p>
-        <p>Etapas 1–4 concluídas/em consolidação · Modelação (Persistência, RF, LSTM) planeada.</p>
-      </div>
+  <footer class="study-footer">
+    <div class="site-wrap study-footer-inner">
+      <p><strong>Jeorgel Chitende</strong><br>UNIPAMPA · PPGES · Laboratório de Inteligência Artificial Aplicada</p>
+      <nav aria-label="Recursos do projecto">
+        <a href="metodo.html#materiais">Materiais</a>
+        <a href="https://github.com/liaa-jeorgel/liaa-jeorgel.github.io">Repositório</a>
+      </nav>
     </div>
   </footer>
 </body>
